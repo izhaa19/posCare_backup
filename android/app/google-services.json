@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "372026042848",
+    "project_id": "poscare-23168",
+    "storage_bucket": "poscare-23168.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:372026042848:android:0ca52b6477ec2510ab2385",
+        "android_client_info": {
+          "package_name": "com.example.poscare_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKX7PCzF8ayHPtOJwiuwJ8SI2fwK6WDdU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
