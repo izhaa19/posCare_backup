@@ -19,10 +19,12 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _localNotif = FlutterLocalNotificationsPlugin();
 
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
-    'poscare_high_importance',
+    'poscare_max_importance',
     'Notifikasi PosCare',
     description: 'Notifikasi jadwal dan informasi posyandu',
-    importance: Importance.high,
+    importance: Importance.max,
+    enableVibration: true,
+    playSound: true,
   );
 
   Future<void> init() async {
@@ -63,15 +65,26 @@ class NotificationService {
   Future<void> _saveTokenToServer() async {
     try {
       final token = await _fcm.getToken();
-      if (token == null) return;
+      if (token == null) {
+        debugPrint('FCM: getToken() mengembalikan null — izin notifikasi mungkin belum diberikan');
+        return;
+      }
 
       final session = SessionManager.getInstance();
       final userId = session.getUserId();
-      if (userId == 0) return;
+      if (userId == 0) {
+        debugPrint('FCM: userId = 0, user belum login — skip simpan token');
+        return;
+      }
 
+      debugPrint('FCM: Menyimpan token untuk userId=$userId, token=${token.substring(0, 20)}...');
       final api = ApiService();
-      await api.saveFcmToken(userId: userId, token: token);
-    } catch (_) {}
+      final response = await api.saveFcmToken(userId: userId, token: token);
+      debugPrint('FCM: Response status=${response.statusCode}, data=${response.data}');
+      debugPrint('FCM: Token berhasil disimpan ke server');
+    } catch (e) {
+      debugPrint('FCM: Gagal simpan token — $e');
+    }
   }
 
   /// Dipanggil setelah login berhasil
@@ -103,9 +116,12 @@ class NotificationService {
           _channel.id,
           _channel.name,
           channelDescription: _channel.description,
-          importance: Importance.high,
-          priority: Priority.high,
+          importance: Importance.max,
+          priority: Priority.max,
           icon: '@mipmap/ic_launcher',
+          enableVibration: true,
+          playSound: true,
+          fullScreenIntent: true,
         ),
       ),
     );

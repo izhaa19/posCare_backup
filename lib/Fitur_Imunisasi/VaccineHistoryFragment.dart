@@ -28,7 +28,21 @@ class _VaccineHistoryFragmentState extends State<VaccineHistoryFragment> {
   }
 
   Future<void> _fetchVaccineHistory() async {
-    final childId = widget.childId ?? _session.getActiveChildId();
+    String? childId = widget.childId ?? _session.getActiveChildId();
+
+    // Kalau belum ada active child, ambil anak pertama dari API
+    if (childId == null || childId.isEmpty) {
+      try {
+        final userId = _session.getUserId().toString();
+        final res = await _api.getChildrenByUser(userId);
+        final body = res.data;
+        if (body['success'] == true && body['data'] != null && (body['data'] as List).isNotEmpty) {
+          childId = body['data'][0]['id'].toString();
+          await _session.setActiveChildId(childId);
+        }
+      } catch (_) {}
+    }
+
     if (childId == null || childId.isEmpty) {
       setState(() {
         _loading = false;

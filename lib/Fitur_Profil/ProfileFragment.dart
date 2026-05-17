@@ -34,11 +34,13 @@ class _ProfileFragmentState extends State<ProfileFragment> {
       final body = UserResponse.fromJson(response.data);
       if (body.success && body.user != null) {
         final user = body.user!;
+        final existingToken = _session.getToken();
         await _session.createLoginSession(
           id: user.id, namaLengkap: user.namaLengkap, username: user.username,
           email: user.email, noTelp: user.noTelp, nik: user.nik,
           profileImageUrl: user.profileImageUrl, level: user.role,
         );
+        if (existingToken.isNotEmpty) await _session.saveToken(existingToken);
         if (mounted) setState(() {});
       } else if (body.message.contains('dihapus')) {
         await _session.logoutUser();
@@ -77,12 +79,13 @@ class _ProfileFragmentState extends State<ProfileFragment> {
 
   String _getRoleDisplay(String role) {
     switch (role.toLowerCase()) {
-      case 'orangtua':    return 'Orang Tua';
-      case 'wali_lansia': return 'Pendamping Lansia';
-      case 'admin':       return 'Admin';
-      case 'kader':       return 'Kader';
-      case 'petugas':     return 'Petugas';
-      default:            return role;
+      case 'orangtua':         return 'Orang Tua Balita';
+      case 'wali_lansia':      return 'Pendamping Lansia';
+      case 'orangtua_lansia':  return 'Orangtua & Wali Lansia';
+      case 'admin':            return 'Admin';
+      case 'kader':            return 'Kader';
+      case 'petugas':          return 'Petugas';
+      default:                 return role;
     }
   }
 
@@ -151,8 +154,11 @@ class _ProfileFragmentState extends State<ProfileFragment> {
                                   bottom: 0, right: 0,
                                   child: GestureDetector(
                                     onTap: () async {
-                                      await Navigator.push(context, MaterialPageRoute(builder: (_) => EditProfileActivity(isLansiaMode: widget.isLansiaMode)));
-                                      _loadUserProfileFromServer();
+                                      final updated = await Navigator.push(context, MaterialPageRoute(builder: (_) => EditProfileActivity(isLansiaMode: widget.isLansiaMode)));
+                                      if (updated == true) {
+                                        await _loadUserProfileFromServer();
+                                        if (mounted) setState(() {});
+                                      }
                                     },
                                     child: Container(
                                       padding: const EdgeInsets.all(6),

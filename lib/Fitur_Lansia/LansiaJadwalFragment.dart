@@ -26,13 +26,11 @@ class _LansiaJadwalFragmentState extends State<LansiaJadwalFragment> {
   Future<void> _fetchJadwal() async {
     setState(() => _loading = true);
     try {
-      final response = await _api.getPosyanduSchedule();
+      final response = await _api.getJadwalLansia();
       final body = ScheduleListResponse.fromJson(response.data);
       if (body.success) {
         setState(() {
-          _jadwalList = body.schedules
-              .where((j) => j.namaKegiatan.toLowerCase().contains('lansia'))
-              .toList();
+          _jadwalList = body.schedules;
         });
       }
     } catch (_) {}

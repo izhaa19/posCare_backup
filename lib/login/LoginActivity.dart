@@ -9,7 +9,8 @@ import 'ResetPasswordActivity.dart';
 import 'UserResponse.dart';
 
 class LoginActivity extends StatefulWidget {
-  const LoginActivity({super.key});
+  final String? prefillUsername;
+  const LoginActivity({super.key, this.prefillUsername});
   @override
   State<LoginActivity> createState() => _LoginActivityState();
 }
@@ -23,6 +24,15 @@ class _LoginActivityState extends State<LoginActivity> {
   String? _errorPassword;
   final _api = ApiService();
   final _session = SessionManager.getInstance();
+
+  @override
+  void initState() {
+    super.initState();
+    // Prefill username jika datang dari halaman register
+    if (widget.prefillUsername != null && widget.prefillUsername!.isNotEmpty) {
+      _usernameCtrl.text = widget.prefillUsername!;
+    }
+  }
 
   Future<void> _attemptLogin() async {
     final username = _usernameCtrl.text.trim();
@@ -38,7 +48,7 @@ class _LoginActivityState extends State<LoginActivity> {
       final body = UserResponse.fromJson(response.data);
       if (body.success && body.user != null) {
         final user = body.user!;
-        if (!['orangtua', 'wali_lansia'].contains(user.role.toLowerCase())) {
+        if (!['orangtua', 'wali_lansia', 'orangtua_lansia'].contains(user.role.toLowerCase())) {
           _showSnack('Akses Gagal. Aplikasi ini hanya untuk orang tua / pendamping lansia.');
           return;
         }
@@ -57,21 +67,37 @@ class _LoginActivityState extends State<LoginActivity> {
         // Simpan FCM token setelah login berhasil
         await NotificationService().saveToken();
 
-        // Deteksi mode lansia sebelum navigasi agar tidak ada flash
-        bool isLansiaMode = false;
+        // Deteksi kepemilikan data balita & lansia secara paralel
+        bool hasBalita = false;
+        bool hasLansia = false;
         try {
-          final lansiaResp = await _api.getLansiaByUser(user.id);
-          final lansiaData = lansiaResp.data;
+          final results = await Future.wait([
+            _api.getChildrenByUser(user.id.toString()).catchError((_) => null),
+            _api.getLansiaByUser(user.id).catchError((_) => null),
+          ]);
+
+          final balitaData = results[0]?.data;
+          if (balitaData is Map && balitaData['success'] == true) {
+            final list = balitaData['data'] as List?;
+            if (list != null && list.isNotEmpty) hasBalita = true;
+          }
+
+          final lansiaData = results[1]?.data;
           if (lansiaData is Map && lansiaData['success'] == true) {
             final list = lansiaData['data'] as List?;
-            if (list != null && list.isNotEmpty) {
-              isLansiaMode = true;
-            }
+            if (list != null && list.isNotEmpty) hasLansia = true;
           }
         } catch (_) {}
 
-        // wali_lansia selalu mode lansia
-        if (user.role.toLowerCase() == 'wali_lansia') isLansiaMode = true;
+        // wali_lansia selalu punya lansia
+        if (user.role.toLowerCase() == 'wali_lansia') hasLansia = true;
+
+        await _session.saveHasBalita(hasBalita);
+        await _session.saveHasLansia(hasLansia);
+        await _session.markDataDetected();
+
+        // Mode awal: lansia jika hanya punya lansia, balita untuk yang lain
+        final isLansiaMode = hasLansia && !hasBalita;
         await _session.saveLansiaMode(isLansiaMode);
 
         if (!mounted) return;
@@ -144,6 +170,34 @@ class _LoginActivityState extends State<LoginActivity> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 8),
+                    // Banner info jika datang dari register
+                    if (widget.prefillUsername != null && widget.prefillUsername!.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEFF6FF),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFF1565C0).withValues(alpha: 0.3)),
+                        ),
+                        child: Row(children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1565C0).withValues(alpha: 0.1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.person_outline, color: Color(0xFF1565C0), size: 16),
+                          ),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Text(
+                              'Akun berhasil dibuat. Masukkan kata sandi untuk melanjutkan.',
+                              style: TextStyle(fontSize: 12, color: Color(0xFF1565C0), fontWeight: FontWeight.w500),
+                            ),
+                          ),
+                        ]),
+                      ),
                     const Text('Masuk ke Akun', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF1565C0))),
                     const SizedBox(height: 4),
                     const Text('Selamat datang kembali!', style: TextStyle(color: Colors.grey)),

@@ -87,12 +87,10 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
       }
 
       final response = await _api.updateProfile(
-        id: _session.getUserId().toString(),
         namaLengkap: nama,
         username: username,
         email: email,
         noTelp: notelp,
-        nik: _session.getNik(),
         profileImageBase64: imageBase64,
       );
       final body = GenericResponse.fromJson(response.data);
@@ -100,8 +98,12 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
       if (body.success) {
         await _fetchUpdatedProfile();
         if (!mounted) return;
+        // Clear image cache agar foto baru langsung tampil
+        await CachedNetworkImage.evictFromCache(
+          '${_session.getProfileImageUrl()}?t=${DateTime.now().millisecondsSinceEpoch}'
+        );
         _showSnack('Update Profil Berhasil!');
-        Navigator.pop(context);
+        Navigator.pop(context, true); // return true agar ProfileFragment tahu ada perubahan
       } else {
         _showSnack('Gagal: ${body.message}');
       }
@@ -118,6 +120,8 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
       final body = UserResponse.fromJson(response.data);
       if (body.success && body.user != null) {
         final user = body.user!;
+        // Simpan token yang ada dulu agar tidak hilang
+        final existingToken = _session.getToken();
         await _session.createLoginSession(
           id: user.id,
           namaLengkap: user.namaLengkap,
@@ -128,6 +132,10 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
           profileImageUrl: user.profileImageUrl,
           level: user.role,
         );
+        // Restore token
+        if (existingToken.isNotEmpty) {
+          await _session.saveToken(existingToken);
+        }
       }
     } catch (_) {}
   }

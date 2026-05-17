@@ -13,6 +13,9 @@ class SessionManager {
   static const String KEY_PROFILE_IMAGE_URL = 'profile_image_url';
   static const String KEY_LANSIA_MODE = 'is_lansia_mode';
   static const String KEY_TOKEN = 'sanctum_token'; // Token Sanctum Laravel
+  static const String KEY_HAS_BALITA = 'has_balita';
+  static const String KEY_HAS_LANSIA = 'has_lansia';
+  static const String KEY_DATA_DETECTED = 'data_detected'; // sudah pernah dicek saat login
 
   static SessionManager? _instance;
   SharedPreferences? _prefs;
@@ -83,6 +86,25 @@ class SessionManager {
   }
 
   bool getSavedLansiaMode() => prefs.getBool(KEY_LANSIA_MODE) ?? false;
+
+  // ── Kepemilikan data balita & lansia ──────────────────────────────
+  Future<void> saveHasBalita(bool value) async {
+    await prefs.setBool(KEY_HAS_BALITA, value);
+  }
+
+  Future<void> saveHasLansia(bool value) async {
+    await prefs.setBool(KEY_HAS_LANSIA, value);
+  }
+
+  bool getHasBalita() => prefs.getBool(KEY_HAS_BALITA) ?? false;
+  bool getHasLansia() => prefs.getBool(KEY_HAS_LANSIA) ?? false;
+
+  /// Tandai bahwa deteksi data sudah dilakukan saat login
+  Future<void> markDataDetected() async {
+    await prefs.setBool(KEY_DATA_DETECTED, true);
+  }
+
+  bool isDataDetected() => prefs.getBool(KEY_DATA_DETECTED) ?? false;
 
   // ── Token Sanctum ──────────────────────────────────────────────────
   Future<void> saveToken(String token) async {

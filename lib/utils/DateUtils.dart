@@ -1,12 +1,23 @@
 class AppDateUtils {
-  /// Format yyyy-MM-dd → dd/MM/yyyy
+  /// Format yyyy-MM-dd atau ISO 8601 → dd/MM/yyyy
   static String formatDate(String rawDate) {
     if (rawDate.isEmpty || rawDate == '0000-00-00') return '-';
     try {
-      final parts = rawDate.split('-');
-      if (parts.length != 3) return rawDate;
-      return '${parts[2]}/${parts[1]}/${parts[0]}';
+      // Parse ISO 8601 (2022-02-22T00:00:00.000000Z) atau yyyy-MM-dd
+      final dt = DateTime.parse(rawDate);
+      final dd = dt.day.toString().padLeft(2, '0');
+      final mm = dt.month.toString().padLeft(2, '0');
+      final yyyy = dt.year.toString();
+      return '$dd/$mm/$yyyy';
     } catch (_) {
+      // Fallback: split manual untuk format yyyy-MM-dd
+      try {
+        final parts = rawDate.split('-');
+        if (parts.length >= 3) {
+          final day = parts[2].split('T')[0]; // ambil sebelum 'T' jika ada
+          return '$day/${parts[1]}/${parts[0]}';
+        }
+      } catch (_) {}
       return rawDate;
     }
   }

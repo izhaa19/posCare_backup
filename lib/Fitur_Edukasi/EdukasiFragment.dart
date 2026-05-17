@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:dio/dio.dart';
 import '../ApiService.dart';
 import '../utils/EmptyStateWidget.dart';
 import '../utils/SkeletonWidget.dart';
@@ -31,8 +32,12 @@ class _EdukasiFragmentState extends State<EdukasiFragment> {
   Future<void> _loadArticleData() async {
     setState(() { _loading = true; _error = null; });
     try {
-      final layanan = widget.isLansiaMode ? 'lansia' : 'balita';
-      final response = await _api.getArticleList(layanan: layanan);
+      final Response response;
+      if (widget.isLansiaMode) {
+        response = await _api.getEdukasiLansia();
+      } else {
+        response = await _api.getArticleList(layanan: 'balita');
+      }
       final body = EdukasiListResponse.fromJson(response.data);
       if (body.success) {
         setState(() => _articles = body.articles);

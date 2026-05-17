@@ -3,11 +3,11 @@ import '../ApiService.dart';
 import 'LoginActivity.dart';
 
 class SetNewPasswordActivity extends StatefulWidget {
-  final String email;       // Email user untuk reset password
+  final int userId;
   final bool isLansiaMode;
   const SetNewPasswordActivity({
     super.key,
-    required this.email,
+    required this.userId,
     this.isLansiaMode = false,
   });
 
@@ -16,42 +16,34 @@ class SetNewPasswordActivity extends StatefulWidget {
 }
 
 class _SetNewPasswordActivityState extends State<SetNewPasswordActivity> {
-  final _otpCtrl      = TextEditingController();
   final _newPassCtrl  = TextEditingController();
   final _confirmCtrl  = TextEditingController();
   bool _obscureNew     = true;
   bool _obscureConfirm = true;
   bool _loading        = false;
-  String? _errOtp, _errNew, _errConfirm;
+  String? _errNew, _errConfirm;
 
   final _api = ApiService();
 
   bool _validateAll() {
-    final otp     = _otpCtrl.text.trim();
     final pass    = _newPassCtrl.text;
     final confirm = _confirmCtrl.text;
 
     setState(() {
-      _errOtp = otp.isEmpty
-          ? 'Kode OTP wajib diisi'
-          : otp.length != 6
-              ? 'Kode OTP harus 6 digit'
-              : null;
-
       _errNew = pass.isEmpty
-          ? 'Password tidak boleh kosong'
+          ? 'Kata sandi tidak boleh kosong'
           : pass.length < 6
-              ? 'Password minimal 6 karakter'
+              ? 'Kata sandi minimal 6 karakter'
               : null;
 
       _errConfirm = confirm.isEmpty
-          ? 'Konfirmasi password tidak boleh kosong'
+          ? 'Konfirmasi kata sandi tidak boleh kosong'
           : confirm != pass
-              ? 'Password tidak cocok'
+              ? 'Kata sandi tidak cocok'
               : null;
     });
 
-    return _errOtp == null && _errNew == null && _errConfirm == null;
+    return _errNew == null && _errConfirm == null;
   }
 
   Future<void> _ubahPassword() async {
@@ -60,8 +52,7 @@ class _SetNewPasswordActivityState extends State<SetNewPasswordActivity> {
     setState(() => _loading = true);
     try {
       final response = await _api.setNewPassword(
-        email:       widget.email,
-        otp:         _otpCtrl.text.trim(),
+        userId:      widget.userId,
         newPassword: _newPassCtrl.text.trim(),
       );
       final data    = response.data;
@@ -69,21 +60,81 @@ class _SetNewPasswordActivityState extends State<SetNewPasswordActivity> {
       final message = data['message'] ?? '';
 
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 
       if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(children: [
+              const Icon(Icons.check_circle_outline, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Expanded(child: Text(message)),
+            ]),
+            backgroundColor: widget.isLansiaMode ? const Color(0xFF10B981) : const Color(0xFF1565C0),
+            behavior: SnackBarBehavior.floating,
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+            margin: const EdgeInsets.all(16),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        await Future.delayed(const Duration(seconds: 1));
+        if (!mounted) return;
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (_) => const LoginActivity()),
           (route) => false,
         );
+      } else {
+        setState(() => _errNew = message);
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Gagal terhubung ke server.')));
+      setState(() => _errNew = 'Gagal terhubung ke server.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Widget _buildField(String label, TextEditingController ctrl, String? error,
+      {bool obscure = false, VoidCallback? toggleObscure}) {
+    final themeColor = widget.isLansiaMode ? const Color(0xFF10B981) : const Color(0xFF1976D2);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: ctrl,
+          obscureText: obscure,
+          onChanged: (_) => setState(() {
+            _errNew     = null;
+            _errConfirm = null;
+          }),
+          decoration: InputDecoration(
+            labelText: label,
+            prefixIcon: const Icon(Icons.lock_outline),
+            border: const OutlineInputBorder(),
+            enabledBorder: OutlineInputBorder(
+              borderSide: error != null
+                  ? const BorderSide(color: Colors.red, width: 1.5)
+                  : const BorderSide(color: Colors.grey),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: error != null
+                  ? const BorderSide(color: Colors.red, width: 2)
+                  : BorderSide(color: themeColor, width: 2),
+            ),
+            suffixIcon: toggleObscure != null
+                ? IconButton(
+                    icon: Icon(obscure ? Icons.visibility_off : Icons.visibility),
+                    onPressed: toggleObscure,
+                  )
+                : null,
+          ),
+        ),
+        if (error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, left: 4),
+            child: Text(error, style: const TextStyle(color: Colors.red, fontSize: 12)),
+          ),
+      ],
+    );
   }
 
   @override
@@ -103,58 +154,25 @@ class _SetNewPasswordActivityState extends State<SetNewPasswordActivity> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Kode OTP telah dikirim ke ${widget.email}',
-              style: const TextStyle(fontSize: 13, color: Colors.grey),
+            const Text(
+              'Identitas terverifikasi. Silakan buat kata sandi baru Anda.',
+              style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
-            const SizedBox(height: 20),
-            // Input OTP
-            TextField(
-              controller: _otpCtrl,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-              onChanged: (_) => setState(() => _errOtp = null),
-              decoration: InputDecoration(
-                labelText: 'Kode OTP (6 digit)',
-                prefixIcon: const Icon(Icons.lock_clock_outlined),
-                border: const OutlineInputBorder(),
-                errorText: _errOtp,
-                counterText: '',
-              ),
+            const SizedBox(height: 24),
+            _buildField(
+              'Kata Sandi Baru',
+              _newPassCtrl,
+              _errNew,
+              obscure: _obscureNew,
+              toggleObscure: () => setState(() => _obscureNew = !_obscureNew),
             ),
             const SizedBox(height: 16),
-            // Password baru
-            TextField(
-              controller: _newPassCtrl,
-              obscureText: _obscureNew,
-              onChanged: (_) => setState(() => _errNew = null),
-              decoration: InputDecoration(
-                labelText: 'Kata Sandi Baru',
-                prefixIcon: const Icon(Icons.lock_outline),
-                border: const OutlineInputBorder(),
-                errorText: _errNew,
-                suffixIcon: IconButton(
-                  icon: Icon(_obscureNew ? Icons.visibility_off : Icons.visibility),
-                  onPressed: () => setState(() => _obscureNew = !_obscureNew),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            // Konfirmasi password
-            TextField(
-              controller: _confirmCtrl,
-              obscureText: _obscureConfirm,
-              onChanged: (_) => setState(() => _errConfirm = null),
-              decoration: InputDecoration(
-                labelText: 'Konfirmasi Kata Sandi',
-                prefixIcon: const Icon(Icons.lock_outline),
-                border: const OutlineInputBorder(),
-                errorText: _errConfirm,
-                suffixIcon: IconButton(
-                  icon: Icon(_obscureConfirm ? Icons.visibility_off : Icons.visibility),
-                  onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
-                ),
-              ),
+            _buildField(
+              'Konfirmasi Kata Sandi',
+              _confirmCtrl,
+              _errConfirm,
+              obscure: _obscureConfirm,
+              toggleObscure: () => setState(() => _obscureConfirm = !_obscureConfirm),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
@@ -166,7 +184,7 @@ class _SetNewPasswordActivityState extends State<SetNewPasswordActivity> {
               child: _loading
                   ? const SizedBox(height: 20, width: 20,
                       child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : const Text('Ganti Kata Sandi',
+                  : const Text('Simpan Kata Sandi',
                       style: TextStyle(fontSize: 16, color: Colors.white)),
             ),
           ],

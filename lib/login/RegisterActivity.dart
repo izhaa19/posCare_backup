@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dio/dio.dart';
 import '../ApiService.dart';
 import 'LoginActivity.dart';
 import 'GenericResponse.dart';
@@ -86,6 +87,25 @@ class _RegisterActivityState extends State<RegisterActivity> {
         _errPassword == null;
   }
 
+  // Helper: tampilkan snackbar biru (untuk sukses maupun error)
+  void _showSnackbar(String message, {IconData icon = Icons.info_outline}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(children: [
+          Icon(icon, color: Colors.white, size: 18),
+          const SizedBox(width: 8),
+          Expanded(child: Text(message)),
+        ]),
+        backgroundColor: const Color(0xFF1565C0),
+        behavior: SnackBarBehavior.floating,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+        margin: const EdgeInsets.all(16),
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
   Future<void> _attemptRegister() async {
     if (!_validateAll()) return;
 
@@ -101,79 +121,164 @@ class _RegisterActivityState extends State<RegisterActivity> {
       );
       final body = GenericResponse.fromJson(response.data);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(body.message)));
       if (body.success) {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginActivity()));
+        // Tampilkan pesan sukses
+        _showSnackbar('Registrasi berhasil! Silakan masuk dengan akun Anda.', icon: Icons.check_circle_outline);
+        // Redirect ke Login dengan username sudah ter-prefill
+        await Future.delayed(const Duration(seconds: 1));
+        if (!mounted) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => LoginActivity(prefillUsername: _usernameCtrl.text.trim()),
+          ),
+        );
+      } else {
+        final msg = body.message.toLowerCase();
+        // Jika error terkait NIK, tampilkan di field NIK
+        if (msg.contains('nik') || msg.contains('belum terdaftar') || msg.contains('posyandu') || msg.contains('kader')) {
+          setState(() => _errNik = body.message);
+        } else {
+          _showSnackbar(body.message);
+        }
       }
+    } on DioException catch (e) {
+      // Tangkap error validasi Laravel (422) dan error lainnya
+      final data = e.response?.data;
+      String pesan = 'Terjadi kesalahan. Silakan coba lagi.';
+
+      if (data is Map) {
+        // Ambil pesan pertama dari field 'errors' (validasi Laravel)
+        if (data['errors'] is Map) {
+          final errors = data['errors'] as Map;
+          if (errors.isNotEmpty) {
+            final firstField = errors.values.first;
+            if (firstField is List && firstField.isNotEmpty) {
+              pesan = firstField.first.toString();
+            } else {
+              pesan = firstField.toString();
+            }
+          }
+        } else if (data['message'] != null) {
+          pesan = data['message'].toString();
+        }
+      }
+
+      if (mounted) _showSnackbar(pesan);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Koneksi gagal.')));
+      _showSnackbar('Koneksi gagal. Periksa koneksi internet Anda.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
   Widget _buildField(String label, TextEditingController ctrl, String? error,
-      {bool obscure = false, VoidCallback? toggleObscure, TextInputType? keyboardType}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TextField(
-          controller: ctrl,
-          obscureText: obscure,
-          keyboardType: keyboardType,
-          onChanged: (_) => _validateAll(),
-          decoration: InputDecoration(
-            labelText: label,
-            border: const OutlineInputBorder(),
-            errorText: error,
-            suffixIcon: toggleObscure != null
-                ? IconButton(
-                    icon: Icon(obscure ? Icons.visibility_off : Icons.visibility),
-                    onPressed: toggleObscure,
-                  )
-                : null,
+      {bool obscure = false, VoidCallback? toggleObscure, TextInputType? keyboardType, IconData? icon}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: ctrl,
+            obscureText: obscure,
+            keyboardType: keyboardType,
+            onChanged: (_) => _validateAll(),
+            decoration: InputDecoration(
+              labelText: label,
+              prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF1565C0)) : null,
+              // Tidak pakai errorText agar tidak terpotong
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: error != null
+                    ? const BorderSide(color: Colors.red, width: 1.5)
+                    : const BorderSide(color: Color(0xFFE0E0E0)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: error != null
+                    ? const BorderSide(color: Colors.red, width: 2)
+                    : const BorderSide(color: Color(0xFF1565C0), width: 2),
+              ),
+              suffixIcon: toggleObscure != null
+                  ? IconButton(icon: Icon(obscure ? Icons.visibility_off : Icons.visibility, color: Colors.grey), onPressed: toggleObscure)
+                  : null,
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-      ],
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, left: 12, right: 12),
+              child: Text(
+                error,
+                style: const TextStyle(color: Colors.red, fontSize: 12),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF0F4FF),
       appBar: AppBar(
         title: const Text('Daftar Akun'),
-        backgroundColor: const Color(0xFF1976D2),
+        backgroundColor: const Color(0xFF1565C0),
         foregroundColor: Colors.white,
+        elevation: 0,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildField('Nama Lengkap', _namaCtrl, _errNama),
-            _buildField('NIK', _nikCtrl, _errNik,
-                keyboardType: TextInputType.number),
-            _buildField('Email', _emailCtrl, _errEmail,
-                keyboardType: TextInputType.emailAddress),
-            _buildField('Username', _usernameCtrl, _errUsername),
-            _buildField('No. Telepon', _notelpCtrl, _errNotelp,
-                keyboardType: TextInputType.phone),
-            _buildField('Kata Sandi', _passwordCtrl, _errPassword,
-                obscure: _obscurePassword,
-                toggleObscure: () =>
-                    setState(() => _obscurePassword = !_obscurePassword)),
-            ElevatedButton(
-              onPressed: _loading ? null : _attemptRegister,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1976D2),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+            // Header
+            Container(
+              padding: const EdgeInsets.all(20),
+              margin: const EdgeInsets.only(bottom: 24),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 10, offset: const Offset(0, 3))],
               ),
-              child: _loading
-                  ? const SizedBox(height: 20, width: 20,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : const Text('Daftar', style: TextStyle(fontSize: 16, color: Colors.white)),
+              child: Column(
+                children: [
+                  _buildField('Nama Lengkap', _namaCtrl, _errNama, icon: Icons.person_outline),
+                  _buildField('NIK (16 digit)', _nikCtrl, _errNik, keyboardType: TextInputType.number, icon: Icons.credit_card),
+                  _buildField('Email', _emailCtrl, _errEmail, keyboardType: TextInputType.emailAddress, icon: Icons.email_outlined),
+                  _buildField('Username', _usernameCtrl, _errUsername, icon: Icons.alternate_email),
+                  _buildField('No. Telepon', _notelpCtrl, _errNotelp, keyboardType: TextInputType.phone, icon: Icons.phone_outlined),
+                  _buildField('Kata Sandi', _passwordCtrl, _errPassword,
+                      obscure: _obscurePassword,
+                      toggleObscure: () => setState(() => _obscurePassword = !_obscurePassword),
+                      icon: Icons.lock_outline),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 52,
+              child: ElevatedButton(
+                onPressed: _loading ? null : _attemptRegister,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF1565C0),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  elevation: 3,
+                ),
+                child: _loading
+                    ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+                    : const Text('Daftar', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Sudah punya akun? Masuk', style: TextStyle(color: Color(0xFF1565C0))),
+              ),
             ),
           ],
         ),

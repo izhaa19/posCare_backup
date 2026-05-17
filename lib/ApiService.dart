@@ -42,19 +42,23 @@ class ApiService {
   /// Cek user masih valid → GET /api/auth/me
   Future<Response> checkUser(int id) => _dio.get('auth/me');
 
-  /// Lupa password (kirim OTP ke email) → POST /api/auth/forgot-password
-  Future<Response> requestPasswordReset(String email) =>
-      _dio.post('auth/forgot-password', data: {'email': email});
+  /// Verifikasi identitas untuk reset password (NIK + No. Telp) → POST /api/auth/forgot-password
+  Future<Response> requestPasswordReset({
+    required String nik,
+    required String noTelp,
+  }) =>
+      _dio.post('auth/forgot-password', data: {
+        'nik':     nik,
+        'no_telp': noTelp,
+      });
 
-  /// Reset password dengan OTP → POST /api/auth/reset-password
+  /// Reset password setelah verifikasi → POST /api/auth/reset-password
   Future<Response> setNewPassword({
-    required String email,
-    required String otp,
+    required int userId,
     required String newPassword,
   }) =>
       _dio.post('auth/reset-password', data: {
-        'email':        email,
-        'otp':          otp,
+        'user_id':      userId,
         'new_password': newPassword,
       });
 
@@ -97,15 +101,16 @@ class ApiService {
 
   // ─── NOTIFIKASI ───────────────────────────────────────────────────────────
 
-  /// List notifikasi → GET /api/notifikasi
-  Future<Response> getNotifikasi() => _dio.get('notifikasi');
+  /// List notifikasi → GET /api/notifikasi?layanan=semua|balita|lansia
+  Future<Response> getNotifikasi({String layanan = 'semua'}) =>
+      _dio.get('notifikasi', queryParameters: {'layanan': layanan});
 
   /// Hitung unread → GET /api/notifikasi/unread
   Future<Response> countUnreadNotifikasi() => _dio.get('notifikasi/unread');
 
   /// Tandai sudah dibaca → POST /api/notifikasi/mark-read
   Future<Response> markReadNotifikasi({int? id}) =>
-      _dio.post('notifikasi/mark-read', data: if (id != null) {'id': id} else {});
+      _dio.post('notifikasi/mark-read', data: id != null ? {'id': id} : {});
 
   // ─── DATA BALITA ──────────────────────────────────────────────────────────
 
@@ -197,6 +202,9 @@ class ApiService {
 
   /// List jadwal lansia → GET /api/lansia/jadwal
   Future<Response> getJadwalLansia() => _dio.get('lansia/jadwal');
+
+  /// Stats dashboard lansia → GET /api/lansia/dashboard/stats
+  Future<Response> getLansiaDashboardStats() => _dio.get('lansia/dashboard/stats');
 
   /// List edukasi lansia → GET /api/lansia/edukasi
   Future<Response> getEdukasiLansia() => _dio.get('lansia/edukasi');

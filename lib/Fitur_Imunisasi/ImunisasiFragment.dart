@@ -5,7 +5,6 @@ import 'VaccineHistoryResponse.dart';
 import 'VaccineHistoryAdapter.dart';
 
 /// ImunisasiFragment — versi tanpa tombol back, digunakan sebagai tab di HomeActivity.
-/// Berbeda dengan VaccineHistoryFragment yang punya tombol back ke DataAnak.
 class ImunisasiFragment extends StatefulWidget {
   final String? childId;
   const ImunisasiFragment({super.key, this.childId});
@@ -17,42 +16,77 @@ class ImunisasiFragment extends StatefulWidget {
 class _ImunisasiFragmentState extends State<ImunisasiFragment> {
   final _api = ApiService();
   final _session = SessionManager.getInstance();
+
   List<VaccineRecord> _historyList = [];
   bool _loading = true;
   String? _message;
 
-  String? _currentChildId;
+  // Daftar anak untuk selector
+  List<Map<String, dynamic>> _children = [];
+  String? _selectedChildId;
+  String? _selectedChildName;
 
   @override
   void initState() {
     super.initState();
-    _currentChildId = widget.childId ?? _session.getActiveChildId();
-    _fetchVaccineHistory();
+    _selectedChildId = widget.childId ?? _session.getActiveChildId();
+    _loadChildrenThenHistory();
   }
 
   @override
   void didUpdateWidget(ImunisasiFragment oldWidget) {
     super.didUpdateWidget(oldWidget);
     final newChildId = widget.childId ?? _session.getActiveChildId();
-    // Fetch ulang kalau childId berubah
-    if (newChildId != _currentChildId && newChildId != null) {
-      _currentChildId = newChildId;
-      _fetchVaccineHistory();
+    if (newChildId != _selectedChildId && newChildId != null) {
+      setState(() => _selectedChildId = newChildId);
+      _fetchVaccineHistory(_selectedChildId!);
     }
   }
 
-  Future<void> _fetchVaccineHistory() async {
-    final childId = _currentChildId ?? _session.getActiveChildId();
+  Future<void> _loadChildrenThenHistory() async {
+    try {
+      final userId = _session.getUserId().toString();
+      final res = await _api.getChildrenByUser(userId);
+      final body = res.data;
+      if (body['success'] == true && body['data'] != null) {
+        final list = (body['data'] as List)
+            .map((e) => {'id': e['id'].toString(), 'nama': e['nama_anak'] ?? 'Anak'})
+            .toList();
+        setState(() => _children = list.cast<Map<String, dynamic>>());
 
-    if (childId == null || childId.isEmpty) {
+        // Set child aktif
+        if (_selectedChildId == null || _selectedChildId!.isEmpty) {
+          if (list.isNotEmpty) {
+            _selectedChildId = list.first['id'];
+            await _session.setActiveChildId(_selectedChildId);
+          }
+        }
+
+        // Set nama anak yang dipilih
+        final selected = _children.firstWhere(
+          (c) => c['id'] == _selectedChildId,
+          orElse: () => _children.isNotEmpty ? _children.first : {'id': '', 'nama': ''},
+        );
+        _selectedChildName = selected['nama'];
+        _selectedChildId = selected['id'];
+      }
+    } catch (_) {}
+
+    if (_selectedChildId != null && _selectedChildId!.isNotEmpty) {
+      await _fetchVaccineHistory(_selectedChildId!);
+    } else {
       setState(() {
         _loading = false;
-        _message = 'ID Balita tidak ditemukan. Mohon pilih balita aktif.';
+        _message = 'Tidak ada data balita terdaftar.';
       });
-      return;
     }
+  }
 
-    setState(() => _loading = true);
+  Future<void> _fetchVaccineHistory(String childId) async {
+    setState(() {
+      _loading = true;
+      _message = null;
+    });
     try {
       final response = await _api.getVaccineHistory(childId);
       final body = VaccineHistoryResponse.fromJson(response.data);
@@ -73,9 +107,58 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
     }
   }
 
+  void _onChildChanged(String? newId) async {
+    if (newId == null || newId == _selectedChildId) return;
+    final selected = _children.firstWhere((c) => c['id'] == newId, orElse: () => {'id': newId, 'nama': ''});
+    setState(() {
+      _selectedChildId = newId;
+      _selectedChildName = selected['nama'];
+    });
+    await _session.setActiveChildId(newId);
+    await _fetchVaccineHistory(newId);
+  }
+
+  Widget _buildChildSelector() {
+    if (_children.length <= 1) return const SizedBox.shrink();
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFF1565C0).withValues(alpha: 0.3)),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.child_care, color: Color(0xFF1565C0), size: 20),
+          const SizedBox(width: 8),
+          const Text('Balita:', style: TextStyle(fontSize: 13, color: Colors.grey)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: _selectedChildId,
+                isExpanded: true,
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF1A237E)),
+                items: _children.map((c) => DropdownMenuItem<String>(
+                  value: c['id'] as String,
+                  child: Text(c['nama'] as String, overflow: TextOverflow.ellipsis),
+                )).toList(),
+                onChanged: _onChildChanged,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildEmptyState() {
     final isNoChild = _message != null &&
-        (_message!.contains('aktif') || _message!.contains('ID Balita'));
+        (_message!.contains('aktif') || _message!.contains('ID Balita') || _message!.contains('terdaftar'));
     final isError = _message != null &&
         (_message!.contains('Koneksi') || _message!.contains('Gagal'));
 
@@ -88,10 +171,7 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
             children: [
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.orange.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(color: Colors.orange.withValues(alpha: 0.1), shape: BoxShape.circle),
                 child: const Icon(Icons.wifi_off_outlined, size: 64, color: Colors.orange),
               ),
               const SizedBox(height: 20),
@@ -106,7 +186,7 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
               ),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: _fetchVaccineHistory,
+                onPressed: () => _fetchVaccineHistory(_selectedChildId ?? ''),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orange,
                   foregroundColor: Colors.white,
@@ -129,10 +209,7 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE3F2FD),
-                shape: BoxShape.circle,
-              ),
+              decoration: const BoxDecoration(color: Color(0xFFE3F2FD), shape: BoxShape.circle),
               child: Icon(
                 isNoChild ? Icons.child_care : Icons.vaccines_outlined,
                 size: 64,
@@ -142,8 +219,7 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
             const SizedBox(height: 20),
             Text(
               isNoChild ? 'Belum Ada Balita Aktif' : 'Belum Ada Riwayat Imunisasi',
-              style: const TextStyle(
-                  fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
@@ -171,31 +247,35 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: _fetchVaccineHistory,
+            onPressed: () => _loadChildrenThenHistory(),
             tooltip: 'Refresh',
           ),
         ],
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _message != null
-              ? RefreshIndicator(
-                  onRefresh: _fetchVaccineHistory,
-                  child: ListView(
-                    children: [
-                      const SizedBox(height: 80),
-                      _buildEmptyState(),
-                    ],
-                  ),
-                )
-              : RefreshIndicator(
-                  onRefresh: _fetchVaccineHistory,
-                  child: ListView.builder(
-                    itemCount: _historyList.length,
-                    itemBuilder: (ctx, i) =>
-                        VaccineHistoryAdapter(record: _historyList[i]),
-                  ),
-                ),
+      body: Column(
+        children: [
+          _buildChildSelector(),
+          Expanded(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : _message != null
+                    ? RefreshIndicator(
+                        onRefresh: _loadChildrenThenHistory,
+                        child: ListView(children: [
+                          const SizedBox(height: 80),
+                          _buildEmptyState(),
+                        ]),
+                      )
+                    : RefreshIndicator(
+                        onRefresh: _loadChildrenThenHistory,
+                        child: ListView.builder(
+                          itemCount: _historyList.length,
+                          itemBuilder: (ctx, i) => VaccineHistoryAdapter(record: _historyList[i]),
+                        ),
+                      ),
+          ),
+        ],
+      ),
     );
   }
 }

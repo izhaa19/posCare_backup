@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../ApiService.dart';
 import '../utils/SessionManager.dart';
+import '../Fitur_Notifikasi/NotifikasiActivity.dart';
 import 'LansiaModel.dart';
 import 'LansiaListResponse.dart';
-import 'KunjunganLansia.dart';
-import 'KunjunganListResponse.dart';
 import 'LansiaColors.dart';
 import 'LansiaDetailActivity.dart';
 import '../Fitur_Jadwal/ScheduleModel.dart';
@@ -20,45 +19,99 @@ class LansiaDashboardFragment extends StatefulWidget {
 }
 
 class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
-  final _api = ApiService();
+  final _api     = ApiService();
   final _session = SessionManager.getInstance();
 
-  List<LansiaModel> _lansiaList = [];
+  List<LansiaModel>   _lansiaList = [];
   List<ScheduleModel> _jadwalList = [];
   bool _loading = true;
+  int  _unreadCount = 0;
 
-  // Statistik
-  int _totalLansia = 0;
-  int _lakiLaki = 0;
-  int _perempuan = 0;
-  int _kunjunganBulanIni = 0;
+  // Statistik dari API stats
+  int    _totalLansia       = 0;
+  int    _lakiLaki          = 0;
+  int    _perempuan         = 0;
+  double _rataUsia          = 0;
+  int    _kunjunganBulanIni = 0;
+  int    _tidakNormal       = 0;
 
   @override
   void initState() {
     super.initState();
     _fetchData();
+    _fetchUnreadCount();
+  }
+
+  Future<void> _fetchUnreadCount() async {
+    try {
+      final response = await _api.countUnreadNotifikasi();
+      if (response.data['success'] == true) {
+        if (mounted) setState(() => _unreadCount = response.data['unread'] ?? 0);
+      }
+    } catch (_) {}
   }
 
   Future<void> _fetchData() async {
     setState(() => _loading = true);
     try {
-      final userId = _session.getUserId();
-      final lansiaRes = await _api.getLansiaByUser(userId);
-      final lansiaBody = LansiaListResponse.fromJson(lansiaRes.data);
-      if (lansiaBody.success) {
-        _lansiaList = lansiaBody.data;
-        _totalLansia = _lansiaList.length;
-        _lakiLaki = _lansiaList.where((l) => l.jenisKelamin.toUpperCase() == 'L').length;
-        _perempuan = _lansiaList.where((l) => l.jenisKelamin.toUpperCase() == 'P').length;
+      // Fetch paralel
+      final results = await Future.wait([
+        _api.getLansiaByUser(_session.getUserId()),
+        _api.getJadwalLansia(),
+        _api.getLansiaDashboardStats(),
+      ]);
+
+      // Lansia list
+      final lansiaRes = results[0];
+      if (lansiaRes.data['success'] == true) {
+        final list = (lansiaRes.data['data'] as List)
+            .map((e) => LansiaModel.fromJson(e))
+            .toList();
+        _lansiaList = list;
       }
 
-      // Jadwal lansia
-      final jadwalRes = await _api.getPosyanduSchedule();
-      final jadwalBody = ScheduleListResponse.fromJson(jadwalRes.data);
+      // Jadwal
+      final jadwalBody = ScheduleListResponse.fromJson(results[1].data);
       if (jadwalBody.success) {
-        _jadwalList = jadwalBody.schedules
-            .where((j) => j.namaKegiatan.toLowerCase().contains('lansia'))
-            .toList();
+        final now   = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+
+        final hariIni   = <ScheduleModel>[];
+        final mendatang = <ScheduleModel>[];
+        final lewat     = <ScheduleModel>[];
+
+        for (final j in jadwalBody.schedules) {
+          try {
+            final tgl = DateTime.parse(j.tanggal);
+            final tglOnly = DateTime(tgl.year, tgl.month, tgl.day);
+            if (tglOnly.isAtSameMomentAs(today)) {
+              hariIni.add(j);
+            } else if (tglOnly.isAfter(today)) {
+              mendatang.add(j);
+            } else {
+              lewat.add(j);
+            }
+          } catch (_) {
+            mendatang.add(j);
+          }
+        }
+
+        // Urutkan mendatang dari yang paling dekat, lewat dari yang paling baru
+        mendatang.sort((a, b) => a.tanggal.compareTo(b.tanggal));
+        lewat.sort((a, b) => b.tanggal.compareTo(a.tanggal));
+
+        _jadwalList = [...hariIni, ...mendatang, ...lewat];
+      }
+
+      // Stats
+      final statsData = results[2].data['data'];
+      if (statsData != null) {
+        _totalLansia       = statsData['total_lansia']        ?? 0;
+        _lakiLaki          = statsData['total_laki']          ?? 0;
+        _perempuan         = statsData['total_perempuan']     ?? 0;
+        _rataUsia          = (statsData['rata_rata_usia'] ?? 0).toDouble();
+        _kunjunganBulanIni = statsData['kunjungan_bulan_ini'] ?? 0;
+        _tidakNormal       = statsData['tidak_normal']        ?? 0;
       }
     } catch (_) {}
     if (mounted) setState(() => _loading = false);
@@ -73,13 +126,46 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
         color: LansiaColors.primary,
         child: CustomScrollView(
           slivers: [
-            // Header
+            // ── Header ──────────────────────────────────────────
             SliverAppBar(
               expandedHeight: 130,
               pinned: true,
               automaticallyImplyLeading: false,
               backgroundColor: LansiaColors.primary,
               actions: [
+                Stack(
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.notifications_outlined, color: Colors.white),
+                      onPressed: () async {
+                        await Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const NotifikasiActivity(isLansiaMode: true)));
+                        _fetchUnreadCount();
+                      },
+                    ),
+                    if (_unreadCount > 0)
+                      Positioned(
+                        right: 8,
+                        top: 8,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                          child: Text(
+                            _unreadCount > 99 ? '99+' : '$_unreadCount',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
                 IconButton(
                   icon: const Icon(Icons.refresh, color: Colors.white),
                   onPressed: _fetchData,
@@ -91,15 +177,11 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                   child: SafeArea(
                     child: Stack(
                       children: [
-                        // Switch center absolut
                         if (widget.switchWidget != null)
                           Positioned(
-                            top: 8,
-                            left: 0,
-                            right: 0,
+                            top: 8, left: 0, right: 0,
                             child: Center(child: widget.switchWidget!),
                           ),
-                        // Teks nama di bawah switch
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 52, 20, 0),
                           child: Column(
@@ -125,82 +207,101 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
             ),
 
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Statistik cards
-                    _sectionTitle('📊 Ringkasan'),
-                    const SizedBox(height: 10),
-                    _loading
-                        ? const Center(child: CircularProgressIndicator(color: LansiaColors.primary))
-                        : GridView.count(
-                            crossAxisCount: 2,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                            childAspectRatio: 1.6,
-                            children: [
-                              _statCard('Total Lansia', '$_totalLansia', Icons.people, LansiaColors.primary),
-                              _statCard('Laki-laki', '$_lakiLaki', Icons.male, Colors.blue),
-                              _statCard('Perempuan', '$_perempuan', Icons.female, Colors.pink),
-                              _statCard('Rata-rata Usia',
-                                  _lansiaList.isEmpty
-                                      ? '-'
-                                      : '${(_lansiaList.map((l) => l.getUsia()).reduce((a, b) => a + b) / _lansiaList.length).toStringAsFixed(0)} th',
-                                  Icons.cake, Colors.orange),
-                            ],
-                          ),
+              child: _loading
+                  ? const Padding(
+                      padding: EdgeInsets.only(top: 60),
+                      child: Center(child: CircularProgressIndicator(color: LansiaColors.primary)),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // ── Ringkasan ──────────────────────────
+                          _sectionTitle('📊 Ringkasan'),
+                          const SizedBox(height: 10),
+                          // Baris 1: Total & Kunjungan bulan ini
+                          Row(children: [
+                            Expanded(child: _statCard('Total Lansia', '$_totalLansia',
+                                Icons.people, LansiaColors.primary)),
+                            const SizedBox(width: 10),
+                            Expanded(child: _statCard('Kunjungan Bulan Ini', '$_kunjunganBulanIni',
+                                Icons.event_available, Colors.teal)),
+                          ]),
+                          const SizedBox(height: 10),
+                          // Baris 2: Laki-laki & Perempuan
+                          Row(children: [
+                            Expanded(child: _statCard('Laki-laki', '$_lakiLaki',
+                                Icons.male, Colors.blue)),
+                            const SizedBox(width: 10),
+                            Expanded(child: _statCard('Perempuan', '$_perempuan',
+                                Icons.female, Colors.pink)),
+                          ]),
+                          const SizedBox(height: 10),
+                          // Baris 3: Rata-rata usia & Perlu perhatian
+                          Row(children: [
+                            Expanded(child: _statCard(
+                                'Rata-rata Usia',
+                                _totalLansia == 0 ? '-' : '${_rataUsia.toStringAsFixed(0)} th',
+                                Icons.cake, Colors.orange)),
+                            const SizedBox(width: 10),
+                            Expanded(child: _statCardAlert(
+                                'Perlu Perhatian', '$_tidakNormal',
+                                Icons.warning_amber_rounded,
+                                _tidakNormal > 0 ? Colors.red : Colors.green)),
+                          ]),
 
-                    const SizedBox(height: 20),
+                          const SizedBox(height: 20),
 
-                    // Jadwal lansia
-                    _sectionTitle('📅 Jadwal Posyandu Lansia'),
-                    const SizedBox(height: 10),
-                    if (_jadwalList.isEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Row(children: [
-                          Icon(Icons.info_outline, color: Colors.grey),
-                          SizedBox(width: 8),
-                          Text('Belum ada jadwal posyandu lansia.',
-                              style: TextStyle(color: Colors.grey)),
-                        ]),
-                      )
-                    else
-                      SizedBox(
-                        height: 160,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          itemCount: _jadwalList.length,
-                          itemBuilder: (ctx, i) => ScheduleAdapter(schedule: _jadwalList[i]),
-                        ),
+                          // ── Jadwal ─────────────────────────────
+                          _sectionTitle('📅 Jadwal Posyandu Lansia'),
+                          const SizedBox(height: 10),
+                          if (_jadwalList.isEmpty)
+                            _emptyCard('Belum ada jadwal posyandu lansia.')
+                          else
+                            SizedBox(
+                              height: 160,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                padding: const EdgeInsets.symmetric(horizontal: 2),
+                                itemCount: _jadwalList.length,
+                                itemBuilder: (ctx, i) => SizedBox(
+                                  width: MediaQuery.of(ctx).size.width * 0.72,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(right: 10),
+                                    child: ScheduleAdapter(schedule: _jadwalList[i]),
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                          const SizedBox(height: 20),
+
+                          // ── Data Lansia ────────────────────────
+                          if (_lansiaList.isNotEmpty) ...[
+                            _sectionTitle('👴 Data Lansia'),
+                            const SizedBox(height: 10),
+                            ..._lansiaList.take(3).map((l) => _lansiaCard(l)),
+                            if (_lansiaList.length > 3)
+                              TextButton(
+                                onPressed: () {},
+                                child: Text('Lihat semua ${_lansiaList.length} lansia →',
+                                    style: const TextStyle(color: LansiaColors.primary)),
+                              ),
+                          ] else ...[
+                            _sectionTitle('👴 Data Lansia'),
+                            const SizedBox(height: 10),
+                            _emptyCard(
+                              SessionManager.getInstance().getHasBalita()
+                                  ? 'Anda terdaftar sebagai orang tua balita. Data lansia akan muncul jika kader mendaftarkan anggota keluarga lansia Anda.'
+                                  : 'Belum ada data lansia. Hubungi kader posyandu untuk mendaftarkan anggota keluarga lansia Anda.',
+                            ),
+                          ],
+
+                          const SizedBox(height: 16),
+                        ],
                       ),
-
-                    const SizedBox(height: 20),
-
-                    // Daftar lansia terbaru
-                    if (_lansiaList.isNotEmpty) ...[
-                      _sectionTitle('👴 Data Lansia'),
-                      const SizedBox(height: 10),
-                      ..._lansiaList.take(3).map((lansia) => _lansiaCard(lansia)),
-                      if (_lansiaList.length > 3)
-                        TextButton(
-                          onPressed: () {},
-                          child: Text('Lihat semua ${_lansiaList.length} lansia →',
-                              style: const TextStyle(color: LansiaColors.primary)),
-                        ),
-                    ],
-                  ],
-                ),
-              ),
+                    ),
             ),
           ],
         ),
@@ -208,11 +309,26 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
     );
   }
 
+  // ── Widgets ──────────────────────────────────────────────────
+
   Widget _sectionTitle(String title) => Text(title,
       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: LansiaColors.dark));
 
+  Widget _emptyCard(String msg) => Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(children: [
+          const Icon(Icons.info_outline, color: LansiaColors.primary),
+          const SizedBox(width: 8),
+          Expanded(child: Text(msg, style: const TextStyle(color: Colors.grey, fontSize: 13))),
+        ]),
+      );
+
   Widget _statCard(String label, String value, IconData icon, Color color) => Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
@@ -239,34 +355,86 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
         ]),
       );
 
+  // Card dengan badge warna berbeda tergantung kondisi
+  Widget _statCardAlert(String label, String value, IconData icon, Color color) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 6)],
+        ),
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 20, color: color),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color)),
+              Text(label, style: TextStyle(fontSize: 11, color: color.withValues(alpha: 0.8))),
+            ],
+          )),
+        ]),
+      );
+
   Widget _lansiaCard(LansiaModel lansia) => Container(
         margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6)],
         ),
         child: InkWell(
+          borderRadius: BorderRadius.circular(12),
           onTap: () => Navigator.push(context,
               MaterialPageRoute(builder: (_) => LansiaDetailActivity(lansia: lansia))),
-          child: Row(children: [
-            CircleAvatar(
-              backgroundColor: LansiaColors.primary.withValues(alpha: 0.15),
-              child: Text(lansia.namaLengkap[0].toUpperCase(),
-                  style: const TextStyle(color: LansiaColors.primary, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(lansia.namaLengkap, style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text('${lansia.getGenderDisplay()} • ${lansia.getUsia()} tahun',
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
-              ],
-            )),
-            const Icon(Icons.chevron_right, color: Colors.grey),
-          ]),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(children: [
+              // Avatar
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: LansiaColors.primary.withValues(alpha: 0.15),
+                child: Text(lansia.namaLengkap[0].toUpperCase(),
+                    style: const TextStyle(
+                        color: LansiaColors.primary, fontWeight: FontWeight.bold, fontSize: 18)),
+              ),
+              const SizedBox(width: 12),
+              // Info
+              Expanded(child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(lansia.namaLengkap,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                  const SizedBox(height: 2),
+                  Text('${lansia.getGenderDisplay()} • ${lansia.getUsia()} tahun',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                  if (lansia.alamat.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Row(children: [
+                      const Icon(Icons.location_on_outlined, size: 12, color: Colors.grey),
+                      const SizedBox(width: 2),
+                      Expanded(
+                        child: Text(lansia.alamat,
+                            style: const TextStyle(fontSize: 11, color: Colors.grey),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                      ),
+                    ]),
+                  ],
+                ],
+              )),
+              const Icon(Icons.chevron_right, color: Colors.grey),
+            ]),
+          ),
         ),
       );
 }

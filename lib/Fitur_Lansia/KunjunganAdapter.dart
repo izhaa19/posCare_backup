@@ -3,158 +3,194 @@ import 'KunjunganLansia.dart';
 import 'LansiaColors.dart';
 import '../utils/DateUtils.dart';
 
-class KunjunganAdapter extends StatelessWidget {
+class KunjunganAdapter extends StatefulWidget {
   final KunjunganLansia kunjungan;
-  const KunjunganAdapter({super.key, required this.kunjungan});
+  final bool initiallyExpanded;
+
+  const KunjunganAdapter({
+    super.key,
+    required this.kunjungan,
+    this.initiallyExpanded = false,
+  });
+
+  @override
+  State<KunjunganAdapter> createState() => _KunjunganAdapterState();
+}
+
+class _KunjunganAdapterState extends State<KunjunganAdapter> {
+  late bool _expanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _expanded = widget.initiallyExpanded;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final k = widget.kunjungan;
+
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 8,
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 6,
               offset: const Offset(0, 2)),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header tanggal
-            Row(
-              children: [
+      child: Column(
+        children: [
+          // ── Header (selalu terlihat, tap untuk expand) ──
+          InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: Row(children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(7),
                   decoration: BoxDecoration(
                     color: LansiaColors.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(Icons.calendar_today,
-                      size: 18, color: LansiaColors.primary),
+                      size: 16, color: LansiaColors.primary),
                 ),
                 const SizedBox(width: 10),
-                Text(
-                  AppDateUtils.formatDate(kunjungan.tanggalKunjungan),
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: LansiaColors.dark),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppDateUtils.formatDate(k.tanggalKunjungan),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: LansiaColors.dark),
+                      ),
+                      // Ringkasan singkat di header
+                      Text(
+                        _buildSummary(k),
+                        style: const TextStyle(fontSize: 11, color: Colors.grey),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
-                if (kunjungan.adaKeluhan)
+                // Badge keluhan
+                if (k.adaKeluhan)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    margin: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                     decoration: BoxDecoration(
                       color: Colors.orange.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text('Ada Keluhan',
+                    child: const Text('Keluhan',
                         style: TextStyle(
                             fontSize: 10,
                             color: Colors.orange,
                             fontWeight: FontWeight.bold)),
                   ),
-              ],
-            ),
-            const Divider(height: 16),
-
-            // Data kesehatan
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                if (kunjungan.tekananDarah != null)
-                  _healthCard(
-                    Icons.favorite,
-                    'Tekanan Darah',
-                    kunjungan.tekananDarah!,
-                    kunjungan.getStatusTensiDisplay(),
-                    _statusColor(kunjungan.statusTensi),
-                  ),
-                if (kunjungan.gulaDarah != null)
-                  _healthCard(
-                    Icons.water_drop,
-                    'Gula Darah',
-                    '${kunjungan.gulaDarah} mg/dL',
-                    kunjungan.getStatusGulaDisplay(),
-                    _statusColor(kunjungan.statusGula),
-                  ),
-                if (kunjungan.beratBadan != null)
-                  _healthCard(
-                    Icons.monitor_weight,
-                    'Berat Badan',
-                    '${kunjungan.beratBadan} kg',
-                    '',
-                    LansiaColors.primary,
-                  ),
-                if (kunjungan.kolesterol != null)
-                  _healthCard(
-                    Icons.bloodtype,
-                    'Kolesterol',
-                    '${kunjungan.kolesterol} mg/dL',
-                    kunjungan.getStatusKolesterolDisplay(),
-                    _statusColor(kunjungan.statusKolesterol),
-                  ),
-                if (kunjungan.asamUrat != null)
-                  _healthCard(
-                    Icons.science,
-                    'Asam Urat',
-                    '${kunjungan.asamUrat} mg/dL',
-                    kunjungan.getStatusAsamUratDisplay(),
-                    _statusColor(kunjungan.statusAsamUrat),
-                  ),
-              ],
-            ),
-
-            if (kunjungan.keluhan != null && kunjungan.keluhan!.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.orange.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
+                Icon(
+                  _expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                  color: Colors.grey,
+                  size: 20,
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.info_outline,
-                        size: 14, color: Colors.orange),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        'Keluhan: ${kunjungan.keluhan}',
-                        style: const TextStyle(
-                            fontSize: 12, color: Colors.black87),
+              ]),
+            ),
+          ),
+
+          // ── Detail (hanya muncul saat expanded) ──
+          if (_expanded) ...[
+            const Divider(height: 1, indent: 14, endIndent: 14),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Grid data kesehatan
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      if (k.tekananDarah != null)
+                        _healthCard(Icons.favorite, 'Tekanan Darah',
+                            k.tekananDarah!, k.getStatusTensiDisplay(),
+                            _statusColor(k.statusTensi)),
+                      if (k.gulaDarah != null)
+                        _healthCard(Icons.water_drop, 'Gula Darah',
+                            '${k.gulaDarah} mg/dL', k.getStatusGulaDisplay(),
+                            _statusColor(k.statusGula)),
+                      if (k.beratBadan != null)
+                        _healthCard(Icons.monitor_weight, 'Berat Badan',
+                            '${k.beratBadan} kg', '', LansiaColors.primary),
+                      if (k.kolesterol != null)
+                        _healthCard(Icons.bloodtype, 'Kolesterol',
+                            '${k.kolesterol} mg/dL', k.getStatusKolesterolDisplay(),
+                            _statusColor(k.statusKolesterol)),
+                      if (k.asamUrat != null)
+                        _healthCard(Icons.science, 'Asam Urat',
+                            '${k.asamUrat} mg/dL', k.getStatusAsamUratDisplay(),
+                            _statusColor(k.statusAsamUrat)),
+                    ],
+                  ),
+
+                  // Keluhan
+                  if (k.keluhan != null && k.keluhan!.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.orange.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.info_outline, size: 14, color: Colors.orange),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text('Keluhan: ${k.keluhan}',
+                                style: const TextStyle(fontSize: 12, color: Colors.black87)),
+                          ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-              ),
-            ],
 
-            if (kunjungan.catatanBidan != null &&
-                kunjungan.catatanBidan!.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                'Catatan: ${kunjungan.catatanBidan}',
-                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  // Catatan bidan
+                  if (k.catatanBidan != null && k.catatanBidan!.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text('Catatan: ${k.catatanBidan}',
+                        style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                  ],
+                ],
               ),
-            ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 
-  Widget _healthCard(
-      IconData icon, String label, String value, String status, Color color) {
+  // Ringkasan singkat untuk header
+  String _buildSummary(KunjunganLansia k) {
+    final parts = <String>[];
+    if (k.tekananDarah != null) parts.add('TD: ${k.tekananDarah}');
+    if (k.gulaDarah != null) parts.add('GD: ${k.gulaDarah}');
+    if (k.beratBadan != null) parts.add('BB: ${k.beratBadan} kg');
+    if (parts.isEmpty) return 'Tap untuk lihat detail';
+    return parts.join(' • ');
+  }
+
+  Widget _healthCard(IconData icon, String label, String value,
+      String status, Color color) {
     return Container(
       width: 140,
       padding: const EdgeInsets.all(10),
@@ -170,14 +206,14 @@ class KunjunganAdapter extends StatelessWidget {
             Icon(icon, size: 14, color: color),
             const SizedBox(width: 4),
             Text(label,
-                style: TextStyle(fontSize: 10, color: color, fontWeight: FontWeight.w600)),
+                style: TextStyle(
+                    fontSize: 10, color: color, fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
           if (status.isNotEmpty)
-            Text(status,
-                style: TextStyle(fontSize: 10, color: color)),
+            Text(status, style: TextStyle(fontSize: 10, color: color)),
         ],
       ),
     );
@@ -186,10 +222,8 @@ class KunjunganAdapter extends StatelessWidget {
   Color _statusColor(String? status) {
     if (status == null) return LansiaColors.primary;
     if (status.contains('normal')) return const Color(0xFF10B981);
-    if (status.contains('tinggi') || status.contains('hipertensi'))
-      return Colors.red;
-    if (status.contains('pre') || status.contains('batas'))
-      return Colors.orange;
+    if (status.contains('tinggi') || status.contains('hipertensi')) return Colors.red;
+    if (status.contains('pre') || status.contains('batas')) return Colors.orange;
     return Colors.grey;
   }
 }

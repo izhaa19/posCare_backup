@@ -93,7 +93,9 @@ class _LansiaFragmentState extends State<LansiaFragment> {
                         EmptyStateWidget(
                           icon: Icons.elderly_outlined,
                           title: 'Belum Ada Data Lansia',
-                          subtitle: 'Data lansia yang terdaftar akan muncul di sini.\nHubungi kader posyandu untuk mendaftarkan anggota keluarga lansia Anda.',
+                          subtitle: _session.getHasBalita()
+                              ? 'Akun Anda terdaftar sebagai orang tua balita.\nData lansia akan muncul di sini jika kader posyandu mendaftarkan anggota keluarga lansia Anda.'
+                              : 'Data lansia yang terdaftar akan muncul di sini.\nHubungi kader posyandu untuk mendaftarkan anggota keluarga lansia Anda.',
                           iconColor: LansiaColors.primary,
                           titleColor: LansiaColors.dark,
                         ),

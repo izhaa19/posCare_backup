@@ -29,6 +29,10 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
   bool _loadingChildren = true;
   bool _isErrorChildren = false;
 
+  // Child selector untuk progress imunisasi
+  String? _selectedChildId;
+  String? _selectedChildName;
+
   int _baikCount = 0, _kurangCount = 0, _burukCount = 0, _belumCount = 0;
 
   String _vaccineProgressText = '';
@@ -67,9 +71,18 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
         _allChildren = body.data;
         _computeNutritionStats();
         if (_allChildren.isNotEmpty) {
-          final firstChildId = _allChildren.first.childId.toString();
-          await _session.setActiveChildId(firstChildId);
-          _fetchVaccineProgress(firstChildId);
+          // Pertahankan pilihan anak sebelumnya jika masih valid
+          final savedId = _session.getActiveChildId();
+          final validSaved = savedId != null && _allChildren.any((c) => c.childId.toString() == savedId);
+          final activeId = validSaved ? savedId! : _allChildren.first.childId.toString();
+          final activeChild = _allChildren.firstWhere((c) => c.childId.toString() == activeId);
+          
+          setState(() {
+            _selectedChildId = activeId;
+            _selectedChildName = activeChild.name;
+          });
+          await _session.setActiveChildId(activeId);
+          _fetchVaccineProgress(activeId);
         }
       } else {
         setState(() => _isErrorChildren = true);
@@ -295,10 +308,74 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
                     ],
 
                     // Progress Imunisasi
-                    if (!_loadingVaccine && _vaccineProgressText.isNotEmpty) ...[
+                    if (_allChildren.isNotEmpty) ...[
                       _sectionTitle('💉 Progress Imunisasi'),
-                      const SizedBox(height: 10),
-                      _buildVaccineCard(),
+                      const SizedBox(height: 6),
+                      // Child selector untuk imunisasi
+                      if (_allChildren.length > 1)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: const Color(0xFF1565C0).withValues(alpha: 0.3)),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.child_care, color: Color(0xFF1565C0), size: 18),
+                              const SizedBox(width: 8),
+                              const Text('Balita:', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                    value: _selectedChildId,
+                                    isExpanded: true,
+                                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1A237E)),
+                                    items: _allChildren.map((c) => DropdownMenuItem<String>(
+                                      value: c.childId.toString(),
+                                      child: Text(c.name, overflow: TextOverflow.ellipsis),
+                                    )).toList(),
+                                    onChanged: (newId) async {
+                                      if (newId == null || newId == _selectedChildId) return;
+                                      final child = _allChildren.firstWhere((c) => c.childId.toString() == newId);
+                                      setState(() {
+                                        _selectedChildId = newId;
+                                        _selectedChildName = child.name;
+                                      });
+                                      await _session.setActiveChildId(newId);
+                                      _fetchVaccineProgress(newId);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      _loadingVaccine
+                          ? Container(
+                              padding: const EdgeInsets.all(24),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 10, offset: const Offset(0, 3))],
+                              ),
+                              child: const Center(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                                    SizedBox(width: 12),
+                                    Text('Memuat data imunisasi...', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : _vaccineProgressText.isNotEmpty
+                              ? _buildVaccineCard()
+                              : const SizedBox.shrink(),
                       const SizedBox(height: 20),
                     ],
                   ],

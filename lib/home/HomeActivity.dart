@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../ApiService.dart';
 import '../utils/SessionManager.dart';
+import '../utils/NotificationService.dart';
 import '../login/LoginActivity.dart';
 import '../login/GenericResponse.dart';
 import '../Fitur_HalamanUtama/ParentDashboardFragment.dart';
@@ -36,38 +37,63 @@ class _HomeActivityState extends State<HomeActivity> {
     _checkUserValidity();
     _setInitialTab();
     _autoDetectMode();
+    // Perbarui FCM token setiap kali app dibuka agar notifikasi selalu terkirim
+    NotificationService().saveToken();
   }
 
   Future<void> _autoDetectMode() async {
-    // Cek apakah ada preferensi tersimpan
-    final savedMode = _session.getSavedLansiaMode();
-    if (savedMode) {
-      if (mounted) setState(() => _isLansiaMode = true);
+    // Jika sudah pernah dideteksi saat login, langsung pakai preferensi tersimpan
+    if (_session.isDataDetected()) {
+      final savedMode = _session.getSavedLansiaMode();
+      if (mounted) setState(() => _isLansiaMode = savedMode);
       return;
     }
 
-    // Kalau belum ada preferensi, auto-detect dari data lansia
+    // Fallback untuk user yang login sebelum fitur ini ada (session lama)
     final userId = _session.getUserId();
     if (userId == 0) return;
     try {
-      final response = await _api.getLansiaByUser(userId);
-      final data = response.data;
-      if (data is Map && data['success'] == true) {
-        final list = data['data'] as List?;
-        if (list != null && list.isNotEmpty && mounted) {
-          setState(() => _isLansiaMode = true);
-          _session.saveLansiaMode(true);
-        }
+      final results = await Future.wait([
+        _api.getChildrenByUser(userId.toString()).catchError((_) => null),
+        _api.getLansiaByUser(userId).catchError((_) => null),
+      ]);
+      bool detectedBalita = false;
+      bool detectedLansia = false;
+
+      final balitaData = results[0]?.data;
+      if (balitaData is Map && balitaData['success'] == true) {
+        final list = balitaData['data'] as List?;
+        if (list != null && list.isNotEmpty) detectedBalita = true;
       }
+      final lansiaData = results[1]?.data;
+      if (lansiaData is Map && lansiaData['success'] == true) {
+        final list = lansiaData['data'] as List?;
+        if (list != null && list.isNotEmpty) detectedLansia = true;
+      }
+      if (_session.getLevel().toLowerCase() == 'wali_lansia') detectedLansia = true;
+      if (_session.getLevel().toLowerCase() == 'orangtua_lansia') {
+        detectedBalita = true;
+        detectedLansia = true;
+      }
+
+      await _session.saveHasBalita(detectedBalita);
+      await _session.saveHasLansia(detectedLansia);
+      await _session.markDataDetected();
+
+      // Mode awal: lansia jika hanya punya lansia, balita untuk yang lain
+      final isLansiaMode = detectedLansia && !detectedBalita;
+      await _session.saveLansiaMode(isLansiaMode);
+      if (mounted) setState(() => _isLansiaMode = isLansiaMode);
     } catch (_) {}
   }
 
   void _checkRole() {
     final role = _session.getLevel();
-    if (role.toLowerCase() != 'orangtua') {
+    final allowed = ['orangtua', 'wali_lansia', 'orangtua_lansia'];
+    if (!allowed.contains(role.toLowerCase())) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Akses Gagal. Aplikasi ini hanya untuk orang tua.')));
+            const SnackBar(content: Text('Akses Gagal. Aplikasi ini hanya untuk orang tua / pendamping lansia.')));
         await _session.logoutUser();
         if (!mounted) return;
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginActivity()));

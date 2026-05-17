@@ -18,16 +18,12 @@ class EdukasiModel {
   });
 
   factory EdukasiModel.fromJson(Map<String, dynamic> json) => EdukasiModel(
-        // Laravel kirim 'id', PHP lama kirim 'id_edukasi'
         idArticle: int.tryParse((json['id'] ?? json['id_edukasi'])?.toString() ?? '0') ?? 0,
-        // Laravel kirim 'title', PHP lama kirim 'judul'
         judul: json['title'] ?? json['judul'] ?? '',
-        kontenSingkat: json['konten_singkat'] ?? '',
-        tanggalPublikasi: json['tanggal_publikasi'] ?? '',
-        // Laravel kirim 'thumbnail', PHP lama kirim 'url_gambar'
+        kontenSingkat: json['konten_singkat'] ?? json['deskripsi'] ?? '',
+        tanggalPublikasi: json['tanggal_publikasi'] ?? json['created_at'] ?? '',
         urlGambar: json['thumbnail'] ?? json['url_gambar'] ?? '',
         platform: json['platform'] ?? '',
-        // Laravel kirim 'url' atau 'tautan'
         contentUrl: json['url'] ?? json['tautan'] ?? '',
       );
 }

@@ -11,47 +11,104 @@ class ResetPasswordActivity extends StatefulWidget {
 }
 
 class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
-  final _emailCtrl = TextEditingController();
-  bool _loading = false;
-  String? _error;
+  final _nikCtrl    = TextEditingController();
+  final _notelpCtrl = TextEditingController();
+  bool _loading     = false;
+  String? _errNik, _errNotelp;
   final _api = ApiService();
 
-  Future<void> _kirimOtp() async {
-    final email = _emailCtrl.text.trim();
-    if (email.isEmpty) {
-      setState(() => _error = 'Email wajib diisi');
-      return;
-    }
-    if (!email.contains('@')) {
-      setState(() => _error = 'Format email tidak valid');
-      return;
-    }
+  bool _validate() {
+    final nik    = _nikCtrl.text.trim();
+    final notelp = _notelpCtrl.text.trim();
+    setState(() {
+      _errNik = nik.isEmpty
+          ? 'NIK wajib diisi'
+          : (nik.length != 16 || !RegExp(r'^\d+$').hasMatch(nik))
+              ? 'NIK harus 16 digit angka'
+              : null;
+      _errNotelp = notelp.isEmpty
+          ? 'Nomor telepon wajib diisi'
+          : !RegExp(r'^08\d{8,11}$').hasMatch(notelp)
+              ? 'Format: 08 diikuti 8–11 digit angka'
+              : null;
+    });
+    return _errNik == null && _errNotelp == null;
+  }
 
-    setState(() { _loading = true; _error = null; });
+  Future<void> _verifikasi() async {
+    if (!_validate()) return;
+    setState(() => _loading = true);
     try {
-      final response = await _api.requestPasswordReset(email);
-      final data = response.data;
-      if (!mounted) return;
-
+      final response = await _api.requestPasswordReset(
+        nik:    _nikCtrl.text.trim(),
+        noTelp: _notelpCtrl.text.trim(),
+      );
+      final data    = response.data;
       final success = data['success'] ?? false;
       final message = data['message'] ?? '';
 
+      if (!mounted) return;
       if (success) {
-        // Navigasi ke halaman set password baru dengan email
+        final userId = data['data']['user_id'] as int;
         Navigator.push(context, MaterialPageRoute(
           builder: (_) => SetNewPasswordActivity(
-            email: email,
+            userId:      userId,
             isLansiaMode: widget.isLansiaMode,
           ),
         ));
       } else {
-        setState(() => _error = message);
+        // Tampilkan error di field yang relevan
+        final msg = message.toLowerCase();
+        if (msg.contains('nik')) {
+          setState(() => _errNik = message);
+        } else if (msg.contains('telepon') || msg.contains('cocok')) {
+          setState(() => _errNotelp = message);
+        } else {
+          setState(() => _errNik = message);
+        }
       }
     } catch (e) {
-      setState(() => _error = 'Gagal terhubung ke server. Periksa jaringan Anda.');
+      setState(() => _errNik = 'Gagal terhubung ke server. Periksa jaringan Anda.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Widget _buildField(String label, TextEditingController ctrl, String? error,
+      {TextInputType? keyboardType, IconData? icon}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: ctrl,
+          keyboardType: keyboardType,
+          onChanged: (_) => setState(() {
+            _errNik    = null;
+            _errNotelp = null;
+          }),
+          decoration: InputDecoration(
+            labelText: label,
+            prefixIcon: icon != null ? Icon(icon) : null,
+            border: const OutlineInputBorder(),
+            enabledBorder: OutlineInputBorder(
+              borderSide: error != null
+                  ? const BorderSide(color: Colors.red, width: 1.5)
+                  : const BorderSide(color: Colors.grey),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: error != null
+                  ? const BorderSide(color: Colors.red, width: 2)
+                  : BorderSide(color: widget.isLansiaMode ? const Color(0xFF10B981) : const Color(0xFF1976D2), width: 2),
+            ),
+          ),
+        ),
+        if (error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, left: 4),
+            child: Text(error, style: const TextStyle(color: Colors.red, fontSize: 12)),
+          ),
+      ],
+    );
   }
 
   @override
@@ -72,24 +129,18 @@ class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Masukkan email yang terdaftar. Kode OTP akan dikirim ke email Anda.',
+              'Masukkan NIK dan nomor telepon yang terdaftar untuk memverifikasi identitas Anda.',
               style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
             const SizedBox(height: 24),
-            TextField(
-              controller: _emailCtrl,
-              keyboardType: TextInputType.emailAddress,
-              onChanged: (_) => setState(() => _error = null),
-              decoration: InputDecoration(
-                labelText: 'Email',
-                prefixIcon: const Icon(Icons.email_outlined),
-                border: const OutlineInputBorder(),
-                errorText: _error,
-              ),
-            ),
+            _buildField('NIK (16 digit)', _nikCtrl, _errNik,
+                keyboardType: TextInputType.number, icon: Icons.credit_card),
+            const SizedBox(height: 16),
+            _buildField('No. Telepon', _notelpCtrl, _errNotelp,
+                keyboardType: TextInputType.phone, icon: Icons.phone_outlined),
             const SizedBox(height: 24),
             ElevatedButton(
-              onPressed: _loading ? null : _kirimOtp,
+              onPressed: _loading ? null : _verifikasi,
               style: ElevatedButton.styleFrom(
                 backgroundColor: themeColor,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -97,7 +148,7 @@ class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
               child: _loading
                   ? const SizedBox(height: 20, width: 20,
                       child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : const Text('Kirim Kode OTP', style: TextStyle(fontSize: 16, color: Colors.white)),
+                  : const Text('Verifikasi', style: TextStyle(fontSize: 16, color: Colors.white)),
             ),
           ],
         ),

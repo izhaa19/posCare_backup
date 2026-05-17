@@ -170,7 +170,11 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
               iconColor: LansiaColors.primary,
             )
           else
-            ..._kunjunganList.map((k) => KunjunganAdapter(kunjungan: k)),
+            ..._kunjunganList.asMap().entries.map((e) =>
+                KunjunganAdapter(
+                  kunjungan: e.value,
+                  initiallyExpanded: e.key == 0, // kunjungan terbaru langsung terbuka
+                )),
           const SizedBox(height: 24),
         ],
       ),
@@ -590,7 +594,9 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
           if (lansia.namaWali.isNotEmpty) ...[
             _divider(),
             _infoTile(Icons.people_outline, 'Wali/Pendamping',
-                '${lansia.namaWali} (${lansia.hubunganWali})'),
+                lansia.hubunganWali.isNotEmpty
+                    ? '${lansia.namaWali} (${lansia.hubunganWali})'
+                    : lansia.namaWali),
           ],
         ],
       ),

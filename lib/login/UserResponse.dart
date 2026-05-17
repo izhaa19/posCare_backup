@@ -16,20 +16,20 @@ class UserResponse {
   });
 
   factory UserResponse.fromJson(Map<String, dynamic> json) {
-    // Data bisa ada di root atau di dalam 'data'
     final data = json['data'] as Map<String, dynamic>?;
 
     return UserResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      // Token bisa di root atau di dalam data
       token: json['token'] ?? data?['token'],
-      // User bisa di root atau di dalam data
+      // User bisa di: json['user'], data['user'], atau langsung di data (GET /api/profile)
       user: json['user'] != null
           ? UserModel.fromJson(json['user'])
           : data?['user'] != null
               ? UserModel.fromJson(data!['user'])
-              : null,
+              : data != null && data.containsKey('id')
+                  ? UserModel.fromJson(data)  // GET /api/profile langsung return data user
+                  : null,
     );
   }
 }

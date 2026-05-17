@@ -21,9 +21,9 @@ class ScheduleModel {
 
   factory ScheduleModel.fromJson(Map<String, dynamic> json) => ScheduleModel(
         id: json['id']?.toString() ?? '',
-        namaKegiatan: json['nama_kegiatan'] ?? '',
+        namaKegiatan: json['judul_kegiatan'] ?? json['nama_kegiatan'] ?? '',
         jenisKegiatan: json['jenis_kegiatan'] ?? '',
-        tanggal: json['tanggal'] ?? '',
+        tanggal: json['tanggal'] ?? json['tanggal_kegiatan'] ?? '',
         waktuMulai: json['waktu_mulai'] ?? '',
         lokasi: json['lokasi'] ?? '',
         status: json['status'] ?? '',
