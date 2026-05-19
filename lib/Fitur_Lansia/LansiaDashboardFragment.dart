@@ -25,6 +25,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
   List<LansiaModel>   _lansiaList = [];
   List<ScheduleModel> _jadwalList = [];
   bool _loading = true;
+  bool _isError = false;
   int  _unreadCount = 0;
 
   // Statistik dari API stats
@@ -52,9 +53,8 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
   }
 
   Future<void> _fetchData() async {
-    setState(() => _loading = true);
+    setState(() { _loading = true; _isError = false; });
     try {
-      // Fetch paralel
       final results = await Future.wait([
         _api.getLansiaByUser(_session.getUserId()),
         _api.getJadwalLansia(),
@@ -113,7 +113,9 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
         _kunjunganBulanIni = statsData['kunjungan_bulan_ini'] ?? 0;
         _tidakNormal       = statsData['tidak_normal']        ?? 0;
       }
-    } catch (_) {}
+    } catch (_) {
+      if (mounted) setState(() => _isError = true);
+    }
     if (mounted) setState(() => _loading = false);
   }
 
@@ -128,7 +130,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
           slivers: [
             // ── Header ──────────────────────────────────────────
             SliverAppBar(
-              expandedHeight: 130,
+              expandedHeight: MediaQuery.of(context).size.height * 0.20,
               pinned: true,
               automaticallyImplyLeading: false,
               backgroundColor: LansiaColors.primary,
@@ -183,7 +185,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                             child: Center(child: widget.switchWidget!),
                           ),
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 52, 20, 0),
+                          padding: const EdgeInsets.fromLTRB(20, 52, 100, 0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -191,10 +193,14 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                                   style: TextStyle(color: Colors.white70, fontSize: 13)),
                               const SizedBox(height: 4),
                               Text(_session.getNamaLengkap(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                       color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
                               const SizedBox(height: 2),
-                              const Text('PosCare — Posyandu Lansia Digital',
+                              const Text('posCare — Posyandu Lansia Digital',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(color: Colors.white60, fontSize: 11)),
                             ],
                           ),
@@ -211,6 +217,60 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                   ? const Padding(
                       padding: EdgeInsets.only(top: 60),
                       child: Center(child: CircularProgressIndicator(color: LansiaColors.primary)),
+                    )
+                  : _isError
+                  ? Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 40),
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8)],
+                            ),
+                            child: Column(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: Colors.orange.withValues(alpha: 0.1),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(Icons.wifi_off_outlined,
+                                      color: Colors.orange, size: 40),
+                                ),
+                                const SizedBox(height: 16),
+                                const Text('Gagal Memuat Data',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                        color: LansiaColors.dark)),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Tidak dapat terhubung ke server.\nPeriksa koneksi internet Anda.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
+                                ),
+                                const SizedBox(height: 16),
+                                ElevatedButton.icon(
+                                  onPressed: _fetchData,
+                                  icon: const Icon(Icons.refresh, size: 18),
+                                  label: const Text('Coba Lagi'),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: LansiaColors.primary,
+                                    foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10)),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     )
                   : Padding(
                       padding: const EdgeInsets.all(16),
@@ -259,14 +319,14 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                           if (_jadwalList.isEmpty)
                             _emptyCard('Belum ada jadwal posyandu lansia.')
                           else
-                            SizedBox(
-                              height: 160,
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 140, maxHeight: 160),
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
                                 padding: const EdgeInsets.symmetric(horizontal: 2),
                                 itemCount: _jadwalList.length,
                                 itemBuilder: (ctx, i) => SizedBox(
-                                  width: MediaQuery.of(ctx).size.width * 0.72,
+                                  width: MediaQuery.of(ctx).size.width * 0.70,
                                   child: Padding(
                                     padding: const EdgeInsets.only(right: 10),
                                     child: ScheduleAdapter(schedule: _jadwalList[i]),
@@ -291,10 +351,52 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                           ] else ...[
                             _sectionTitle('👴 Data Lansia'),
                             const SizedBox(height: 10),
-                            _emptyCard(
-                              SessionManager.getInstance().getHasBalita()
-                                  ? 'Anda terdaftar sebagai orang tua balita. Data lansia akan muncul jika kader mendaftarkan anggota keluarga lansia Anda.'
-                                  : 'Belum ada data lansia. Hubungi kader posyandu untuk mendaftarkan anggota keluarga lansia Anda.',
+                            Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.06),
+                                    blurRadius: 8)],
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: LansiaColors.primary.withValues(alpha: 0.1),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(Icons.elderly_outlined,
+                                        color: LansiaColors.primary, size: 28),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        const Text('Belum Ada Data Lansia',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 15,
+                                                color: LansiaColors.dark)),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          SessionManager.getInstance().getHasBalita()
+                                              ? 'Anda terdaftar sebagai orang tua balita. Data lansia akan muncul jika kader mendaftarkan anggota keluarga lansia Anda.'
+                                              : 'Data lansia yang terdaftar akan muncul di sini. Hubungi kader posyandu untuk mendaftarkan anggota keluarga lansia Anda.',
+                                          style: const TextStyle(
+                                              fontSize: 13,
+                                              color: Colors.grey,
+                                              height: 1.4),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
 
@@ -318,13 +420,29 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6)],
         ),
-        child: Row(children: [
-          const Icon(Icons.info_outline, color: LansiaColors.primary),
-          const SizedBox(width: 8),
-          Expanded(child: Text(msg, style: const TextStyle(color: Colors.grey, fontSize: 13))),
-        ]),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: LansiaColors.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.info_outline,
+                  color: LansiaColors.primary, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(msg,
+                  style: const TextStyle(
+                      fontSize: 13, color: Colors.black87, height: 1.4)),
+            ),
+          ],
+        ),
       );
 
   Widget _statCard(String label, String value, IconData icon, Color color) => Container(

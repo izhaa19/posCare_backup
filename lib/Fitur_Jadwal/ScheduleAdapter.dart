@@ -65,7 +65,6 @@ class ScheduleAdapter extends StatelessWidget {
     final theme = _getTheme();
 
     return Container(
-      width: 200,
       margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       decoration: BoxDecoration(
         gradient: theme.gradient,
@@ -79,7 +78,7 @@ class ScheduleAdapter extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -96,31 +95,38 @@ class ScheduleAdapter extends StatelessWidget {
                     fontSize: 10, color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
-            const SizedBox(height: 8),
-            // Nama kegiatan
-            Text(
-              schedule.namaKegiatan,
-              style: const TextStyle(
-                  fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            const SizedBox(height: 6),
+            // Nama kegiatan — max 2 baris
+            Expanded(
+              child: Text(
+                schedule.namaKegiatan,
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-            const Spacer(),
             // Info tanggal, waktu, lokasi
             Row(children: [
               const Icon(Icons.calendar_today, size: 11, color: Colors.white70),
               const SizedBox(width: 4),
-              Text(_formatDate(schedule.tanggal),
-                  style: const TextStyle(fontSize: 11, color: Colors.white70)),
+              Flexible(
+                child: Text(_formatDate(schedule.tanggal),
+                    style: const TextStyle(fontSize: 11, color: Colors.white70),
+                    overflow: TextOverflow.ellipsis),
+              ),
             ]),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             Row(children: [
               const Icon(Icons.access_time, size: 11, color: Colors.white70),
               const SizedBox(width: 4),
-              Text(schedule.waktuMulai,
-                  style: const TextStyle(fontSize: 11, color: Colors.white70)),
+              Flexible(
+                child: Text(schedule.waktuMulai,
+                    style: const TextStyle(fontSize: 11, color: Colors.white70),
+                    overflow: TextOverflow.ellipsis),
+              ),
             ]),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             Row(children: [
               const Icon(Icons.location_on, size: 11, color: Colors.white70),
               const SizedBox(width: 4),

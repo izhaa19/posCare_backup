@@ -64,47 +64,76 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
       body: NestedScrollView(
         headerSliverBuilder: (_, __) => [
           SliverAppBar(
-            expandedHeight: 200,
+            expandedHeight: MediaQuery.of(context).size.height * 0.28,
             pinned: true,
+            // Title hanya muncul saat header collapsed (di-scroll ke atas)
+            title: LayoutBuilder(
+              builder: (ctx, _) {
+                // Cek apakah AppBar sedang collapsed dengan melihat FlexibleSpace
+                final settings = ctx
+                    .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
+                final isCollapsed = settings != null &&
+                    settings.currentExtent <= settings.minExtent + 10;
+                return AnimatedOpacity(
+                  opacity: isCollapsed ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: const Text('Detail Lansia'),
+                );
+              },
+            ),
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(gradient: LansiaColors.headerGradient),
                 child: SafeArea(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const SizedBox(height: 8),
-                      CircleAvatar(
-                        radius: 40,
-                        backgroundColor: Colors.white,
-                        child: Text(
-                          lansia.namaLengkap.isNotEmpty
-                              ? lansia.namaLengkap[0].toUpperCase()
-                              : '?',
-                          style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                              color: LansiaColors.primary),
+                  bottom: false,
+                  child: LayoutBuilder(
+                    builder: (ctx, constraints) {
+                      const reservedBottom = 56.0;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: reservedBottom),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                              radius: 36,
+                              backgroundColor: Colors.white,
+                              child: Text(
+                                lansia.namaLengkap.isNotEmpty
+                                    ? lansia.namaLengkap[0].toUpperCase()
+                                    : '?',
+                                style: const TextStyle(
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.bold,
+                                    color: LansiaColors.primary),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 48),
+                              child: Text(lansia.namaLengkap,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold)),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${lansia.getGenderDisplay()} • ${lansia.getUsia()} tahun',
+                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(lansia.namaLengkap,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold)),
-                      Text(
-                        '${lansia.getGenderDisplay()} • ${lansia.getUsia()} tahun',
-                        style: const TextStyle(color: Colors.white70, fontSize: 13),
-                      ),
-                    ],
+                      );
+                    },
                   ),
                 ),
               ),
             ),
             backgroundColor: LansiaColors.primary,
             foregroundColor: Colors.white,
-            title: const Text('Detail Lansia'),
             actions: [
               IconButton(icon: const Icon(Icons.refresh), onPressed: _fetchKunjungan),
             ],

@@ -191,30 +191,37 @@ class _KunjunganAdapterState extends State<KunjunganAdapter> {
 
   Widget _healthCard(IconData icon, String label, String value,
       String status, Color color) {
-    return Container(
-      width: 140,
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Icon(icon, size: 14, color: color),
-            const SizedBox(width: 4),
-            Text(label,
-                style: TextStyle(
-                    fontSize: 10, color: color, fontWeight: FontWeight.w600)),
-          ]),
-          const SizedBox(height: 4),
-          Text(value,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
-          if (status.isNotEmpty)
-            Text(status, style: TextStyle(fontSize: 10, color: color)),
-        ],
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 130, maxWidth: 160),
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(icon, size: 14, color: color),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(label,
+                    style: TextStyle(
+                        fontSize: 10, color: color, fontWeight: FontWeight.w600),
+                    overflow: TextOverflow.ellipsis),
+              ),
+            ]),
+            const SizedBox(height: 4),
+            Text(value,
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+            if (status.isNotEmpty)
+              Text(status,
+                  style: TextStyle(fontSize: 10, color: color),
+                  overflow: TextOverflow.ellipsis),
+          ],
+        ),
       ),
     );
   }

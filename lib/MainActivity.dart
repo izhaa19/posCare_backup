@@ -7,8 +7,21 @@ class MainActivity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PosCare',
+      title: 'posCare',
       debugShowCheckedModeBanner: false,
+      // Batasi text scale agar font besar dari setting HP tidak merusak layout
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        // Clamp text scale antara 0.85 – 1.15 agar layout tetap aman
+        final clampedScale = mediaQuery.textScaler.clamp(
+          minScaleFactor: 0.85,
+          maxScaleFactor: 1.15,
+        );
+        return MediaQuery(
+          data: mediaQuery.copyWith(textScaler: clampedScale),
+          child: child!,
+        );
+      },
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1976D2)),
         useMaterial3: true,

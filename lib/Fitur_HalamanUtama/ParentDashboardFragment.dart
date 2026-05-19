@@ -28,6 +28,7 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
   String _searchQuery = '';
   bool _loadingChildren = true;
   bool _isErrorChildren = false;
+  bool _isEmpty = false; // tidak punya balita, bukan error koneksi
 
   // Child selector untuk progress imunisasi
   String? _selectedChildId;
@@ -63,20 +64,20 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
   }
 
   Future<void> _fetchChildrenData() async {
-    setState(() { _loadingChildren = true; _isErrorChildren = false; });
+    setState(() { _loadingChildren = true; _isErrorChildren = false; _isEmpty = false; });
     try {
       final response = await _api.getChildrenByUser(_session.getUserId().toString());
       final body = ChildListResponse.fromJson(response.data);
       if (body.success) {
         _allChildren = body.data;
         _computeNutritionStats();
-        if (_allChildren.isNotEmpty) {
-          // Pertahankan pilihan anak sebelumnya jika masih valid
+        if (_allChildren.isEmpty) {
+          setState(() => _isEmpty = true);
+        } else {
           final savedId = _session.getActiveChildId();
           final validSaved = savedId != null && _allChildren.any((c) => c.childId.toString() == savedId);
           final activeId = validSaved ? savedId! : _allChildren.first.childId.toString();
           final activeChild = _allChildren.firstWhere((c) => c.childId.toString() == activeId);
-          
           setState(() {
             _selectedChildId = activeId;
             _selectedChildName = activeChild.name;
@@ -85,9 +86,11 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
           _fetchVaccineProgress(activeId);
         }
       } else {
-        setState(() => _isErrorChildren = true);
+        // Response gagal tapi bukan error koneksi — kemungkinan tidak punya data
+        setState(() => _isEmpty = true);
       }
     } catch (_) {
+      // Error koneksi sungguhan
       setState(() => _isErrorChildren = true);
     }
     if (mounted) setState(() => _loadingChildren = false);
@@ -151,7 +154,7 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
           slivers: [
             // App Bar dengan gradient
             SliverAppBar(
-              expandedHeight: 140,
+              expandedHeight: MediaQuery.of(context).size.height * 0.20,
               floating: false,
               pinned: true,
               automaticallyImplyLeading: false,
@@ -214,15 +217,21 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
                           ),
                         // Teks nama di bawah switch
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 52, 20, 0),
+                          padding: const EdgeInsets.fromLTRB(20, 52, 100, 0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text('Selamat Datang 👋', style: TextStyle(color: Colors.white70, fontSize: 14)),
                               const SizedBox(height: 4),
-                              Text(widget.username, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
-                              const SizedBox(height: 4),
-                              const Text('PosCare — Posyandu Digital', style: TextStyle(color: Colors.white60, fontSize: 12)),
+                              Text(widget.username,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                              const SizedBox(height: 2),
+                              const Text('posCare — Posyandu Digital',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: Colors.white60, fontSize: 12)),
                             ],
                           ),
                         ),
@@ -239,26 +248,28 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Search
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 2))],
-                      ),
-                      child: TextField(
-                        onChanged: _filterChildren,
-                        decoration: InputDecoration(
-                          hintText: 'Cari nama balita...',
-                          hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
-                          prefixIcon: const Icon(Icons.search, color: Color(0xFF1565C0)),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-                          filled: true,
-                          fillColor: Colors.white,
-                          contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                    // Search — hanya tampil jika punya balita
+                    if (_allChildren.isNotEmpty) ...[
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 2))],
+                        ),
+                        child: TextField(
+                          onChanged: _filterChildren,
+                          decoration: InputDecoration(
+                            hintText: 'Cari nama balita...',
+                            hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                            prefixIcon: const Icon(Icons.search, color: Color(0xFF1565C0)),
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                            filled: true,
+                            fillColor: Colors.white,
+                            contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
 
                     // Hasil search
                     if (_searchQuery.isNotEmpty) ...[
@@ -279,25 +290,109 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
 
                     const SizedBox(height: 20),
 
-                    // Error state saat koneksi gagal
-                    if (_isErrorChildren) ...[
-                      EmptyStateWidget(
-                        icon: Icons.wifi_off_outlined,
-                        title: 'Gagal Memuat Data',
-                        subtitle: 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan tarik ke bawah untuk mencoba lagi.',
-                        iconColor: Colors.orange,
-                        buttonLabel: 'Coba Lagi',
-                        onButtonTap: _fetchChildrenData,
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-
-                    // Jadwal Posyandu
+                    // Jadwal Posyandu — tampil untuk semua user
                     _sectionTitle('📅 Jadwal Posyandu'),
                     const SizedBox(height: 10),
                     ScheduleFragment(),
 
                     const SizedBox(height: 20),
+
+                    // Empty state — tidak punya balita (di bawah jadwal)
+                    if (_isEmpty && !_isErrorChildren) ...[
+                      _sectionTitle('👶 Data Balita'),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8)],
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF1565C0).withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Icon(Icons.child_care_outlined,
+                                  color: Color(0xFF1565C0), size: 28),
+                            ),
+                            const SizedBox(width: 14),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Belum Ada Data Balita',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15,
+                                          color: Color(0xFF1E3A5F))),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    'Data balita yang terdaftar akan muncul di sini. Hubungi kader posyandu untuk mendaftarkan balita Anda.',
+                                    style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+
+                    // Error state saat koneksi gagal (di bawah jadwal)
+                    if (_isErrorChildren) ...[
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8)],
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: Colors.orange.withValues(alpha: 0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.wifi_off_outlined,
+                                  color: Colors.orange, size: 36),
+                            ),
+                            const SizedBox(height: 14),
+                            const Text('Gagal Memuat Data Balita',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                    color: Color(0xFF1E3A5F))),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
+                            ),
+                            const SizedBox(height: 14),
+                            ElevatedButton.icon(
+                              onPressed: _fetchChildrenData,
+                              icon: const Icon(Icons.refresh, size: 18),
+                              label: const Text('Coba Lagi'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.orange,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                    ],
 
                     // Status Gizi
                     if (!_loadingChildren && _allChildren.isNotEmpty) ...[

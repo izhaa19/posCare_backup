@@ -49,7 +49,13 @@ class _HomeActivityState extends State<HomeActivity> {
       return;
     }
 
-    // Fallback untuk user yang login sebelum fitur ini ada (session lama)
+    // Fallback untuk user yang login sebelum fitur ini ada (session lama):
+    // Set mode dari role dulu agar UI tidak stuck di balita, lalu deteksi di background
+    final role = _session.getLevel().toLowerCase();
+    if (role == 'wali_lansia') {
+      if (mounted) setState(() => _isLansiaMode = true);
+    }
+
     final userId = _session.getUserId();
     if (userId == 0) return;
     try {
@@ -70,8 +76,8 @@ class _HomeActivityState extends State<HomeActivity> {
         final list = lansiaData['data'] as List?;
         if (list != null && list.isNotEmpty) detectedLansia = true;
       }
-      if (_session.getLevel().toLowerCase() == 'wali_lansia') detectedLansia = true;
-      if (_session.getLevel().toLowerCase() == 'orangtua_lansia') {
+      if (role == 'wali_lansia') detectedLansia = true;
+      if (role == 'orangtua_lansia') {
         detectedBalita = true;
         detectedLansia = true;
       }
@@ -193,14 +199,6 @@ class _HomeActivityState extends State<HomeActivity> {
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
           onTap: (index) {
-            if (!_isLansiaMode && index == 2) {
-              final activeChildId = _session.getActiveChildId();
-              if (activeChildId == null || activeChildId.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Pilih balita aktif terlebih dahulu.')));
-                return;
-              }
-            }
             setState(() => _currentIndex = index);
           },
           type: BottomNavigationBarType.fixed,

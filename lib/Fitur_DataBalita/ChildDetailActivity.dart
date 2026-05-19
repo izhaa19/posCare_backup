@@ -184,8 +184,8 @@ class _ChildDetailActivityState extends State<ChildDetailActivity> {
                         const Text('Tidak ada riwayat pengukuran.',
                             style: TextStyle(color: Colors.grey))
                       else
-                        SizedBox(
-                          height: 160,
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 140, maxHeight: 180),
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: _historyList.length,
@@ -246,8 +246,10 @@ class _ChildDetailActivityState extends State<ChildDetailActivity> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 130,
-              child: Text(label, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+              width: 120,
+              child: Text(label,
+                  style: const TextStyle(color: Colors.grey, fontSize: 13),
+                  overflow: TextOverflow.ellipsis),
             ),
             Expanded(child: Text(value, style: const TextStyle(fontSize: 13))),
           ],
@@ -273,7 +275,7 @@ class _ChildDetailActivityState extends State<ChildDetailActivity> {
         ),
         const SizedBox(height: 8),
         SizedBox(
-          height: 250,
+          height: MediaQuery.of(context).size.height * 0.28,
           child: LineChart(LineChartData(
             minX: 0,
             maxX: maxX < 60 ? 60 : maxX + 5,
@@ -345,7 +347,7 @@ class _ChildDetailActivityState extends State<ChildDetailActivity> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 200,
+          height: MediaQuery.of(context).size.height * 0.22,
           child: LineChart(LineChartData(
             lineBarsData: [
               LineChartBarData(

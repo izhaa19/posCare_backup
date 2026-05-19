@@ -113,7 +113,7 @@ class _ProfileFragmentState extends State<ProfileFragment> {
               child: CustomScrollView(
               slivers: [
                 SliverAppBar(
-                  expandedHeight: 200,
+                  expandedHeight: MediaQuery.of(context).size.height * 0.24,
                   pinned: true,
                   automaticallyImplyLeading: false,
                   actions: [
@@ -171,8 +171,14 @@ class _ProfileFragmentState extends State<ProfileFragment> {
                               ],
                             ),
                             const SizedBox(height: 10),
-                            Text(nama, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-                            Text(_getRoleDisplay(_session.getLevel()), style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                            Text(nama,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold)),
+                            Text(_getRoleDisplay(_session.getLevel()),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: Colors.white70, fontSize: 12)),
                           ],
                         ),
                       ),
