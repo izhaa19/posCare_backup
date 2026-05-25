@@ -158,7 +158,7 @@ class _LoginActivityState extends State<LoginActivity> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text('PosCare', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white)),
+                    const Text('posCare', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white)),
                     const SizedBox(height: 4),
                     const Text('Aplikasi Posyandu Digital', style: TextStyle(fontSize: 14, color: Colors.white70)),
                   ],

@@ -27,7 +27,7 @@ class UserModel {
         nik: json['nik'] ?? '',
         namaLengkap: json['nama_lengkap'] ?? '',
         profileImageUrl: json['profile_image_url'] ?? '',
-        // Laravel kirim 'role', PHP lama kirim 'level' — support keduanya
+        // Laravel kirim 'role'
         role: json['role'] ?? json['level'] ?? '',
       );
 }

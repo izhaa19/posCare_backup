@@ -3,6 +3,7 @@ class KunjunganLansia {
   final int lansiaId;
   final String tanggalKunjungan;
   final double? beratBadan;
+  final double? tinggiBadan;
   final String? tekananDarah;
   final String? statusTensi;
   final double? gulaDarah;
@@ -14,12 +15,15 @@ class KunjunganLansia {
   final bool adaKeluhan;
   final String? keluhan;
   final String? catatanBidan;
+  final List<String> obatDiberikan;
+  final List<String> vitaminDiberikan;
 
   KunjunganLansia({
     required this.id,
     required this.lansiaId,
     required this.tanggalKunjungan,
     this.beratBadan,
+    this.tinggiBadan,
     this.tekananDarah,
     this.statusTensi,
     this.gulaDarah,
@@ -31,6 +35,8 @@ class KunjunganLansia {
     required this.adaKeluhan,
     this.keluhan,
     this.catatanBidan,
+    this.obatDiberikan = const [],
+    this.vitaminDiberikan = const [],
   });
 
   factory KunjunganLansia.fromJson(Map<String, dynamic> json) => KunjunganLansia(
@@ -39,6 +45,9 @@ class KunjunganLansia {
         tanggalKunjungan: json['tanggal_kunjungan'] ?? '',
         beratBadan: json['berat_badan'] != null
             ? double.tryParse(json['berat_badan'].toString())
+            : null,
+        tinggiBadan: json['tinggi_badan'] != null
+            ? double.tryParse(json['tinggi_badan'].toString())
             : null,
         tekananDarah: json['tekanan_darah'],
         statusTensi: json['status_tensi'],
@@ -57,6 +66,12 @@ class KunjunganLansia {
         adaKeluhan: (json['ada_keluhan'] ?? 0) == 1,
         keluhan: json['keluhan'],
         catatanBidan: json['catatan_bidan'],
+        obatDiberikan: json['obat_diberikan'] != null
+            ? List<String>.from(json['obat_diberikan'])
+            : [],
+        vitaminDiberikan: json['vitamin_diberikan'] != null
+            ? List<String>.from(json['vitamin_diberikan'])
+            : [],
       );
 
   String getStatusTensiDisplay() {

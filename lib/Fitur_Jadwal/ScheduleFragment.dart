@@ -24,14 +24,16 @@ class _ScheduleFragmentState extends State<ScheduleFragment> {
   }
 
   Future<void> _loadScheduleData() async {
+    if (!mounted) return;
     setState(() { _loading = true; _error = null; });
     try {
       final response = await _api.getPosyanduSchedule();
       final body = ScheduleListResponse.fromJson(response.data);
+      if (!mounted) return;
       if (body.success) {
         setState(() { _schedules = body.schedules; _loading = false; });
       } else {
-        // Jika Unauthorized (tidak punya akses), diam saja — tidak tampilkan error
+        // Jika Unauthorized (tidak punya akses)
         final msg = body.message.toLowerCase();
         if (msg.contains('unauthorized') || msg.contains('role')) {
           setState(() { _loading = false; });
@@ -40,6 +42,7 @@ class _ScheduleFragmentState extends State<ScheduleFragment> {
         }
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() { _error = 'Koneksi gagal. Coba lagi nanti.'; _loading = false; });
     }
   }
@@ -48,7 +51,7 @@ class _ScheduleFragmentState extends State<ScheduleFragment> {
   Widget build(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
-    // Error koneksi — tampilkan card rapi, bukan teks mentah
+    // Error koneksi
     if (_error != null) {
       return Container(
         padding: const EdgeInsets.all(16),
@@ -73,7 +76,7 @@ class _ScheduleFragmentState extends State<ScheduleFragment> {
       );
     }
 
-    // Tidak ada jadwal — tampilkan info singkat
+    // Tidak ada jadwal
     if (_schedules.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(16),

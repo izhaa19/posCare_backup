@@ -28,7 +28,7 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
   String _searchQuery = '';
   bool _loadingChildren = true;
   bool _isErrorChildren = false;
-  bool _isEmpty = false; // tidak punya balita, bukan error koneksi
+  bool _isEmpty = false; // message tidak punya balita, bukan error koneksi
 
   // Child selector untuk progress imunisasi
   String? _selectedChildId;
@@ -90,7 +90,7 @@ class _ParentDashboardFragmentState extends State<ParentDashboardFragment> {
         setState(() => _isEmpty = true);
       }
     } catch (_) {
-      // Error koneksi sungguhan
+      // Response Error koneksi
       setState(() => _isErrorChildren = true);
     }
     if (mounted) setState(() => _loadingChildren = false);

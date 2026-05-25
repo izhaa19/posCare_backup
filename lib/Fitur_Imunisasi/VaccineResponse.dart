@@ -1,7 +1,6 @@
 import 'NextVaccine.dart';
 
 /// VaccineResponse — response dari endpoint poscare_get_next_vaccine_mobile.php
-/// Di native ini file terpisah dari NextVaccine.java
 class VaccineResponse {
   final bool success;
   final String message;

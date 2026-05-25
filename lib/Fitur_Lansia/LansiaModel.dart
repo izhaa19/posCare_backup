@@ -11,6 +11,13 @@ class LansiaModel {
   final String namaWali;
   final String hubunganWali;
   final int? userId;
+  final double? tinggiBadan;
+  final double? beratBadan;
+  final String? tekananDarah;
+  final double? gulaDarah;
+  final double? kolesterol;
+  final double? asamUrat;
+  final String? statusKesehatan;
 
   LansiaModel({
     required this.id,
@@ -25,25 +32,45 @@ class LansiaModel {
     required this.namaWali,
     required this.hubunganWali,
     this.userId,
+    this.tinggiBadan,
+    this.beratBadan,
+    this.tekananDarah,
+    this.gulaDarah,
+    this.kolesterol,
+    this.asamUrat,
+    this.statusKesehatan,
   });
 
   factory LansiaModel.fromJson(Map<String, dynamic> json) => LansiaModel(
         id: json['id'] ?? 0,
-        // Laravel kirim 'nik_lansia', PHP lama kirim 'nik'
         nik: json['nik_lansia'] ?? json['nik'] ?? '',
         namaLengkap: json['nama_lengkap'] ?? json['nama_lansia'] ?? '',
         jenisKelamin: json['jenis_kelamin'] ?? '',
-        // Laravel kirim 'tgl_lahir' atau 'tanggal_lahir'
         tanggalLahir: json['tgl_lahir'] ?? json['tanggal_lahir'] ?? '',
         tempatLahir: json['tempat_lahir'] ?? '',
-        // Laravel kirim 'alamat_domisili', PHP lama kirim 'alamat'
         alamat: json['alamat_domisili'] ?? json['alamat'] ?? '',
         rtRw: json['rt_rw'] ?? '',
-        // Laravel kirim 'hp_kontak_wali', PHP lama kirim 'no_hp'
         noHp: json['hp_kontak_wali'] ?? json['no_hp'] ?? '',
         namaWali: json['nama_wali'] ?? '',
         hubunganWali: json['hubungan_wali'] ?? '',
         userId: json['user_id'],
+        tinggiBadan: json['tinggi_badan'] != null
+            ? double.tryParse(json['tinggi_badan'].toString())
+            : null,
+        beratBadan: json['berat_badan'] != null
+            ? double.tryParse(json['berat_badan'].toString())
+            : null,
+        tekananDarah: json['tekanan_darah'],
+        gulaDarah: json['gula_darah'] != null
+            ? double.tryParse(json['gula_darah'].toString())
+            : null,
+        kolesterol: json['kolesterol'] != null
+            ? double.tryParse(json['kolesterol'].toString())
+            : null,
+        asamUrat: json['asam_urat'] != null
+            ? double.tryParse(json['asam_urat'].toString())
+            : null,
+        statusKesehatan: json['status_kesehatan'],
       );
 
   String getGenderDisplay() =>

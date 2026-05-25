@@ -35,7 +35,7 @@ class VaccineResponse {
     // Data bisa di root atau di dalam 'data'
     final data = json['data'] as Map<String, dynamic>?;
 
-    // Laravel kirim 'nextVaccine' di dalam data, PHP lama kirim 'next_vaccine' di root
+    // Laravel kirim 'nextVaccine' di dalam data
     final vaccineJson = data?['nextVaccine'] ?? json['nextVaccine'] ?? json['next_vaccine'];
 
     return VaccineResponse(

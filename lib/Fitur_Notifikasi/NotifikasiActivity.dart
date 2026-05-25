@@ -208,37 +208,12 @@ class _NotifikasiActivityState extends State<NotifikasiActivity>
           indicatorColor: Colors.white,
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
-          tabs: [
-            Tab(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.all_inbox, size: 16),
-                  const SizedBox(width: 4),
-                  Text('Semua (${_semuaList.length})'),
-                ],
-              ),
-            ),
-            Tab(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.child_care, size: 16),
-                  const SizedBox(width: 4),
-                  Text('Balita (${_balitaList.length})'),
-                ],
-              ),
-            ),
-            Tab(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.elderly, size: 16),
-                  const SizedBox(width: 4),
-                  Text('Lansia (${_lansiaList.length})'),
-                ],
-              ),
-            ),
+          labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: const TextStyle(fontSize: 12),
+          tabs: const [
+            Tab(text: 'Semua'),
+            Tab(text: 'Balita'),
+            Tab(text: 'Lansia'),
           ],
         ),
       ),

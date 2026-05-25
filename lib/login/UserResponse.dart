@@ -1,7 +1,6 @@
 import 'UserModel.dart';
 
 /// Response dari Laravel AuthApiController@login
-/// Format: { "success": true, "message": "...", "data": { "token": "...", "user": {...} } }
 class UserResponse {
   final bool success;
   final String message;

@@ -160,8 +160,7 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
     );
   }
 
-  // ─── TAB 1: PROFIL + RIWAYAT ─────────────────────────────────────────────
-
+  // TAB 1: PROFIL + RIWAYAT
   Widget _buildProfilTab(LansiaModel lansia) {
     return RefreshIndicator(
       onRefresh: _fetchKunjungan,
@@ -210,8 +209,7 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
     );
   }
 
-  // ─── TAB 2: GRAFIK KESEHATAN ─────────────────────────────────────────────
-
+  // TAB 2: GRAFIK KESEHATAN
   Widget _buildGrafikTab() {
     if (_loading) {
       return const Center(child: CircularProgressIndicator(color: LansiaColors.primary));
@@ -286,6 +284,23 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
         ),
         const SizedBox(height: 16),
         _buildLineChart(
+          title: '📏 Tinggi Badan',
+          color: const Color(0xFF0EA5E9),
+          spots: _extractTB(sorted),
+          labels: _extractLabels(sorted),
+          unit: 'cm',
+          fixedMinY: 100,
+          fixedMaxY: 180,
+          referenceLines: const [
+            _ReferenceLine(value: 150, label: 'Rata-rata', color: Color(0xFF10B981)),
+          ],
+          description: sorted.isNotEmpty && sorted.last.tinggiBadan != null
+              ? 'Terakhir: ${sorted.last.tinggiBadan} cm'
+              : null,
+          descriptionColor: const Color(0xFF0EA5E9),
+        ),
+        const SizedBox(height: 16),
+        _buildLineChart(
           title: '🩸 Kolesterol',
           color: Colors.purple,
           spots: _extractKolesterol(sorted),
@@ -354,6 +369,13 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
     return list.asMap().entries
         .where((e) => e.value.beratBadan != null)
         .map((e) => FlSpot(e.key.toDouble(), e.value.beratBadan!))
+        .toList();
+  }
+
+  List<FlSpot> _extractTB(List<KunjunganLansia> list) {
+    return list.asMap().entries
+        .where((e) => e.value.tinggiBadan != null)
+        .map((e) => FlSpot(e.key.toDouble(), e.value.tinggiBadan!))
         .toList();
   }
 
@@ -592,7 +614,7 @@ class _LansiaDetailActivityState extends State<LansiaDetailActivity>
     );
   }
 
-  // ─── INFO CARD ────────────────────────────────────────────────────────────
+  // INFO CARD
 
   Widget _buildInfoCard(LansiaModel lansia) {
     return Container(

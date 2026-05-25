@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:dio/dio.dart';
 import '../ApiService.dart';
 import 'LoginActivity.dart';
@@ -25,6 +26,28 @@ class _RegisterActivityState extends State<RegisterActivity> {
 
   final _api = ApiService();
 
+  @override
+  void initState() {
+    super.initState();
+    // Reset error NIK dari API saat user mengetik ulang
+    _nikCtrl.addListener(() {
+      if (_errNik != null) {
+        setState(() => _errNik = null);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _namaCtrl.dispose();
+    _nikCtrl.dispose();
+    _emailCtrl.dispose();
+    _usernameCtrl.dispose();
+    _notelpCtrl.dispose();
+    _passwordCtrl.dispose();
+    super.dispose();
+  }
+
   bool _validateAll() {
     final nama = _namaCtrl.text.trim();
     final nik = _nikCtrl.text.trim();
@@ -34,22 +57,27 @@ class _RegisterActivityState extends State<RegisterActivity> {
     final password = _passwordCtrl.text;
 
     setState(() {
+      // Hanya update error format lokal, jangan timpa error API (kecuali field kosong)
       _errNama = nama.isEmpty
           ? 'Nama lengkap wajib diisi'
           : !RegExp(r"^[a-zA-Z\s']{2,50}$").hasMatch(nama)
               ? "Nama hanya boleh berisi huruf, spasi, atau apostrof (')"
               : null;
 
-      _errNik = nik.isEmpty
-          ? 'NIK wajib diisi'
-          : (nik.length != 16 || !RegExp(r'^\d+$').hasMatch(nik))
-              ? 'NIK harus 16 digit angka'
-              : null;
+      // NIK: hanya validasi format lokal, error API (_errNik dari server) 
+      // sudah di-reset via onChanged di _buildField
+      if (_errNik == null || nik.isEmpty || nik.length != 16) {
+        _errNik = nik.isEmpty
+            ? 'NIK wajib diisi'
+            : (nik.length != 16 || !RegExp(r'^\d+$').hasMatch(nik))
+                ? 'NIK harus 16 digit angka'
+                : null;
+      }
 
       _errEmail = email.isEmpty
           ? 'Email wajib diisi'
-          : !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(email)
-              ? 'Format email tidak valid'
+          : !RegExp(r'^[^@]+@[^@]+\.[a-zA-Z]{2,4}$').hasMatch(email)
+              ? 'Format email tidak valid — contoh: nama@gmail.com'
               : null;
 
       _errUsername = username.isEmpty
@@ -119,7 +147,19 @@ class _RegisterActivityState extends State<RegisterActivity> {
         noTelp: _notelpCtrl.text.trim(),
         nik: _nikCtrl.text.trim(),
       );
-      final body = GenericResponse.fromJson(response.data);
+
+      // Pastikan response.data adalah Map sebelum parse
+      final rawData = response.data;
+      if (rawData == null) {
+        _showSnackbar('Tidak ada respons dari server. Coba lagi.');
+        return;
+      }
+
+      final Map<String, dynamic> jsonData = rawData is Map<String, dynamic>
+          ? rawData
+          : Map<String, dynamic>.from(rawData as Map);
+
+      final body = GenericResponse.fromJson(jsonData);
       if (!mounted) return;
       if (body.success) {
         // Tampilkan pesan sukses
@@ -173,7 +213,8 @@ class _RegisterActivityState extends State<RegisterActivity> {
   }
 
   Widget _buildField(String label, TextEditingController ctrl, String? error,
-      {bool obscure = false, VoidCallback? toggleObscure, TextInputType? keyboardType, IconData? icon}) {
+      {bool obscure = false, VoidCallback? toggleObscure, TextInputType? keyboardType, IconData? icon,
+       int? maxLength, List<TextInputFormatter>? inputFormatters}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
@@ -183,10 +224,13 @@ class _RegisterActivityState extends State<RegisterActivity> {
             controller: ctrl,
             obscureText: obscure,
             keyboardType: keyboardType,
+            maxLength: maxLength,
+            inputFormatters: inputFormatters,
             onChanged: (_) => _validateAll(),
             decoration: InputDecoration(
               labelText: label,
               prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF1565C0)) : null,
+              counterText: '',
               // Tidak pakai errorText agar tidak terpotong
               filled: true,
               fillColor: Colors.white,
@@ -248,10 +292,18 @@ class _RegisterActivityState extends State<RegisterActivity> {
               child: Column(
                 children: [
                   _buildField('Nama Lengkap', _namaCtrl, _errNama, icon: Icons.person_outline),
-                  _buildField('NIK (16 digit)', _nikCtrl, _errNik, keyboardType: TextInputType.number, icon: Icons.credit_card),
+                  _buildField('NIK (16 digit)', _nikCtrl, _errNik,
+                      keyboardType: TextInputType.number,
+                      icon: Icons.credit_card,
+                      maxLength: 16,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(16)]),
                   _buildField('Email', _emailCtrl, _errEmail, keyboardType: TextInputType.emailAddress, icon: Icons.email_outlined),
                   _buildField('Username', _usernameCtrl, _errUsername, icon: Icons.alternate_email),
-                  _buildField('No. Telepon', _notelpCtrl, _errNotelp, keyboardType: TextInputType.phone, icon: Icons.phone_outlined),
+                  _buildField('No. Telepon', _notelpCtrl, _errNotelp,
+                      keyboardType: TextInputType.phone,
+                      icon: Icons.phone_outlined,
+                      maxLength: 13,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(13)]),
                   _buildField('Kata Sandi', _passwordCtrl, _errPassword,
                       obscure: _obscurePassword,
                       toggleObscure: () => setState(() => _obscurePassword = !_obscurePassword),

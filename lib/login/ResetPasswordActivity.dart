@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../ApiService.dart';
 import 'SetNewPasswordActivity.dart';
 
@@ -75,13 +76,15 @@ class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
   }
 
   Widget _buildField(String label, TextEditingController ctrl, String? error,
-      {TextInputType? keyboardType, IconData? icon}) {
+      {TextInputType? keyboardType, IconData? icon, int? maxLength, List<TextInputFormatter>? inputFormatters}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
           controller: ctrl,
           keyboardType: keyboardType,
+          maxLength: maxLength,
+          inputFormatters: inputFormatters,
           onChanged: (_) => setState(() {
             _errNik    = null;
             _errNotelp = null;
@@ -89,6 +92,7 @@ class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
           decoration: InputDecoration(
             labelText: label,
             prefixIcon: icon != null ? Icon(icon) : null,
+            counterText: '',
             border: const OutlineInputBorder(),
             enabledBorder: OutlineInputBorder(
               borderSide: error != null
@@ -134,10 +138,12 @@ class _ResetPasswordActivityState extends State<ResetPasswordActivity> {
             ),
             const SizedBox(height: 24),
             _buildField('NIK (16 digit)', _nikCtrl, _errNik,
-                keyboardType: TextInputType.number, icon: Icons.credit_card),
+                keyboardType: TextInputType.number, icon: Icons.credit_card,
+                maxLength: 16, inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(16)]),
             const SizedBox(height: 16),
             _buildField('No. Telepon', _notelpCtrl, _errNotelp,
-                keyboardType: TextInputType.phone, icon: Icons.phone_outlined),
+                keyboardType: TextInputType.phone, icon: Icons.phone_outlined,
+                maxLength: 13, inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(13)]),
             const SizedBox(height: 24),
             ElevatedButton(
               onPressed: _loading ? null : _verifikasi,

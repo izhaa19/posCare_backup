@@ -8,7 +8,7 @@ import 'utils/SessionManager.dart';
 class ApiService {
   Dio get _dio => RetrofitClient.getInstance().dio;
 
-  // ─── AUTH (Publik) ────────────────────────────────────────────────────────
+  // AUTH (Publik)
 
   /// Login → POST /api/auth/login
   /// Laravel: AuthApiController@login
@@ -27,14 +27,16 @@ class ApiService {
     required String noTelp,
     required String nik,
   }) =>
-      _dio.post('auth/register', data: {
-        'nama_lengkap': namaLengkap,
-        'username':     username,
-        'email':        email,
-        'password':     password,
-        'no_telp':      noTelp,
-        'nik':          nik,
-      });
+      _dio.post('auth/register',
+          data: {
+            'nama_lengkap': namaLengkap,
+            'username':     username,
+            'email':        email,
+            'password':     password,
+            'no_telp':      noTelp,
+            'nik':          nik,
+          },
+          options: Options(contentType: Headers.jsonContentType));
 
   /// Logout → POST /api/auth/logout
   Future<Response> logoutUser() => _dio.post('auth/logout');
@@ -62,7 +64,7 @@ class ApiService {
         'new_password': newPassword,
       });
 
-  // ─── PROFIL ───────────────────────────────────────────────────────────────
+  // PROFIL
 
   /// Ambil profil user → GET /api/profile
   Future<Response> getUserProfile(int userId) => _dio.get('profile');
@@ -93,14 +95,13 @@ class ApiService {
         'password_baru': passwordBaru,
       });
 
-  // ─── FCM TOKEN ────────────────────────────────────────────────────────────
+  // FCM TOKEN
 
   /// Simpan FCM token → POST /api/fcm-token
   Future<Response> saveFcmToken({required int userId, required String token}) =>
       _dio.post('fcm-token', data: {'fcm_token': token});
 
-  // ─── NOTIFIKASI ───────────────────────────────────────────────────────────
-
+  // NOTIFIKASI
   /// List notifikasi → GET /api/notifikasi?layanan=semua|balita|lansia
   Future<Response> getNotifikasi({String layanan = 'semua'}) =>
       _dio.get('notifikasi', queryParameters: {'layanan': layanan});
@@ -112,7 +113,7 @@ class ApiService {
   Future<Response> markReadNotifikasi({int? id}) =>
       _dio.post('notifikasi/mark-read', data: id != null ? {'id': id} : {});
 
-  // ─── DATA BALITA ──────────────────────────────────────────────────────────
+  // DATA BALITA
 
   /// List anak milik user → GET /api/anak
   Future<Response> getChildrenByUser(String userId) => _dio.get('anak');
@@ -129,7 +130,7 @@ class ApiService {
   Future<Response> deleteChild(String idBalita) =>
       _dio.delete('anak/$idBalita');
 
-  // ─── PENGUKURAN ───────────────────────────────────────────────────────────
+  // PENGUKURAN
 
   /// Riwayat pengukuran → GET /api/pengukuran/{anakId}/riwayat
   Future<Response> getMeasurementHistory(String idBalita) =>
@@ -154,13 +155,13 @@ class ApiService {
         'cara_ukur':    'berdiri',
       });
 
-  // ─── DATA BBU WHO ─────────────────────────────────────────────────────────
+  // DATA BBU WHO
 
   /// Data standar BB/U WHO → GET /api/bbu?gender=L&z_score=-2
   Future<Response> getBBUStandardData(String gender, String zScore) =>
       _dio.get('bbu', queryParameters: {'gender': gender, 'z_score': zScore});
 
-  // ─── VAKSIN & IMUNISASI ───────────────────────────────────────────────────
+  // VAKSIN & IMUNISASI
 
   /// Semua vaksin → GET /api/vaksin
   Future<Response> getAllVaccines() => _dio.get('vaksin');
@@ -176,12 +177,12 @@ class ApiService {
   Future<Response> getVaccineHistory(String idBalita) =>
       _dio.get('vaksin/history', queryParameters: {'id_balita': idBalita});
 
-  // ─── JADWAL ───────────────────────────────────────────────────────────────
+  // JADWAL
 
   /// List jadwal posyandu → GET /api/jadwal
   Future<Response> getPosyanduSchedule() => _dio.get('jadwal');
 
-  // ─── EDUKASI ──────────────────────────────────────────────────────────────
+  // EDUKASI
 
   /// List edukasi → GET /api/edukasi?layanan=balita
   Future<Response> getArticleList({String layanan = 'balita'}) =>
@@ -191,7 +192,7 @@ class ApiService {
   Future<Response> getArticleDetail(int idEdukasi) =>
       _dio.get('edukasi/$idEdukasi');
 
-  // ─── LANSIA ───────────────────────────────────────────────────────────────
+  // LANSIA
 
   /// List lansia milik user → GET /api/lansia
   Future<Response> getLansiaByUser(int userId) => _dio.get('lansia');

@@ -52,19 +52,19 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
     final notelp = _notelpCtrl.text.trim();
 
     if (nama.isEmpty || !RegExp(r"^[a-zA-Z\s']{2,50}$").hasMatch(nama)) {
-      _showSnack('Nama tidak valid (2-50 karakter, hanya huruf)');
+      _showSnack('Nama tidak valid — gunakan 2–50 karakter huruf saja', isError: true);
       return;
     }
     if (!RegExp(r'^[a-zA-Z0-9_]{4,20}$').hasMatch(username)) {
-      _showSnack('Username tidak valid (4-20 karakter)');
+      _showSnack('Username tidak valid — 4–20 karakter, hanya huruf/angka/underscore', isError: true);
       return;
     }
-    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(email)) {
-      _showSnack('Format email tidak valid');
+    if (!RegExp(r'^[^@]+@[^@]+\.[a-zA-Z]{2,4}$').hasMatch(email)) {
+      _showSnack('Format email tidak valid — contoh: nama@gmail.com', isError: true);
       return;
     }
     if (!RegExp(r'^08\d{8,11}$').hasMatch(notelp)) {
-      _showSnack('Format nomor telepon tidak valid');
+      _showSnack('Nomor telepon tidak valid — awali dengan 08, 10–13 digit', isError: true);
       return;
     }
 
@@ -75,7 +75,7 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
         _selectedImageBytes == null;
 
     if (noChange) {
-      _showSnack('Tidak ada perubahan');
+      _showSnack('Tidak ada perubahan yang disimpan', isError: false);
       return;
     }
 
@@ -98,17 +98,16 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
       if (body.success) {
         await _fetchUpdatedProfile();
         if (!mounted) return;
-        // Clear image cache agar foto baru langsung tampil
         await CachedNetworkImage.evictFromCache(
           '${_session.getProfileImageUrl()}?t=${DateTime.now().millisecondsSinceEpoch}'
         );
-        _showSnack('Update Profil Berhasil!');
-        Navigator.pop(context, true); // return true agar ProfileFragment tahu ada perubahan
+        _showSnack('Profil berhasil diperbarui!', isError: false);
+        Navigator.pop(context, true);
       } else {
-        _showSnack('Gagal: ${body.message}');
+        _showSnack(body.message, isError: true);
       }
     } catch (e) {
-      _showSnack('Koneksi gagal: $e');
+      _showSnack('Koneksi gagal. Periksa internet Anda.', isError: true);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -140,8 +139,30 @@ class _EditProfileActivityState extends State<EditProfileActivity> {
     } catch (_) {}
   }
 
-  void _showSnack(String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  void _showSnack(String msg, {bool isError = false}) {
+    if (!mounted) return;
+    final themeColor = widget.isLansiaMode
+        ? const Color(0xFF10B981)
+        : const Color(0xFF1976D2);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(children: [
+          Icon(
+            isError ? Icons.error_outline : Icons.check_circle_outline,
+            color: Colors.white,
+            size: 18,
+          ),
+          const SizedBox(width: 8),
+          Expanded(child: Text(msg)),
+        ]),
+        backgroundColor: isError ? Colors.red.shade700 : themeColor,
+        behavior: SnackBarBehavior.floating,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(10))),
+        margin: const EdgeInsets.all(16),
+        duration: Duration(seconds: isError ? 4 : 2),
+      ),
+    );
   }
 
   @override

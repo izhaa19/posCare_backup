@@ -4,7 +4,7 @@ import '../utils/SessionManager.dart';
 import 'VaccineHistoryResponse.dart';
 import 'VaccineHistoryAdapter.dart';
 
-/// ImunisasiFragment — versi tanpa tombol back, digunakan sebagai tab di HomeActivity.
+/// ImunisasiFragment
 class ImunisasiFragment extends StatefulWidget {
   final String? childId;
   const ImunisasiFragment({super.key, this.childId});
@@ -44,6 +44,7 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
   }
 
   Future<void> _loadChildrenThenHistory() async {
+    setState(() { _loading = true; _message = null; });
     try {
       final userId = _session.getUserId().toString();
       final res = await _api.getChildrenByUser(userId);
@@ -54,31 +55,38 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
             .toList();
         setState(() => _children = list.cast<Map<String, dynamic>>());
 
-        // Set child aktif
-        if (_selectedChildId == null || _selectedChildId!.isEmpty) {
-          if (list.isNotEmpty) {
-            _selectedChildId = list.first['id'];
-            await _session.setActiveChildId(_selectedChildId);
-          }
+        if (list.isEmpty) {
+          // Tidak punya data balita — tampilkan empty state, bukan error
+          setState(() { _loading = false; _message = 'Tidak ada data balita terdaftar.'; });
+          return;
         }
 
-        // Set nama anak yang dipilih
+        // Set child aktif
+        if (_selectedChildId == null || _selectedChildId!.isEmpty) {
+          _selectedChildId = list.first['id'];
+          await _session.setActiveChildId(_selectedChildId);
+        }
+
         final selected = _children.firstWhere(
           (c) => c['id'] == _selectedChildId,
-          orElse: () => _children.isNotEmpty ? _children.first : {'id': '', 'nama': ''},
+          orElse: () => _children.first,
         );
         _selectedChildName = selected['nama'];
         _selectedChildId = selected['id'];
-      }
-    } catch (_) {}
 
-    if (_selectedChildId != null && _selectedChildId!.isNotEmpty) {
-      await _fetchVaccineHistory(_selectedChildId!);
-    } else {
-      setState(() {
-        _loading = false;
-        _message = 'Tidak ada data balita terdaftar.';
-      });
+        await _fetchVaccineHistory(_selectedChildId!);
+      } else {
+        // Response gagal — cek apakah unauthorized atau error lain
+        final msg = (body['message'] ?? '').toString().toLowerCase();
+        if (msg.contains('unauthorized') || msg.contains('role')) {
+          // Tidak punya akses — tampilkan empty state
+          setState(() { _loading = false; _message = 'Tidak ada data balita terdaftar.'; });
+        } else {
+          setState(() { _loading = false; _message = 'Koneksi gagal. Cek internet Anda.'; });
+        }
+      }
+    } catch (_) {
+      setState(() { _loading = false; _message = 'Koneksi gagal. Cek internet Anda.'; });
     }
   }
 
@@ -158,42 +166,51 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
 
   Widget _buildEmptyState() {
     final isNoChild = _message != null &&
-        (_message!.contains('aktif') || _message!.contains('ID Balita') || _message!.contains('terdaftar'));
+        (_message!.contains('terdaftar') || _message!.contains('aktif') || _message!.contains('ID Balita'));
     final isError = _message != null &&
-        (_message!.contains('Koneksi') || _message!.contains('Gagal'));
+        (_message!.contains('Koneksi') || _message!.contains('Gagal') || _message!.contains('gagal'));
+    final isNoHistory = !isNoChild && !isError;
 
     if (isError) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
+      return Padding(
+        padding: const EdgeInsets.all(16),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8)],
+          ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(color: Colors.orange.withValues(alpha: 0.1), shape: BoxShape.circle),
-                child: const Icon(Icons.wifi_off_outlined, size: 64, color: Colors.orange),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.wifi_off_outlined, size: 40, color: Colors.orange),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               const Text('Gagal Memuat Data',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
                   textAlign: TextAlign.center),
               const SizedBox(height: 8),
               const Text(
                 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan tarik ke bawah untuk mencoba lagi.',
-                style: TextStyle(fontSize: 14, color: Colors.grey, height: 1.5),
+                style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 24),
-              ElevatedButton(
+              const SizedBox(height: 16),
+              ElevatedButton.icon(
                 onPressed: () => _fetchVaccineHistory(_selectedChildId ?? ''),
+                icon: const Icon(Icons.refresh, size: 18),
+                label: const Text('Coba Lagi'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orange,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                child: const Text('Coba Lagi'),
               ),
             ],
           ),
@@ -201,34 +218,51 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
       );
     }
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8)],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(24),
-              decoration: const BoxDecoration(color: Color(0xFFE3F2FD), shape: BoxShape.circle),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1565C0).withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Icon(
-                isNoChild ? Icons.child_care : Icons.vaccines_outlined,
-                size: 64,
+                isNoChild ? Icons.child_care_outlined : Icons.vaccines_outlined,
                 color: const Color(0xFF1565C0),
+                size: 28,
               ),
             ),
-            const SizedBox(height: 20),
-            Text(
-              isNoChild ? 'Belum Ada Balita Aktif' : 'Belum Ada Riwayat Imunisasi',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              isNoChild
-                  ? 'Pilih balita terlebih dahulu di menu Data Balita untuk melihat riwayat imunisasi.'
-                  : 'Riwayat imunisasi balita ini belum tercatat. Hubungi petugas posyandu untuk mencatat imunisasi.',
-              style: const TextStyle(fontSize: 14, color: Colors.grey, height: 1.5),
-              textAlign: TextAlign.center,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isNoChild ? 'Belum Ada Data Balita' : 'Belum Ada Riwayat Imunisasi',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                        color: Color(0xFF1E3A5F)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    isNoChild
+                        ? 'Data balita yang terdaftar akan muncul di sini. Hubungi kader posyandu untuk mendaftarkan balita Anda.'
+                        : 'Riwayat imunisasi balita ini belum tercatat. Hubungi petugas posyandu untuk mencatat imunisasi.',
+                    style: const TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -262,7 +296,6 @@ class _ImunisasiFragmentState extends State<ImunisasiFragment> {
                     ? RefreshIndicator(
                         onRefresh: _loadChildrenThenHistory,
                         child: ListView(children: [
-                          const SizedBox(height: 80),
                           _buildEmptyState(),
                         ]),
                       )

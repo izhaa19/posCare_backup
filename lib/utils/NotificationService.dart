@@ -20,7 +20,7 @@ class NotificationService {
 
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'poscare_max_importance',
-    'Notifikasi PosCare',
+    'Notifikasi posCare',
     description: 'Notifikasi jadwal dan informasi posyandu',
     importance: Importance.max,
     enableVibration: true,

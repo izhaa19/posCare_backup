@@ -41,13 +41,13 @@ class ChildModel {
         namaIbu: json['nama_ibu'] ?? '',
         nikIbu: json['nik_ibu'] ?? '',
         umurBulan: json['umur_bulan'] ?? 0,
-        // Laravel kirim 'berat_badan', PHP lama kirim 'bb'
+        // Laravel kirim 'berat_badan'
         bb: (json['berat_badan'] ?? json['bb'])?.toString() ?? '0',
-        // Laravel kirim 'tinggi_badan', PHP lama kirim 'tb'
+        // Laravel kirim 'tinggi_badan'
         tb: (json['tinggi_badan'] ?? json['tb'])?.toString() ?? '0',
         headCircumference: (json['lingkar_kepala'])?.toString() ?? '0',
         nutritionStatus: json['status_gizi'] ?? 'Belum diukur',
-        // Laravel kirim 'tanggal_penimbangan_terakhir', PHP lama kirim 'tgl_ukur_terakhir'
+        // Laravel kirim 'tanggal_penimbangan_terakhir'
         tglUkurTerakhir: json['tanggal_penimbangan_terakhir'] ?? json['tgl_ukur_terakhir'] ?? '',
       );
 

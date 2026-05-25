@@ -128,7 +128,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
         color: LansiaColors.primary,
         child: CustomScrollView(
           slivers: [
-            // ── Header ──────────────────────────────────────────
+            // Header
             SliverAppBar(
               expandedHeight: MediaQuery.of(context).size.height * 0.20,
               pinned: true,
@@ -277,7 +277,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // ── Ringkasan ──────────────────────────
+                          // Ringkasan
                           _sectionTitle('📊 Ringkasan'),
                           const SizedBox(height: 10),
                           // Baris 1: Total & Kunjungan bulan ini
@@ -313,7 +313,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
 
                           const SizedBox(height: 20),
 
-                          // ── Jadwal ─────────────────────────────
+                          // Jadwal
                           _sectionTitle('📅 Jadwal Posyandu Lansia'),
                           const SizedBox(height: 10),
                           if (_jadwalList.isEmpty)
@@ -337,7 +337,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
 
                           const SizedBox(height: 20),
 
-                          // ── Data Lansia ────────────────────────
+                          // Data Lansia
                           if (_lansiaList.isNotEmpty) ...[
                             _sectionTitle('👴 Data Lansia'),
                             const SizedBox(height: 10),
@@ -411,7 +411,7 @@ class _LansiaDashboardFragmentState extends State<LansiaDashboardFragment> {
     );
   }
 
-  // ── Widgets ──────────────────────────────────────────────────
+  // Widgets
 
   Widget _sectionTitle(String title) => Text(title,
       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: LansiaColors.dark));

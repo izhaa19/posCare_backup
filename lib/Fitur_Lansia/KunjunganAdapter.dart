@@ -44,7 +44,7 @@ class _KunjunganAdapterState extends State<KunjunganAdapter> {
       ),
       child: Column(
         children: [
-          // ── Header (selalu terlihat, tap untuk expand) ──
+          //Header
           InkWell(
             borderRadius: BorderRadius.circular(14),
             onTap: () => setState(() => _expanded = !_expanded),
@@ -106,7 +106,7 @@ class _KunjunganAdapterState extends State<KunjunganAdapter> {
             ),
           ),
 
-          // ── Detail (hanya muncul saat expanded) ──
+          //Detail (hanya muncul saat expanded)
           if (_expanded) ...[
             const Divider(height: 1, indent: 14, endIndent: 14),
             Padding(
@@ -130,6 +130,9 @@ class _KunjunganAdapterState extends State<KunjunganAdapter> {
                       if (k.beratBadan != null)
                         _healthCard(Icons.monitor_weight, 'Berat Badan',
                             '${k.beratBadan} kg', '', LansiaColors.primary),
+                      if (k.tinggiBadan != null)
+                        _healthCard(Icons.height, 'Tinggi Badan',
+                            '${k.tinggiBadan} cm', '', const Color(0xFF0EA5E9)),
                       if (k.kolesterol != null)
                         _healthCard(Icons.bloodtype, 'Kolesterol',
                             '${k.kolesterol} mg/dL', k.getStatusKolesterolDisplay(),
@@ -167,8 +170,40 @@ class _KunjunganAdapterState extends State<KunjunganAdapter> {
                   // Catatan bidan
                   if (k.catatanBidan != null && k.catatanBidan!.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    Text('Catatan: ${k.catatanBidan}',
+                    Text('Catatan Bidan: ${k.catatanBidan}',
                         style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                  ],
+
+                  // Obat diberikan
+                  if (k.obatDiberikan.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.medication, size: 14, color: Color(0xFF6366F1)),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text('Obat yang diberikan: ${k.obatDiberikan.join(", ")}',
+                              style: const TextStyle(fontSize: 12, color: Colors.black87)),
+                        ),
+                      ],
+                    ),
+                  ],
+
+                  // Vitamin diberikan
+                  if (k.vitaminDiberikan.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.local_pharmacy, size: 14, color: Color(0xFF10B981)),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text('Vitamin yang diberikan: ${k.vitaminDiberikan.join(", ")}',
+                              style: const TextStyle(fontSize: 12, color: Colors.black87)),
+                        ),
+                      ],
+                    ),
                   ],
                 ],
               ),

@@ -158,7 +158,7 @@ class _SplashActivityState extends State<SplashActivity>
                           child: Column(
                             children: [
                               const Text(
-                                'PosCare',
+                                'posCare',
                                 style: TextStyle(
                                   fontSize: 36,
                                   fontWeight: FontWeight.bold,

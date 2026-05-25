@@ -102,29 +102,121 @@ class _EdukasiFragmentState extends State<EdukasiFragment> {
           : _error != null
               ? RefreshIndicator(
                   onRefresh: _loadArticleData,
-                  child: ListView(children: [
-                    const SizedBox(height: 80),
-                    EmptyStateWidget(
-                      icon: Icons.wifi_off_outlined,
-                      title: 'Gagal Memuat Data',
-                      subtitle: 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan tarik ke bawah untuk mencoba lagi.',
-                      iconColor: Colors.orange,
-                      buttonLabel: 'Coba Lagi',
-                      onButtonTap: _loadArticleData,
-                    ),
-                  ]),
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      const SizedBox(height: 20),
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 8)],
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: Colors.orange.withValues(alpha: 0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.wifi_off_outlined,
+                                  color: Colors.orange, size: 36),
+                            ),
+                            const SizedBox(height: 14),
+                            const Text('Gagal Memuat Data',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                    color: Color(0xFF1E3A5F))),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontSize: 13, color: Colors.grey, height: 1.4),
+                            ),
+                            const SizedBox(height: 14),
+                            ElevatedButton.icon(
+                              onPressed: _loadArticleData,
+                              icon: const Icon(Icons.refresh, size: 18),
+                              label: const Text('Coba Lagi'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.orange,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 )
               : _articles.isEmpty
                   ? RefreshIndicator(
                       onRefresh: _loadArticleData,
-                      child: ListView(children: [
-                        const SizedBox(height: 80),
-                        const EmptyStateWidget(
-                          icon: Icons.menu_book_outlined,
-                          title: 'Belum Ada Artikel',
-                          subtitle: 'Artikel edukasi akan muncul di sini setelah admin menambahkan konten.',
-                        ),
-                      ]),
+                      child: ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          const SizedBox(height: 20),
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.06),
+                                  blurRadius: 8)],
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: (widget.isLansiaMode
+                                            ? const Color(0xFF10B981)
+                                            : const Color(0xFF1565C0))
+                                        .withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Icon(Icons.menu_book_outlined,
+                                      color: widget.isLansiaMode
+                                          ? const Color(0xFF10B981)
+                                          : const Color(0xFF1565C0),
+                                      size: 28),
+                                ),
+                                const SizedBox(width: 14),
+                                const Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text('Belum Ada Artikel',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 15,
+                                              color: Color(0xFF1E3A5F))),
+                                      SizedBox(height: 4),
+                                      Text(
+                                        'Artikel edukasi akan muncul di sini setelah admin menambahkan konten.',
+                                        style: TextStyle(
+                                            fontSize: 13,
+                                            color: Colors.grey,
+                                            height: 1.4),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     )
                   : RefreshIndicator(
                       onRefresh: _loadArticleData,
