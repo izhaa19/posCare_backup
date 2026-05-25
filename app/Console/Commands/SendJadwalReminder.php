@@ -31,12 +31,14 @@ class SendJadwalReminder extends Command
         $fcm = new FcmService();
 
         foreach ($jadwalList as $jadwal) {
-            $tgl   = Carbon::parse($jadwal->tanggal)->format('d/m/Y');
-            $waktu = substr($jadwal->waktu_mulai, 0, 5);
-            $title = '⏰ Pengingat Jadwal Besok!';
-            $body  = "{$jadwal->nama_kegiatan} - {$tgl} pukul {$waktu} di {$jadwal->lokasi}";
+            $tgl     = Carbon::parse($jadwal->tanggal)->format('d/m/Y');
+            $waktu   = substr($jadwal->waktu_mulai, 0, 5);
+            $layanan = ($jadwal->layanan === 'lansia') ? 'Lansia' : 'Balita';
+            $title   = '⏰ Pengingat Jadwal Besok!';
+            $body    = "[{$layanan}] {$jadwal->nama_kegiatan} - {$tgl} pukul {$waktu} di {$jadwal->lokasi}";
+            $tipe    = ($jadwal->layanan === 'lansia') ? 'jadwal_lansia' : 'jadwal';
 
-            $fcm->saveNotifikasi($title, $body, 'jadwal');
+            $fcm->saveNotifikasi($title, $body, $tipe);
             $result = $fcm->sendToAll($title, $body, ['type' => 'reminder_jadwal']);
 
             $msg = $result['message'] ?? ($result['success'] ? "Terkirim ke {$result['sent']} device" : 'Gagal');

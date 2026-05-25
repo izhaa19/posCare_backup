@@ -10,11 +10,13 @@ use Illuminate\Support\Facades\Auth;
 
 class LansiaDashboardController extends Controller
 {
+    // Menampilkan halaman dashboard lansia
     public function index()
     {
         return view('lansia.dashboard.index');
     }
 
+    // Mengambil statistik dashboard lansia (total, jenis kelamin, rata-rata usia, kunjungan bulan ini)
     public function stats()
     {
         $user = Auth::user();
@@ -76,7 +78,7 @@ class LansiaDashboardController extends Controller
         ]);
     }
 
-    // ── API: Chart Distribusi Usia ─────────────────────────────
+    // Mengambil data chart distribusi usia lansia per kelompok umur
     public function chartDistribusiUsia()
     {
         $lansia = Lansia::aktif()->get();
@@ -113,7 +115,7 @@ class LansiaDashboardController extends Controller
         ]);
     }
 
-    // ── API: Chart Kondisi Kesehatan ───────────────────────────
+    // Mengambil data chart kondisi kesehatan lansia berdasarkan kunjungan terakhir
     public function chartKondisiKesehatan()
     {
         $lansiaIds = Lansia::aktif()->pluck('id');
@@ -169,7 +171,7 @@ class LansiaDashboardController extends Controller
         ]);
     }
 
-    // ── API: Chart Trend Kunjungan (6 bulan terakhir) ──────────
+    // Mengambil data chart trend kunjungan 6 bulan terakhir
     public function chartTrendKunjungan()
     {
         $bulan = [];

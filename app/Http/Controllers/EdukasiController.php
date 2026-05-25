@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\Auth;
 
 class EdukasiController extends Controller
 {
+    // Menampilkan halaman edukasi
     public function index()
     {
         return view('edukasi.index');
     }
 
+    // Mengambil daftar konten edukasi berdasarkan platform, kategori, dan layanan
     public function list(Request $request)
     {
         $platform = $request->get('platform');
@@ -28,10 +30,7 @@ class EdukasiController extends Controller
         return response()->json(['success' => true, 'data' => $data]);
     }
 
-    // =============================================
-    // STORE — dengan auto-fetch YouTube/artikel info
-    // Menggantikan: fetchYouTubeInfo() + fetchArticleThumbnail() di native
-    // =============================================
+    // Simpan konten edukasi baru, auto-fetch info dari YouTube/artikel jika title atau thumbnail kosong
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -68,9 +67,7 @@ class EdukasiController extends Controller
         ], 201);
     }
 
-    // =============================================
-    // FETCH INFO — auto-fetch title & thumbnail
-    // =============================================
+    // Ambil info title dan thumbnail dari URL secara otomatis
     public function fetchInfo(Request $request)
     {
         $request->validate([
@@ -86,18 +83,21 @@ class EdukasiController extends Controller
         ]);
     }
 
+    // Hapus konten edukasi dari database
     public function destroy($id)
     {
         EdukasiContent::findOrFail($id)->delete();
         return response()->json(['success' => true, 'message' => 'Konten berhasil dihapus!']);
     }
 
+    // Lihat detail satu konten edukasi
     public function show($id)
     {
         $item = EdukasiContent::findOrFail($id);
         return response()->json(['success' => true, 'data' => $item]);
     }
 
+    // Edit konten edukasi yang sudah ada
     public function update(Request $request, $id)
     {
         $item = EdukasiContent::findOrFail($id);
@@ -122,9 +122,7 @@ class EdukasiController extends Controller
         return response()->json(['success' => true, 'message' => 'Konten berhasil diperbarui!']);
     }
 
-    // =============================================
-    // PRIVATE: Validate platform and URL match
-    // =============================================
+    // Validasi kesesuaian platform dengan URL yang dimasukkan
     private function validatePlatformUrl(string $platform, string $url): void
     {
         $patterns = [
@@ -134,8 +132,18 @@ class EdukasiController extends Controller
             'instagram' => '/instagram\.com/i',
         ];
 
-        // Artikel tidak perlu validasi khusus
+        // Artikel tidak boleh menggunakan URL dari platform sosmed/video
         if ($platform === 'article') {
+            $socialPattern = '/youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com/i';
+            if (preg_match($socialPattern, $url)) {
+                throw new \Illuminate\Validation\ValidationException(
+                    validator([], []),
+                    response()->json([
+                        'success' => false,
+                        'message' => 'Platform "Artikel" tidak boleh menggunakan link YouTube, TikTok, Facebook, atau Instagram. Gunakan URL artikel/website.',
+                    ], 422)
+                );
+            }
             return;
         }
 
@@ -158,9 +166,7 @@ class EdukasiController extends Controller
         }
     }
 
-    // =============================================
-    // PRIVATE: Fetch content info (title + thumbnail)
-    // =============================================
+    // Ambil info konten (title dan thumbnail) berdasarkan platform
     private function fetchContentInfo(string $platform, string $url): array
     {
         return match ($platform) {

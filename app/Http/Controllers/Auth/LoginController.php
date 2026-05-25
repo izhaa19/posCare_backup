@@ -11,14 +11,23 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    /**
-     * Tampilkan halaman login
-     * Menggantikan: index.php
-     */
+    // Tampilkan halaman login untuk web
     public function showLogin(Request $request)
     {
         if (Auth::check()) {
+            // Jika request AJAX dari JS guard, kembalikan JSON
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'authenticated' => true,
+                    'redirect' => route('dashboard'),
+                ]);
+            }
             return redirect()->intended(route('dashboard'));
+        }
+
+        // Jika request AJAX dari JS guard dan user belum login
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['authenticated' => false]);
         }
 
         // Simpan intended URL ke session berdasarkan query param
@@ -29,22 +38,24 @@ class LoginController extends Controller
 
         if ($redirectTarget) {
             $request->session()->put('url.intended', $redirectTarget);
+        } else {
+            // Hapus intended lama agar tidak redirect ke lansia saat masuk balita
+            $request->session()->forget('url.intended');
         }
 
         // Kirim intended ke view agar bisa disimpan di hidden field form
         $intended = $request->session()->get('url.intended', route('dashboard'));
 
-        return view('auth.login', compact('intended'));
+        // Cegah browser cache halaman login agar tombol back tidak
+        // menampilkan halaman login saat user sudah login
+        return response()
+            ->view('auth.login', compact('intended'))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
-    /**
-     * Proses login
-     * Menggantikan: api_web/auth.php
-     * 
-     * CATATAN UNTUK DEVELOPER:
-     * - Saat development: Semua role bisa login untuk testing
-     * - Saat production: Uncomment role check untuk restrict orangtua
-     */
+    // Proses login, validasi email dan password, buat session jika berhasil
     public function login(LoginRequest $request)
     {
         $email    = $request->email;
@@ -62,10 +73,7 @@ class LoginController extends Controller
             ], 401);
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // ROLE CHECK - Website hanya untuk Kader/Admin
-        // Orangtua & wali_lansia hanya bisa akses via aplikasi mobile
-        // ═══════════════════════════════════════════════════════════════
+        // Cek role, website hanya untuk kader dan admin
         if (!in_array($user->role, ['admin', 'kader'])) {
             return response()->json([
                 'success' => false,
@@ -77,8 +85,9 @@ class LoginController extends Controller
         Auth::login($user, $remember);
 
         // Ambil intended URL SEBELUM regenerate (agar tidak hilang)
-        // Prioritas: 1) dari request body (dikirim JS), 2) dari session, 3) default dashboard
-        $intended = $request->input('redirect_to')
+        // Prioritas: 1) dari request body JSON, 2) dari session, 3) default dashboard
+        $redirectTo = $request->input('redirect_to')
+            ?: ($request->json('redirect_to'))
             ?: $request->session()->get('url.intended')
             ?: route('dashboard');
 
@@ -88,7 +97,7 @@ class LoginController extends Controller
         return response()->json([
             'success'  => true,
             'message'  => 'Login berhasil',
-            'redirect' => $intended,
+            'redirect' => $redirectTo,
             'data'     => [
                 'id'        => $user->id,
                 'username'  => $user->username,
@@ -99,19 +108,26 @@ class LoginController extends Controller
         ]);
     }
 
-    /**
-     * Proses logout
-     * Menggantikan: logout.php
-     */
+    // Proses logout, hapus session dan redirect ke halaman login
     public function logout(Request $request)
     {
+        // Deteksi dari mana user logout (balita atau lansia)
+        // berdasarkan Referer header
+        $referer    = $request->headers->get('referer', '');
+        $isLansia   = str_contains($referer, '/lansia');
+        $logoutFrom = $isLansia ? 'lansia' : 'balita';
+
         Auth::logout();
 
-        // Hapus session dan regenerate token
-        // Sama seperti session_destroy() di logout.php lama
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        // Redirect ke halaman login yang sesuai dengan asal logout
+        if ($isLansia) {
+            return redirect()->route('login', ['redirect' => 'lansia'])
+                ->with('just_logged_out', true);
+        }
+
+        return redirect()->route('login')->with('just_logged_out', true);
     }
 }

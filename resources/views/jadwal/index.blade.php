@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Jadwal Posyandu')
 
@@ -136,24 +136,24 @@
                 <input type="hidden" id="jadwalId">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Nama Kegiatan</label>
-                        <input type="text" id="namaKegiatan" placeholder="Contoh: Posyandu Rutin Bulan November" required>
+                        <label>Nama Kegiatan <span style="color:red">*</span></label>
+                        <input type="text" id="namaKegiatan" placeholder="Contoh: Posyandu Rutin Bulan November" required oninvalid="this.setCustomValidity('Nama kegiatan wajib diisi')" oninput="this.setCustomValidity('')">
                     </div>
                     <div class="form-group">
-                        <label>Tanggal</label>
-                        <input type="date" id="tanggalJadwal" required>
+                        <label>Tanggal <span style="color:red">*</span></label>
+                        <input type="date" id="tanggalJadwal" required oninvalid="this.setCustomValidity('Tanggal wajib diisi')" oninput="this.setCustomValidity('')">
                         <small class="error-hint" id="errorTanggal">❌ Tanggal tidak boleh di masa lalu!</small>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Waktu Mulai (Format: HH:MM)</label>
-                        <input type="text" id="waktuJadwal" placeholder="Contoh: 08:30" pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]" required>
-                        <small style="color:#6B7280; font-size:12px;">Gunakan format 24 jam (00:00 - 23:59)</small>
+                        <label>Waktu Mulai <span style="color:red">*</span></label>
+                        <input type="text" id="waktuJadwal" placeholder="Contoh: 08:00 atau 14:30" maxlength="5" pattern="^([01]\d|2[0-3]):[0-5]\d$" required oninvalid="this.setCustomValidity('Waktu mulai wajib diisi (format: HH:MM)')" oninput="this.setCustomValidity(''); formatWaktuInput(this)" autocomplete="off" style="letter-spacing:2px;font-size:16px;font-family:monospace;">
+                        <small style="color:#6B7280; font-size:12px;">Jam operasional: 07:00 – 17:00 WIB</small>
                     </div>
                     <div class="form-group">
-                        <label>Lokasi</label>
-                        <select id="lokasiJadwal" required>
+                        <label>Lokasi <span style="color:red">*</span></label>
+                        <select id="lokasiJadwal" required oninvalid="this.setCustomValidity('Lokasi wajib dipilih')" oninput="this.setCustomValidity('')">
                             <option value="">-- Pilih Lokasi Posyandu --</option>
                             <option>Posyandu Sedap Malam di Ds. Bagorwetan 1</option>
                             <option>Posyandu Kenanga di Ds. Bagorwetan 2</option>
@@ -200,26 +200,26 @@
                 <input type="hidden" id="imunisasiId">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Tanggal</label>
-                        <input type="date" id="tanggalImunisasi" required>
+                        <label>Tanggal <span style="color:red">*</span></label>
+                        <input type="date" id="tanggalImunisasi" required oninvalid="this.setCustomValidity('Tanggal wajib diisi')" oninput="this.setCustomValidity('')">
                         <small class="error-hint" id="errorTanggalImunisasi">❌ Tanggal tidak boleh di masa lalu!</small>
                     </div>
                     <div class="form-group">
-                        <label>Waktu Mulai (Format: HH:MM)</label>
-                        <input type="text" id="waktuImunisasi" placeholder="Contoh: 08:30" pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]" required>
-                        <small style="color:#6B7280; font-size:12px;">Gunakan format 24 jam (00:00 - 23:59)</small>
+                        <label>Waktu Mulai <span style="color:red">*</span></label>
+                        <input type="text" id="waktuImunisasi" placeholder="Contoh: 08:00 atau 14:30" maxlength="5" pattern="^([01]\d|2[0-3]):[0-5]\d$" required oninvalid="this.setCustomValidity('Waktu mulai wajib diisi (format: HH:MM)')" oninput="this.setCustomValidity(''); formatWaktuInput(this)" autocomplete="off" style="letter-spacing:2px;font-size:16px;font-family:monospace;">
+                        <small style="color:#6B7280; font-size:12px;">Jam operasional: 07:00 – 17:00 WIB</small>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Jenis Imunisasi</label>
-                        <select id="jenisImunisasi" required>
+                        <label>Jenis Imunisasi <span style="color:red">*</span></label>
+                        <select id="jenisImunisasi" required oninvalid="this.setCustomValidity('Jenis imunisasi wajib dipilih')" oninput="this.setCustomValidity('')">
                             <option value="">-- Pilih Jenis Imunisasi --</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Lokasi</label>
-                        <select id="lokasiImunisasi" required>
+                        <label>Lokasi <span style="color:red">*</span></label>
+                        <select id="lokasiImunisasi" required oninvalid="this.setCustomValidity('Lokasi wajib dipilih')" oninput="this.setCustomValidity('')">
                             <option value="">-- Pilih Lokasi Posyandu --</option>
                             <option>Posyandu Sedap Malam di Ds. Bagorwetan 1</option>
                             <option>Posyandu Kenanga di Ds. Bagorwetan 2</option>
@@ -264,7 +264,7 @@
             <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-trash"></i> Hapus Jadwal</h3>
             <button class="modal-close" onclick="closeModal('modalHapus')">&times;</button>
         </div>
-        <p style="color:#374151;margin-bottom:20px;">Hapus jadwal <strong id="hapusNama"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus jadwal <strong id="hapusNama"></strong>? Data akan dihapus secara permanen.</p>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
             <button class="btn btn-danger" id="btnKonfirmasiHapus"><i class="fas fa-trash"></i> Ya, Hapus</button>
             <button class="btn btn-secondary" onclick="closeModal('modalHapus')">Batal</button>
@@ -301,6 +301,15 @@ function formatWaktu(w) {
     if (!w) return '-';
     const [jam, menit] = w.split(':');
     return `${jam}:${menit} WIB`;
+}
+
+function formatWaktuInput(el) {
+    let val = el.value.replace(/[^0-9]/g, '');
+    if (val.length > 4) val = val.substring(0, 4);
+    if (val.length >= 3) {
+        val = val.substring(0, 2) + ':' + val.substring(2);
+    }
+    el.value = val;
 }
 
 // ── Tab switching ──────────────────────────────────────────
@@ -542,14 +551,18 @@ function openEdit(j, isImunisasi) {
 
 // ── Reset forms ────────────────────────────────────────────
 function resetFormJadwal() {
+    const today = new Date().toISOString().split('T')[0];
     document.getElementById('formJadwal').reset();
     document.getElementById('jadwalId').value = '';
+    document.getElementById('tanggalJadwal').min = today;
     document.getElementById('btnSubmitJadwal').innerHTML = '<i class="fas fa-check-circle"></i> Buat Jadwal';
     document.getElementById('errorTanggal').style.display = 'none';
 }
 function resetFormImunisasi() {
+    const today = new Date().toISOString().split('T')[0];
     document.getElementById('formImunisasi').reset();
     document.getElementById('imunisasiId').value = '';
+    document.getElementById('tanggalImunisasi').min = today;
     document.getElementById('btnSubmitImunisasi').innerHTML = '<i class="fas fa-check-circle"></i> Buat Jadwal';
     document.getElementById('errorTanggalImunisasi').style.display = 'none';
 }
@@ -587,6 +600,11 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 
 // ── Init ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
+    // Set min tanggal = hari ini agar tanggal lalu tidak bisa dipilih
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('tanggalJadwal').min    = today;
+    document.getElementById('tanggalImunisasi').min = today;
+
     loadJadwal();
     loadVaksin();
 

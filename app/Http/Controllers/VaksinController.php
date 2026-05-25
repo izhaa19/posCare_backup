@@ -10,9 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class VaksinController extends Controller
 {
-    // =============================================
-    // HALAMAN MANAJEMEN VAKSIN
-    // =============================================
+    // Menampilkan halaman manajemen vaksin (hanya admin)
     public function index()
     {
         // Hanya admin yang boleh akses
@@ -23,9 +21,7 @@ class VaksinController extends Controller
         return view('vaksin.index');
     }
 
-    // =============================================
-    // API: List semua vaksin
-    // =============================================
+    // Mengambil daftar semua vaksin beserta jumlah imunisasi yang sudah tercatat
     public function list()
     {
         $vaksin = MasterVaksin::orderBy('id')->get()->map(fn($v) => [
@@ -41,10 +37,7 @@ class VaksinController extends Controller
         return response()->json(['success' => true, 'data' => $vaksin]);
     }
 
-    // =============================================
-    // API: Tambah vaksin baru
-    // Menggantikan: api_web/add_vaccine.php
-    // =============================================
+    // Tambah vaksin baru ke master data, cek duplikat nama sebelum simpan
     public function store(Request $request)
     {
         if (Auth::user()->role !== 'admin') {
@@ -91,9 +84,7 @@ class VaksinController extends Controller
         ], 201);
     }
 
-    // =============================================
-    // API: Update vaksin
-    // =============================================
+    // Edit data vaksin yang sudah ada
     public function update(Request $request, $id)
     {
         if (Auth::user()->role !== 'admin') {
@@ -124,10 +115,7 @@ class VaksinController extends Controller
         ]);
     }
 
-    // =============================================
-    // API: Hapus vaksin
-    // Menggantikan: api_web/delete_vaccine.php
-    // =============================================
+    // Hapus vaksin beserta semua data imunisasi terkait dari database
     public function destroy($id)
     {
         if (Auth::user()->role !== 'admin') {

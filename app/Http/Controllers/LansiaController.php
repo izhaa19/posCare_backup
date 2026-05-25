@@ -7,17 +7,13 @@ use Illuminate\Http\Request;
 
 class LansiaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Menampilkan halaman utama data lansia
     public function index()
     {
         return view('lansia.index');
     }
 
-    /**
-     * Get list of lansia (API)
-     */
+    // Mengambil daftar semua lansia dari database, dikirim sebagai JSON ke frontend untuk ditampilkan di tabel
     public function list(Request $request)
     {
         try {
@@ -78,9 +74,7 @@ class LansiaController extends Controller
         }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Mendaftarkan lansia baru ke database, validasi data pribadi, hitung status kesehatan otomatis
     public function store(Request $request)
     {
         try {
@@ -107,8 +101,36 @@ class LansiaController extends Controller
 
             $validated['dicatat_oleh'] = auth()->id();
             $validated['is_deleted'] = false;
-            $validated['status_kesehatan'] = 'Sehat'; // Default
             $validated['tanggal_pemeriksaan_terakhir'] = now();
+
+            // Hitung status kesehatan otomatis berdasarkan data yang diinput
+            $statusKesehatan = 'Sehat';
+            if (!empty($validated['tekanan_darah'])) {
+                $statusTensi = \App\Models\KunjunganLansia::hitungStatusTensi($validated['tekanan_darah']);
+                if (in_array($statusTensi, ['hipertensi1', 'hipertensi2'])) {
+                    $statusKesehatan = 'Hipertensi';
+                }
+            }
+            if ($statusKesehatan === 'Sehat' && !empty($validated['gula_darah'])) {
+                $statusGula = \App\Models\KunjunganLansia::hitungStatusGula($validated['gula_darah']);
+                if (in_array($statusGula, ['tinggi', 'sangat_tinggi'])) {
+                    $statusKesehatan = 'Diabetes';
+                }
+            }
+            if ($statusKesehatan === 'Sehat' && !empty($validated['kolesterol'])) {
+                $statusKolesterol = \App\Models\KunjunganLansia::hitungStatusKolesterol($validated['kolesterol']);
+                if ($statusKolesterol === 'tinggi') {
+                    $statusKesehatan = 'Kolesterol Tinggi';
+                }
+            }
+            if ($statusKesehatan === 'Sehat' && !empty($validated['asam_urat'])) {
+                $jk = $validated['jenis_kelamin'] ?? 'L';
+                $statusAsamUrat = \App\Models\KunjunganLansia::hitungStatusAsamUrat($validated['asam_urat'], $jk);
+                if ($statusAsamUrat === 'tinggi') {
+                    $statusKesehatan = 'Asam Urat Tinggi';
+                }
+            }
+            $validated['status_kesehatan'] = $statusKesehatan;
 
             // Jika ada user_id yang dikirim, kaitkan langsung
             // Jika tidak, coba cari user berdasarkan NIK wali
@@ -136,6 +158,30 @@ class LansiaController extends Controller
                 }
             }
 
+            // Otomatis buat kunjungan pertama jika ada data kesehatan
+            $hasHealthData = !empty($validated['berat_badan']) || !empty($validated['tinggi_badan'])
+                || !empty($validated['tekanan_darah']) || !empty($validated['gula_darah'])
+                || !empty($validated['kolesterol']) || !empty($validated['asam_urat']);
+
+            if ($hasHealthData) {
+                \App\Models\KunjunganLansia::create([
+                    'lansia_id'         => $lansia->id,
+                    'tanggal_kunjungan' => now()->toDateString(),
+                    'berat_badan'       => $validated['berat_badan'] ?? null,
+                    'tinggi_badan'      => $validated['tinggi_badan'] ?? null,
+                    'tekanan_darah'     => $validated['tekanan_darah'] ?? null,
+                    'gula_darah'        => $validated['gula_darah'] ?? null,
+                    'kolesterol'        => $validated['kolesterol'] ?? null,
+                    'asam_urat'         => $validated['asam_urat'] ?? null,
+                    'status_tensi'      => !empty($validated['tekanan_darah']) ? \App\Models\KunjunganLansia::hitungStatusTensi($validated['tekanan_darah']) : null,
+                    'status_gula'       => !empty($validated['gula_darah']) ? \App\Models\KunjunganLansia::hitungStatusGula($validated['gula_darah']) : null,
+                    'status_kolesterol' => !empty($validated['kolesterol']) ? \App\Models\KunjunganLansia::hitungStatusKolesterol($validated['kolesterol']) : null,
+                    'status_asam_urat'  => !empty($validated['asam_urat']) ? \App\Models\KunjunganLansia::hitungStatusAsamUrat($validated['asam_urat'], $validated['jenis_kelamin']) : null,
+                    'ada_keluhan'       => false,
+                    'dicatat_oleh'      => auth()->id(),
+                ]);
+            }
+
             return response()->json([
                 'success' => true,
                 'data' => $lansia,
@@ -149,9 +195,7 @@ class LansiaController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // Lihat detail data lansia berdasarkan ID, dikirim sebagai JSON ke frontend
     public function show($id)
     {
         try {
@@ -192,9 +236,7 @@ class LansiaController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // Edit data lansia yang sudah terdaftar, update kolom yang berubah saja
     public function update(Request $request, $id)
     {
         try {
@@ -250,18 +292,22 @@ class LansiaController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage (soft delete).
-     */
+    // Hapus permanen data lansia beserta semua riwayat kunjungannya dari database
     public function destroy($id)
     {
         try {
             $lansia = Lansia::findOrFail($id);
-            $lansia->update(['is_deleted' => true]);
+            $namaLansia = $lansia->nama_lengkap;
+
+            // Hapus data terkait
+            \App\Models\KunjunganLansia::where('lansia_id', $id)->delete();
+
+            // Hard delete
+            $lansia->delete();
 
             return response()->json([
                 'success' => true,
-                'message' => 'Data lansia berhasil dihapus'
+                'message' => "Data lansia {$namaLansia} berhasil dihapus permanen."
             ]);
         } catch (\Exception $e) {
             return response()->json([

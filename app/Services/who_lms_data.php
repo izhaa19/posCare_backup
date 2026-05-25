@@ -334,3 +334,19 @@ $BMIFA_GIRLS = [
     54 => ['L' => 0.4522, 'M' => 19.1648, 'S' => 0.10374],
     60 => ['L' => 0.5596, 'M' => 19.5591, 'S' => 0.10608],
 ];
+
+
+// ============================================
+// Register all variables as globals so they are accessible
+// from functions using 'global' keyword in Laravel context
+// ============================================
+$GLOBALS['WFA_BOYS']    = $WFA_BOYS;
+$GLOBALS['WFA_GIRLS']   = $WFA_GIRLS;
+$GLOBALS['HFA_BOYS']    = $HFA_BOYS;
+$GLOBALS['HFA_GIRLS']   = $HFA_GIRLS;
+$GLOBALS['WFH_BOYS']    = $WFH_BOYS;
+$GLOBALS['WFH_GIRLS']   = $WFH_GIRLS;
+$GLOBALS['WFL_BOYS']    = $WFH_BOYS;  // Alias: Weight-for-Length = Weight-for-Height (data sama)
+$GLOBALS['WFL_GIRLS']   = $WFH_GIRLS; // Alias: Weight-for-Length = Weight-for-Height (data sama)
+$GLOBALS['BMIFA_BOYS']  = $BMIFA_BOYS;
+$GLOBALS['BMIFA_GIRLS'] = $BMIFA_GIRLS;

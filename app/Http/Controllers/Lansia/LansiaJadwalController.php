@@ -11,32 +11,50 @@ use Illuminate\Support\Facades\Auth;
 
 class LansiaJadwalController extends Controller
 {
+    // Menampilkan halaman jadwal lansia
     public function index()
     {
         return view('lansia.jadwal.index');
     }
 
-    // ── API: List jadwal lansia ────────────────────────────────
+    // Mengambil daftar jadwal lansia, filter per bulan untuk web atau rentang waktu untuk mobile
     public function list(Request $request)
     {
-        $year  = $request->get('year', date('Y'));
-        $month = $request->get('month', date('m'));
+        // Jika ada parameter year/month (dari web), filter per bulan
+        if ($request->has('year') || $request->has('month')) {
+            $year  = $request->get('year', date('Y'));
+            $month = $request->get('month', date('m'));
+
+            $jadwal = Jadwal::where('layanan', 'lansia')
+                ->whereYear('tanggal', $year)
+                ->whereMonth('tanggal', $month)
+                ->orderBy('tanggal')
+                ->orderBy('waktu_mulai')
+                ->get()
+                ->map(fn($j) => $this->formatJadwal($j));
+
+            return response()->json(['success' => true, 'data' => $jadwal]);
+        }
+
+        // Untuk mobile: ambil jadwal 30 hari ke belakang s/d 90 hari ke depan
+        $from = now()->subDays(30)->startOfDay();
+        $to   = now()->addDays(90)->endOfDay();
 
         $jadwal = Jadwal::where('layanan', 'lansia')
-            ->whereYear('tanggal', $year)
-            ->whereMonth('tanggal', $month)
+            ->whereBetween('tanggal', [$from, $to])
             ->orderBy('tanggal')
             ->orderBy('waktu_mulai')
             ->get()
             ->map(fn($j) => $this->formatJadwal($j));
 
         return response()->json([
-            'success' => true,
-            'data'    => $jadwal,
+            'success'   => true,
+            'schedules' => $jadwal,   // key 'schedules' agar konsisten dengan jadwal balita
+            'data'      => $jadwal,
         ]);
     }
 
-    // ── API: Show single jadwal ────────────────────────────────
+    // Lihat detail satu jadwal lansia
     public function show($id)
     {
         $jadwal = Jadwal::where('layanan', 'lansia')->findOrFail($id);
@@ -47,7 +65,7 @@ class LansiaJadwalController extends Controller
         ]);
     }
 
-    // ── Helper: format jadwal untuk response ──────────────────
+    // Format data jadwal untuk response JSON
     private function formatJadwal(Jadwal $j): array
     {
         // Ambil tanggal dari kolom tanggal (kolom utama), fallback ke tanggal_kegiatan
@@ -70,7 +88,7 @@ class LansiaJadwalController extends Controller
         ];
     }
 
-    // ── API: Store jadwal baru ─────────────────────────────────
+    // Simpan jadwal lansia baru dan kirim notifikasi FCM ke semua user
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -115,7 +133,7 @@ class LansiaJadwalController extends Controller
         ], 201);
     }
 
-    // ── API: Update jadwal ─────────────────────────────────────
+    // Edit jadwal lansia yang sudah ada dan kirim notifikasi update
     public function update(Request $request, $id)
     {
         $jadwal = Jadwal::where('layanan', 'lansia')->findOrFail($id);
@@ -163,7 +181,7 @@ class LansiaJadwalController extends Controller
         ]);
     }
 
-    // ── API: Delete jadwal ─────────────────────────────────────
+    // Hapus jadwal lansia dan kirim notifikasi pembatalan
     public function destroy($id)
     {
         $jadwal = Jadwal::where('layanan', 'lansia')->findOrFail($id);

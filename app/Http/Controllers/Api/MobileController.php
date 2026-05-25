@@ -10,23 +10,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * MobileController
- * Endpoint mobile yang tidak tercakup controller lain:
- * - Profil user (get & update)
- * - FCM token
- * - Notifikasi
- * - Data BBU WHO
- * - Vaksin (count, next, history)
- */
+// Controller untuk endpoint mobile yang tidak tercakup controller lain
 class MobileController extends BaseApiController
 {
-    // ─── PROFIL ──────────────────────────────────────────────────────────────
-
-    /**
-     * GET /api/profile
-     * Menggantikan: get_userprofile_mobile.php
-     */
+    // Ambil data profil user yang sedang login
     public function getProfile(Request $request)
     {
         $user = $request->user();
@@ -44,10 +31,7 @@ class MobileController extends BaseApiController
         ], 'Detail pengguna berhasil dimuat.');
     }
 
-    /**
-     * POST /api/profile/update
-     * Menggantikan: update_profile_mobile.php
-     */
+    // Update profil user termasuk upload foto base64
     public function updateProfile(Request $request)
     {
         $user = $request->user();
@@ -91,10 +75,7 @@ class MobileController extends BaseApiController
         return $this->successResponse(null, 'Profil berhasil diperbarui.');
     }
 
-    /**
-     * PUT /api/password
-     * Ganti password dari mobile
-     */
+    // Ganti password dari aplikasi mobile
     public function changePassword(Request $request)
     {
         $request->validate([
@@ -113,12 +94,7 @@ class MobileController extends BaseApiController
         return $this->successResponse(null, 'Password berhasil diubah.');
     }
 
-    // ─── FCM TOKEN ────────────────────────────────────────────────────────────
-
-    /**
-     * POST /api/fcm-token
-     * Menggantikan: poscare_save_fcm_token.php
-     */
+    // Simpan FCM token untuk push notification
     public function saveFcmToken(Request $request)
     {
         $request->validate([
@@ -138,12 +114,7 @@ class MobileController extends BaseApiController
         return $this->successResponse(null, 'FCM token berhasil disimpan.');
     }
 
-    // ─── NOTIFIKASI ───────────────────────────────────────────────────────────
-
-    /**
-     * GET /api/notifikasi?layanan=semua|balita|lansia
-     * Menggantikan: poscare_get_notifikasi.php
-     */
+    // Ambil daftar notifikasi dengan filter layanan (semua/balita/lansia)
     public function getNotifikasi(Request $request)
     {
         $layanan = $request->get('layanan', 'semua');
@@ -165,10 +136,7 @@ class MobileController extends BaseApiController
         return $this->successResponse($data, 'Notifikasi berhasil dimuat.');
     }
 
-    /**
-     * GET /api/notifikasi/unread
-     * Menggantikan: poscare_count_unread_notifikasi.php
-     */
+    // Hitung jumlah notifikasi yang belum dibaca
     public function unreadCount()
     {
         $unread = DB::table('notifikasi')->where('is_read', 0)->count();
@@ -176,10 +144,7 @@ class MobileController extends BaseApiController
         return $this->successResponse(['unread' => $unread], 'Berhasil.');
     }
 
-    /**
-     * POST /api/notifikasi/mark-read
-     * Menggantikan: poscare_mark_read_notifikasi.php
-     */
+    // Tandai notifikasi sebagai sudah dibaca (satu atau semua)
     public function markRead(Request $request)
     {
         $id = $request->input('id');
@@ -193,12 +158,7 @@ class MobileController extends BaseApiController
         return $this->successResponse(null, 'Notifikasi berhasil ditandai sudah dibaca.');
     }
 
-    // ─── DATA BBU WHO ─────────────────────────────────────────────────────────
-
-    /**
-     * GET /api/bbu?gender=L&z_score=-2
-     * Menggantikan: poscare_get_bbu.php
-     */
+    // Ambil data standar BB/U WHO berdasarkan gender dan z-score
     public function getBbu(Request $request)
     {
         $request->validate([
@@ -216,12 +176,7 @@ class MobileController extends BaseApiController
         return $this->successResponse($data, 'Data standar BB/U berhasil dimuat.');
     }
 
-    // ─── VAKSIN & IMUNISASI ───────────────────────────────────────────────────
-
-    /**
-     * GET /api/vaksin/count
-     * Menggantikan: poscare_get_all_vaccines_count_mobile.php
-     */
+    // Ambil jumlah total vaksin yang tersedia
     public function getVaccinesCount()
     {
         $total = MasterVaksin::count();
@@ -232,10 +187,7 @@ class MobileController extends BaseApiController
         );
     }
 
-    /**
-     * GET /api/vaksin/next?id_balita=1
-     * Menggantikan: poscare_get_next_vaccine_mobile.php
-     */
+    // Ambil vaksin berikutnya yang belum diberikan berdasarkan umur anak
     public function getNextVaccine(Request $request)
     {
         $request->validate([
@@ -272,10 +224,7 @@ class MobileController extends BaseApiController
         );
     }
 
-    /**
-     * GET /api/vaksin/history?id_balita=1
-     * Menggantikan: poscare_get_vaccine_history_mobile.php
-     */
+    // Ambil riwayat vaksin yang sudah diberikan ke anak
     public function getVaccineHistory(Request $request)
     {
         $request->validate([

@@ -20,17 +20,9 @@ use App\Http\Controllers\Lansia\LansiaEdukasiController;
 use App\Http\Controllers\Lansia\LansiaPengaturanController;
 use App\Http\Controllers\Api\MobileController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes - PosCare Mobile
-|--------------------------------------------------------------------------
-| Base URL: https://poscare.pbltifnganjuk.com/api/
-|--------------------------------------------------------------------------
-*/
+// Route API untuk aplikasi mobile PosCare
 
-// ═══════════════════════════════════════════════════════════════════════
-// AUTH - Publik (tidak butuh token)
-// ═══════════════════════════════════════════════════════════════════════
+// Route autentikasi publik (tidak butuh token)
 Route::prefix('auth')->group(function () {
     Route::post('/login',           [AuthApiController::class, 'login']);
     Route::post('/register',        [AuthApiController::class, 'register']);
@@ -38,99 +30,90 @@ Route::prefix('auth')->group(function () {
     Route::post('/reset-password',  [AuthApiController::class, 'resetPassword']);
 });
 
-// ═══════════════════════════════════════════════════════════════════════
-// PROTECTED ROUTES - Butuh token Sanctum
-// ═══════════════════════════════════════════════════════════════════════
+// Route yang membutuhkan token Sanctum
 Route::middleware('auth:sanctum')->group(function () {
 
-    // ── Auth ──────────────────────────────────────────────────────────
+    // Route autentikasi (logout dan cek user)
     Route::post('/auth/logout', [AuthApiController::class, 'logout']);
     Route::get('/auth/me',      [AuthApiController::class, 'me']);
 
-    // ── Profil & Akun ─────────────────────────────────────────────────
+    // Route profil dan akun pengguna
     Route::get('/profile',          [MobileController::class, 'getProfile']);
     Route::post('/profile/update',  [MobileController::class, 'updateProfile']);
     Route::put('/password',         [MobileController::class, 'changePassword']);
     Route::post('/fcm-token',       [MobileController::class, 'saveFcmToken']);
 
-    // ── Notifikasi ────────────────────────────────────────────────────
+    // Route notifikasi
     Route::get('/notifikasi',             [MobileController::class, 'getNotifikasi']);
     Route::get('/notifikasi/unread',      [MobileController::class, 'unreadCount']);
     Route::post('/notifikasi/mark-read',  [MobileController::class, 'markRead']);
 
-    // ── Data BBU WHO (untuk grafik KMS) ───────────────────────────────
+    // Route data standar BB/U WHO untuk grafik KMS
     Route::get('/bbu', [MobileController::class, 'getBbu']);
 
-    // ═══════════════════════════════════════════════════════════════════
-    // MODUL BALITA — orangtua, orangtua_lansia & kader
-    // ═══════════════════════════════════════════════════════════════════
+    // Route edukasi balita, semua role mobile bisa akses
+    Route::get('/edukasi',      [EdukasiController::class, 'list']);
+    Route::get('/edukasi/{id}', [EdukasiController::class, 'show']);
+
+    // Route jadwal posyandu balita, semua role mobile bisa akses
+    Route::get('/jadwal', [JadwalController::class, 'list']);
+
+    // Route modul balita untuk orangtua, orangtua_lansia, dan kader
     Route::middleware('role:orangtua,orangtua_lansia,kader')->group(function () {
 
-        // Data Anak
+        // Data anak
         Route::get('/anak',      [AnakController::class, 'list']);
         Route::get('/anak/{id}', [AnakController::class, 'show']);
 
-        // Edit & Hapus Anak — orangtua hanya bisa edit/hapus anak miliknya sendiri
-        // (validasi user_id sudah ada di controller)
+        // Edit dan hapus anak (validasi kepemilikan di controller)
         Route::put('/anak/{id}',    [AnakController::class, 'update']);
         Route::delete('/anak/{id}', [AnakController::class, 'destroy']);
 
-        // Pengukuran / Riwayat Pertumbuhan
+        // Pengukuran dan riwayat pertumbuhan
         Route::get('/pengukuran/{anakId}/riwayat', [PengukuranController::class, 'riwayat']);
         Route::post('/pengukuran',                 [PengukuranController::class, 'store']);
 
-        // Vaksin & Imunisasi
+        // Vaksin dan imunisasi
         Route::get('/vaksin',          [VaksinController::class, 'list']);
         Route::get('/vaksin/count',    [MobileController::class, 'getVaccinesCount']);
         Route::get('/vaksin/next',     [MobileController::class, 'getNextVaccine']);
         Route::get('/vaksin/history',  [MobileController::class, 'getVaccineHistory']);
-
-        // Jadwal Posyandu Balita
-        Route::get('/jadwal', [JadwalController::class, 'list']);
-
-        // Edukasi Balita
-        Route::get('/edukasi',      [EdukasiController::class, 'list']);
-        Route::get('/edukasi/{id}', [EdukasiController::class, 'show']);
     });
 
-    // ═══════════════════════════════════════════════════════════════════
-    // MODUL LANSIA — wali_lansia, orangtua_lansia, orangtua & kader
-    // ═══════════════════════════════════════════════════════════════════
+    // Route modul lansia untuk wali_lansia, orangtua_lansia, orangtua, dan kader
     Route::middleware('role:wali_lansia,orangtua_lansia,orangtua,kader')->prefix('lansia')->group(function () {
 
-        // Riwayat Kunjungan — HARUS di atas /{id} agar tidak tertimpa
+        // Riwayat kunjungan lansia (harus di atas /{id} agar tidak tertimpa)
         Route::get('/{lansiaId}/kunjungan', [LansiaKunjunganController::class, 'riwayat']);
 
-        // Jadwal Lansia
+        // Jadwal posyandu lansia
         Route::get('/jadwal', [LansiaJadwalController::class, 'list']);
 
-        // Edukasi Lansia
+        // Edukasi lansia
         Route::get('/edukasi',      [LansiaEdukasiController::class, 'list']);
         Route::get('/edukasi/{id}', [LansiaEdukasiController::class, 'show']);
 
-        // Dashboard Stats
+        // Statistik dashboard lansia
         Route::get('/dashboard/stats', [LansiaDashboardController::class, 'stats']);
 
-        // Data Lansia — generic routes TERAKHIR
+        // Data lansia (route generik di paling bawah)
         Route::get('/',      [LansiaKunjunganController::class, 'list']);
         Route::get('/{id}',  [LansiaKunjunganController::class, 'show'])->where('id', '[0-9]+');
     });
 
-    // ═══════════════════════════════════════════════════════════════════
-    // KADER ONLY — Full CRUD (web dashboard & mobile kader)
-    // ═══════════════════════════════════════════════════════════════════
+    // Route khusus kader untuk full CRUD
     Route::middleware('role:kader')->group(function () {
 
-        // Dashboard
+        // Dashboard kader
         Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
 
-        // Anak - CRUD (kader bisa registrasi baru, edit, hapus semua anak)
+        // Anak - registrasi baru oleh kader
         Route::post('/anak/registrasi', [AnakController::class, 'store']);
 
-        // Pengukuran - Delete
+        // Pengukuran - hapus data
         Route::delete('/pengukuran/{id}', [PengukuranController::class, 'destroy']);
 
-        // Imunisasi - Tandai & Undo
+        // Imunisasi - tandai dan undo
         Route::post('/imunisasi/tandai', [ImunisasiController::class, 'tandai']);
         Route::post('/imunisasi/undo',   [ImunisasiController::class, 'undo']);
 
@@ -154,7 +137,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/laporan',              [LaporanController::class, 'list']);
         Route::get('/laporan/export-excel', [LaporanController::class, 'exportExcel']);
 
-        // Lansia - CRUD (kader)
+        // Lansia - CRUD oleh kader
         Route::prefix('lansia')->group(function () {
             Route::post('/kunjungan',       [LansiaKunjunganController::class, 'store']);
             Route::put('/kunjungan/{id}',   [LansiaKunjunganController::class, 'update']);

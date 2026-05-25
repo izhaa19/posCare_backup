@@ -15,6 +15,7 @@ class PengaturanController extends Controller
     const POSYANDU_NAMA    = 'Posyandu Bagor Wetan';
     const POSYANDU_ALAMAT  = 'Desa Sukomoro, Kec. Bagor Wetan, Kab. Nganjuk';
 
+    // Menampilkan halaman pengaturan akun
     public function index()
     {
         $user = Auth::user();
@@ -25,7 +26,7 @@ class PengaturanController extends Controller
         ]);
     }
 
-    // ── Ambil info user login ──────────────────────────────
+    // Ambil data user yang sedang login, dikirim sebagai JSON ke frontend
     public function currentUser()
     {
         $user = Auth::user();
@@ -43,7 +44,7 @@ class PengaturanController extends Controller
         ]);
     }
 
-    // ── Update profil ──────────────────────────────────────
+    // Update data profil user (nama, email, no telp)
     public function updateProfil(Request $request)
     {
         $user = Auth::user();
@@ -57,7 +58,7 @@ class PengaturanController extends Controller
         return response()->json(['success' => true, 'message' => 'Profil berhasil diperbarui!']);
     }
 
-    // ── Ganti password langsung (dengan password lama) ─────
+    // Ganti password langsung dengan verifikasi password lama
     public function gantiPassword(Request $request)
     {
         $request->validate([
@@ -75,7 +76,7 @@ class PengaturanController extends Controller
         return response()->json(['success' => true, 'message' => 'Password berhasil diubah!']);
     }
 
-    // ── Request OTP untuk ganti password (sama seperti di halaman pengaturan native) ──
+    // Kirim kode OTP ke email user untuk verifikasi ganti password
     public function requestOtpGantiPassword()
     {
         $user = Auth::user();
@@ -112,7 +113,7 @@ class PengaturanController extends Controller
         ]);
     }
 
-    // ── Verifikasi OTP & ganti password ───────────────────
+    // Verifikasi kode OTP dan ganti password jika valid
     public function verifikasiOtpGantiPassword(Request $request)
     {
         $request->validate([
@@ -139,7 +140,7 @@ class PengaturanController extends Controller
         return response()->json(['success' => true, 'message' => 'Password berhasil diubah!']);
     }
 
-    // ── List user orangtua (dari aplikasi mobile) ───────────────────────
+    // Mengambil daftar user orangtua dari aplikasi mobile (admin only)
     public function usersList()
     {
         if (Auth::user()->role !== 'admin') {
@@ -155,7 +156,7 @@ class PengaturanController extends Controller
         return response()->json(['success' => true, 'data' => $users]);
     }
 
-    // ── Hapus user (admin only) ────────────────────────────
+    // Hapus user dari database (admin only)
     public function deleteUser($id)
     {
         if (Auth::user()->role !== 'admin') {

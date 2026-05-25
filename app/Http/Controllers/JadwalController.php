@@ -10,11 +10,13 @@ use Illuminate\Support\Facades\Auth;
 
 class JadwalController extends Controller
 {
+    // Menampilkan halaman jadwal posyandu
     public function index()
     {
         return view('jadwal.index');
     }
 
+    // Mengambil daftar jadwal berdasarkan layanan (balita/lansia), dikirim sebagai JSON ke frontend
     public function list(Request $request)
     {
         $layanan = $request->get('layanan', 'balita');
@@ -23,7 +25,8 @@ class JadwalController extends Controller
             'id'             => $j->id,
             'nama_kegiatan'  => $j->nama_kegiatan,
             'jenis_kegiatan' => $j->jenis_kegiatan,
-            'tanggal'        => $j->tanggal,
+            // Format tanggal sebagai date string saja (tanpa timezone) agar Flutter parse dengan benar
+            'tanggal'        => $j->tanggal ? \Carbon\Carbon::parse($j->tanggal)->format('Y-m-d') : null,
             'waktu_mulai'    => $j->waktu_mulai ? substr($j->waktu_mulai, 0, 5) : null,
             'lokasi'         => $j->lokasi,
             'keterangan'     => $j->keterangan,
@@ -32,15 +35,17 @@ class JadwalController extends Controller
             'is_posted'      => (bool) ($j->is_posted ?? false),
         ]);
 
-        return response()->json(['success' => true, 'data' => $jadwal]);
+        return response()->json(['success' => true, 'data' => $jadwal, 'schedules' => $jadwal]);
     }
 
+    // Lihat detail satu jadwal berdasarkan ID
     public function show($id)
     {
         $jadwal = Jadwal::findOrFail($id);
         return response()->json(['success' => true, 'data' => $jadwal]);
     }
 
+    // Simpan jadwal baru dengan validasi tanggal, waktu, dan cek konflik lokasi
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -103,6 +108,7 @@ class JadwalController extends Controller
         return response()->json(['success' => true, 'message' => 'Jadwal berhasil disimpan!', 'data' => $jadwal], 201);
     }
 
+    // Edit jadwal yang sudah ada, validasi ulang tanggal dan cek konflik
     public function update(Request $request, $id)
     {
         $jadwal = Jadwal::findOrFail($id);
@@ -167,6 +173,7 @@ class JadwalController extends Controller
         return response()->json(['success' => true, 'message' => 'Jadwal berhasil diperbarui!']);
     }
 
+    // Hapus jadwal dan kirim notifikasi pembatalan ke semua user
     public function destroy($id)
     {
         $jadwal = Jadwal::findOrFail($id);
@@ -188,9 +195,7 @@ class JadwalController extends Controller
         return response()->json(['success' => true, 'message' => 'Jadwal berhasil dihapus!']);
     }
 
-    // =============================================
-    // POST KE MOBILE — menggantikan post_jadwal.php
-    // =============================================
+    // Posting jadwal ke aplikasi mobile agar terlihat oleh user
     public function postMobile(Request $request)
     {
         $request->validate(['id' => 'required|integer']);
@@ -222,9 +227,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    // =============================================
-    // PRIVATE: Cek konflik jadwal
-    // =============================================
+    // Cek apakah ada konflik jadwal di tanggal, waktu, dan lokasi yang sama
     private function cekKonflik(string $tanggal, string $waktu, string $lokasi, ?int $excludeId = null): ?array
     {
         $query = Jadwal::where('tanggal', $tanggal)

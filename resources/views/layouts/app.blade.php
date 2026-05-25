@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Cegah browser cache halaman dalam aplikasi --}}
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
 
     <link rel="icon" type="image/png" href="{{ asset('images/poscare-logo.png') }}">
     <title>@yield('title', 'PosCare') - PosCare</title>
@@ -13,6 +17,71 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
     @yield('styles')
+
+    <script>
+        // ── HISTORY GUARD: Balita Dashboard ──────────────────────────────
+        (function() {
+            var BALITA_DASHBOARD = '{{ route("dashboard") }}';
+            var LANSIA_DASHBOARD = '{{ route("lansia.dashboard") }}';
+            var LANDING = '{{ route("landing") }}';
+
+            var navEntry = performance.getEntriesByType('navigation')[0];
+            var isBackForward = navEntry && navEntry.type === 'back_forward';
+
+            // Jika halaman ini muncul via back/forward setelah logout → ke landing
+            if (isBackForward && sessionStorage.getItem('poscare_just_logged_out') === '1') {
+                window.location.replace(LANDING);
+                return;
+            }
+
+            // Jika zona aktif adalah lansia dan user back ke sini → redirect ke lansia
+            var zona = sessionStorage.getItem('poscare_zona');
+            if (isBackForward && zona === 'lansia') {
+                window.location.replace(LANSIA_DASHBOARD);
+                return;
+            }
+
+            // Tandai zona aktif = balita
+            sessionStorage.setItem('poscare_zona', 'balita');
+            sessionStorage.setItem('poscare_logged_in', 'balita');
+            // Hapus flag logout karena user sudah masuk dashboard
+            sessionStorage.removeItem('poscare_just_logged_out');
+
+            // Push 10 entry buffer
+            for (var i = 0; i < 10; i++) {
+                history.pushState({ app: 'balita', i: i }, '', window.location.href);
+            }
+
+            window.addEventListener('popstate', function(e) {
+                if (_balitaNavigating) {
+                    _balitaNavigating = false;
+                    return;
+                }
+                // Jika URL berubah ke lansia → redirect paksa kembali ke balita
+                if (window.location.pathname.startsWith('/lansia')) {
+                    window.location.replace(BALITA_DASHBOARD);
+                    return;
+                }
+                // Isi ulang buffer
+                for (var i = 0; i < 10; i++) {
+                    history.pushState({ app: 'balita', i: i }, '', window.location.href);
+                }
+            });
+        })();
+
+        var _balitaNavigating = false;
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest('a');
+            if (a && a.href && !a.href.startsWith('javascript')) {
+                if (!a.href.includes('/lansia')) {
+                    _balitaNavigating = true;
+                }
+                if (a.href.includes('/lansia')) {
+                    sessionStorage.setItem('poscare_zona', 'lansia');
+                }
+            }
+        });
+    </script>
 </head>
 <body>
 

@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Data Anak')
 
@@ -247,56 +247,59 @@
                 <div class="form-section-title"><i class="fas fa-home"></i> Data Orang Tua & Keluarga</div>
                 <div class="form-group">
                     <label>Nama Kepala Keluarga <span style="color:red">*</span></label>
-                    <input type="text" name="nama_kk" placeholder="Nama KK" required>
+                    <input type="text" name="nama_kk" placeholder="Nama KK" required oninvalid="this.setCustomValidity('Nama kepala keluarga wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^a-zA-Z\s']/g,'')">
                 </div>
                 <div class="form-group">
                     <label>Nama Ibu <span style="color:red">*</span></label>
-                    <input type="text" name="nama_ibu" placeholder="Nama lengkap ibu" required>
+                    <input type="text" name="nama_ibu" placeholder="Nama lengkap ibu" required oninvalid="this.setCustomValidity('Nama ibu wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^a-zA-Z\s']/g,'')">
                 </div>
                 <div class="form-group">
                     <label>NIK Ibu <span style="color:red">*</span></label>
-                    <input type="text" name="nik_ibu" placeholder="16 digit NIK ibu" maxlength="16" required>
+                    <input type="text" name="nik_ibu" placeholder="16 digit NIK" maxlength="16" required oninvalid="this.setCustomValidity('NIK ibu wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^0-9]/g,'')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Nama Ayah <span style="color:red">*</span></label>
-                    <input type="text" name="nama_ayah" placeholder="Nama lengkap ayah" required>
+                    <input type="text" name="nama_ayah" placeholder="Nama lengkap ayah" required oninvalid="this.setCustomValidity('Nama ayah wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^a-zA-Z\s']/g,'')">
                 </div>
                 <div class="form-group">
                     <label>NIK Ayah <span style="color:red">*</span></label>
-                    <input type="text" name="nik_ayah" placeholder="16 digit NIK ayah" maxlength="16" required>
+                    <input type="text" name="nik_ayah" placeholder="16 digit NIK" maxlength="16" required oninvalid="this.setCustomValidity('NIK ayah wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^0-9]/g,'')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>No HP Kontak <span style="color:red">*</span></label>
-                    <input type="text" name="no_hp_ibu" placeholder="+62..." required>
-                    <small style="color:#64748B;font-size:12px;">Klik untuk otomatis +62, lalu ketik nomor HP</small>
+                    <input type="text" name="no_hp_ibu" placeholder="+62 atau 08..." required maxlength="14" oninvalid="this.setCustomValidity('No HP kontak wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^0-9+]/g,'')">
+                    <small style="color:#64748B;font-size:12px;">Format: +62XXXXXXXXXX atau 08XXXXXXXXX (maks 13 angka)</small>
                 </div>
                 <div class="form-group">
                     <label>RT <span style="color:red">*</span></label>
-                    <input type="text" name="rt" placeholder="001" maxlength="3" required>
+                    <input type="text" name="rt" placeholder="001" maxlength="3" required oninvalid="this.setCustomValidity('RT wajib diisi')" oninput="this.setCustomValidity('')">
                     <small style="color:#64748B;font-size:12px;">Contoh: 001 atau 12</small>
                 </div>
                 <div class="form-group">
                     <label>RW <span style="color:red">*</span></label>
-                    <input type="text" name="rw" placeholder="005" maxlength="3" required>
+                    <input type="text" name="rw" placeholder="005" maxlength="3" required oninvalid="this.setCustomValidity('RW wajib diisi')" oninput="this.setCustomValidity('')">
                     <small style="color:#64748B;font-size:12px;">Contoh: 005 atau 8</small>
                 </div>
                 <div class="form-group" style="grid-column:1/-1">
-                    <label>Alamat Lengkap</label>
-                    <textarea name="alamat" placeholder="Jalan, Kelurahan, Kecamatan, Kota" rows="2" class="form-group input" style="padding:10px 14px;border:2px solid #E5E7EB;border-radius:8px;font-size:14px;resize:vertical;"></textarea>
+                    <label>Alamat Lengkap <span style="color:red">*</span></label>
+                    <textarea name="alamat" placeholder="Jalan, Kelurahan, Kecamatan, Kota" rows="2" class="form-group input" style="padding:10px 14px;border:2px solid #E5E7EB;border-radius:8px;font-size:14px;resize:vertical;" required oninvalid="this.setCustomValidity('Alamat lengkap wajib diisi')" oninput="this.setCustomValidity('')"></textarea>
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-baby"></i> Data Anak</div>
                 <div class="form-group">
                     <label>Nama Anak <span style="color:red">*</span></label>
-                    <input type="text" name="nama_anak" placeholder="Nama lengkap anak" required>
+                    <input type="text" name="nama_anak" placeholder="Nama lengkap anak" required oninvalid="this.setCustomValidity('Nama anak wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^a-zA-Z\s']/g,'')">
                 </div>
                 <div class="form-group">
                     <label>NIK Anak <span style="color:red">*</span></label>
-                    <input type="text" name="nik_anak" placeholder="16 digit NIK anak" maxlength="16" required>
+                    <input type="text" name="nik_anak" placeholder="16 digit NIK" maxlength="16" required oninvalid="this.setCustomValidity('NIK anak wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^0-9]/g,'')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Jenis Kelamin <span style="color:red">*</span></label>
-                    <select name="jenis_kelamin" required>
+                    <select name="jenis_kelamin" required oninvalid="this.setCustomValidity('Jenis kelamin wajib dipilih')" oninput="this.setCustomValidity('')">
                         <option value="">-- Pilih --</option>
                         <option value="L">Laki-laki</option>
                         <option value="P">Perempuan</option>
@@ -304,25 +307,25 @@
                 </div>
                 <div class="form-group">
                     <label>Tanggal Lahir <span style="color:red">*</span></label>
-                    <input type="date" name="tanggal_lahir" max="{{ date('Y-m-d') }}" required>
+                    <input type="date" name="tanggal_lahir" max="{{ date('Y-m-d') }}" required oninvalid="this.setCustomValidity('Tanggal lahir wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tempat Lahir <span style="color:red">*</span></label>
-                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten lahir" required>
+                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten lahir" required oninvalid="this.setCustomValidity('Tempat lahir wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-weight"></i> Data Pengukuran (Opsional)</div>
                 <div class="form-group">
                     <label>Berat Badan (kg)</label>
-                    <input type="number" name="berat_badan" placeholder="Contoh: 7.5" step="0.1" min="1.5" max="30">
+                    <input type="number" name="berat_badan" placeholder="Contoh: 7.5" step="0.1" min="1.5" max="30" oninvalid="this.setCustomValidity('Berat badan harus antara 1.5 - 30 kg')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tinggi Badan (cm)</label>
-                    <input type="number" name="tinggi_badan" placeholder="Contoh: 65" step="0.1" min="40" max="130">
+                    <input type="number" name="tinggi_badan" placeholder="Contoh: 65" step="0.1" min="40" max="130" oninvalid="this.setCustomValidity('Tinggi badan harus antara 40 - 130 cm')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Lingkar Kepala (cm)</label>
-                    <input type="number" name="lingkar_kepala" placeholder="Contoh: 42" step="0.1" min="20" max="60">
+                    <input type="number" name="lingkar_kepala" placeholder="Contoh: 42" step="0.1" min="20" max="60" oninvalid="this.setCustomValidity('Lingkar kepala harus antara 20 - 60 cm')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Cara Ukur</label>
@@ -365,15 +368,16 @@
                 <div class="form-section-title"><i class="fas fa-baby"></i> Data Anak Baru</div>
                 <div class="form-group">
                     <label>Nama Anak <span style="color:red">*</span></label>
-                    <input type="text" name="nama_anak" placeholder="Nama lengkap anak" required>
+                    <input type="text" name="nama_anak" placeholder="Nama lengkap anak" required oninvalid="this.setCustomValidity('Nama anak wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^a-zA-Z\s']/g,'')">
                 </div>
                 <div class="form-group">
                     <label>NIK Anak <span style="color:red">*</span></label>
-                    <input type="text" name="nik_anak" placeholder="16 digit NIK anak" maxlength="16" required>
+                    <input type="text" name="nik_anak" placeholder="16 digit NIK" maxlength="16" required oninvalid="this.setCustomValidity('NIK anak wajib diisi')" oninput="this.setCustomValidity(''); this.value=this.value.replace(/[^0-9]/g,'')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Jenis Kelamin <span style="color:red">*</span></label>
-                    <select name="jenis_kelamin" required>
+                    <select name="jenis_kelamin" required oninvalid="this.setCustomValidity('Jenis kelamin wajib dipilih')" oninput="this.setCustomValidity('')">
                         <option value="">-- Pilih --</option>
                         <option value="L">Laki-laki</option>
                         <option value="P">Perempuan</option>
@@ -381,11 +385,11 @@
                 </div>
                 <div class="form-group">
                     <label>Tanggal Lahir <span style="color:red">*</span></label>
-                    <input type="date" name="tanggal_lahir" max="{{ date('Y-m-d') }}" required>
+                    <input type="date" name="tanggal_lahir" max="{{ date('Y-m-d') }}" required oninvalid="this.setCustomValidity('Tanggal lahir wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tempat Lahir <span style="color:red">*</span></label>
-                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten lahir" required>
+                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten lahir" required oninvalid="this.setCustomValidity('Tempat lahir wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Anak Ke- <span style="color:red">*</span></label>
@@ -395,23 +399,23 @@
 
                 <div class="form-section-title"><i class="fas fa-weight"></i> Data Pengukuran</div>
                 <div class="form-group">
-                    <label>Berat Badan (kg) <span style="color:red">*</span></label>
-                    <input type="number" name="berat_badan" placeholder="0.0" step="0.1" min="1.5" max="30" required>
+                    <label>Berat Badan (kg)</label>
+                    <input type="number" name="berat_badan" placeholder="0.0" step="0.1" min="1.5" max="30">
                     <small style="color:#64748B;font-size:12px;">Masukkan berat badan dalam kg (contoh: 12.5)</small>
                 </div>
                 <div class="form-group">
-                    <label>Tinggi Badan (cm) <span style="color:red">*</span></label>
-                    <input type="number" name="tinggi_badan" placeholder="0" step="0.1" min="40" max="130" required>
+                    <label>Tinggi Badan (cm)</label>
+                    <input type="number" name="tinggi_badan" placeholder="0" step="0.1" min="40" max="130">
                     <small style="color:#64748B;font-size:12px;">Masukkan tinggi badan dalam cm (contoh: 83.5)</small>
                 </div>
                 <div class="form-group">
-                    <label>Lingkar Kepala (cm) <span style="color:red">*</span></label>
-                    <input type="number" name="lingkar_kepala" placeholder="0.0" step="0.1" min="20" max="60" required>
+                    <label>Lingkar Kepala (cm)</label>
+                    <input type="number" name="lingkar_kepala" placeholder="0.0" step="0.1" min="20" max="60">
                     <small style="color:#64748B;font-size:12px;">Masukkan lingkar kepala dalam cm (contoh: 43.2)</small>
                 </div>
                 <div class="form-group">
-                    <label>Cara Ukur <span style="color:red">*</span></label>
-                    <select name="cara_ukur" required>
+                    <label>Cara Ukur</label>
+                    <select name="cara_ukur">
                         <option value="">-- Pilih Cara Ukur --</option>
                         <option value="berbaring">Berbaring (< 2 tahun)</option>
                         <option value="berdiri">Berdiri (≥ 2 tahun)</option>
@@ -459,7 +463,8 @@
                 </div>
                 <div class="form-group">
                     <label>NIK Anak <span style="color:red">*</span></label>
-                    <input type="text" id="editNikAnak" name="nik_anak" maxlength="16" required>
+                    <input type="text" id="editNikAnak" name="nik_anak" maxlength="16" placeholder="16 digit NIK" required>
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Jenis Kelamin <span style="color:red">*</span></label>
@@ -492,7 +497,8 @@
                 </div>
                 <div class="form-group">
                     <label>NIK Ibu <span style="color:red">*</span></label>
-                    <input type="text" id="editNikIbu" name="nik_ibu" maxlength="16" required>
+                    <input type="text" id="editNikIbu" name="nik_ibu" maxlength="16" placeholder="16 digit NIK" required>
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Nama Ayah <span style="color:red">*</span></label>
@@ -500,11 +506,13 @@
                 </div>
                 <div class="form-group">
                     <label>NIK Ayah <span style="color:red">*</span></label>
-                    <input type="text" id="editNikAyah" name="nik_ayah" maxlength="16" required>
+                    <input type="text" id="editNikAyah" name="nik_ayah" maxlength="16" placeholder="16 digit NIK" required>
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>No HP Kontak <span style="color:red">*</span></label>
-                    <input type="text" id="editHp" name="hp_kontak_ortu" required>
+                    <input type="text" id="editHp" name="hp_kontak_ortu" placeholder="+62 atau 08..." maxlength="14" required>
+                    <small style="color:#64748B;font-size:12px;">Format: +62XXXXXXXXXX atau 08XXXXXXXXX (maks 13 angka)</small>
                 </div>
                 <div class="form-group">
                     <label>RT</label>
@@ -534,10 +542,27 @@
             <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-trash"></i> Hapus Data Anak</h3>
             <button class="modal-close" onclick="closeModal('modalHapus')">&times;</button>
         </div>
-        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data anak <strong id="hapusNama"></strong>? Data tidak akan hilang permanen (soft delete).</p>
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data anak <strong id="hapusNama"></strong>? Data akan dihapus permanen beserta riwayat pengukuran dan imunisasinya.</p>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
             <button class="btn btn-danger" id="btnKonfirmasiHapus"><i class="fas fa-trash"></i> Ya, Hapus</button>
             <button class="btn btn-outline" onclick="closeModal('modalHapus')">Batal</button>
+        </div>
+    </div>
+</div>
+
+{{-- MODAL HAPUS PENGUKURAN --}}
+<div class="modal-overlay" id="modalHapusPengukuran" style="z-index:1100;">
+    <div class="modal-box" style="max-width:420px;">
+        <div class="modal-header">
+            <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-trash"></i> Hapus Pengukuran</h3>
+            <button class="modal-close" onclick="closeModal('modalHapusPengukuran')">&times;</button>
+        </div>
+        <input type="hidden" id="hapusPengukuranId">
+        <input type="hidden" id="hapusPengukuranAnakId">
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data pengukuran ini? Data akan dihapus permanen.</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button class="btn btn-danger" id="btnKonfirmasiHapusPengukuran" onclick="doHapusPengukuran()"><i class="fas fa-trash"></i> Ya, Hapus</button>
+            <button class="btn btn-outline" onclick="closeModal('modalHapusPengukuran')">Batal</button>
         </div>
     </div>
 </div>
@@ -901,7 +926,38 @@ async function submitEdit(e) {
     
     // Collect form data
     formData.forEach((v, k) => { if (v) payload[k] = v; });
-    
+
+    // --- VALIDASI ---
+    const namaAnak  = (payload.nama_anak       || '').trim();
+    const namaIbu   = (payload.nama_ibu        || '').trim();
+    const namaAyah  = (payload.nama_ayah       || '').trim();
+    const namaKK    = (payload.nama_kk         || '').trim();
+    const nikAnak   = (payload.nik_anak        || '').trim();
+    const nikIbu    = (payload.nik_ibu         || '').trim();
+    const nikAyah   = (payload.nik_ayah        || '').trim();
+    const hp        = (payload.hp_kontak_ortu  || '').trim();
+    const alamat    = (payload.alamat          || '').trim();
+
+    const errNamaAnak  = validateNama(namaAnak,  'Nama Anak');
+    const errNamaIbu   = validateNama(namaIbu,   'Nama Ibu');
+    const errNamaAyah  = validateNama(namaAyah,  'Nama Ayah');
+    const errNamaKK    = namaKK ? validateNama(namaKK, 'Nama Kepala Keluarga') : null;
+    const errNikAnak   = validateNIK(nikAnak,  'NIK Anak');
+    const errNikIbu    = validateNIK(nikIbu,   'NIK Ibu');
+    const errNikAyah   = validateNIK(nikAyah,  'NIK Ayah');
+    const errHP        = validateHP(hp);
+    const errAlamat    = validateAlamat(alamat);
+
+    const errors = [errNamaAnak, errNamaIbu, errNamaAyah, errNamaKK, errNikAnak, errNikIbu, errNikAyah, errHP, errAlamat].filter(Boolean);
+    if (errors.length) { toast(errors[0], 'error'); return; }
+
+    // Auto-capitalize sebelum kirim
+    payload.nama_anak  = toTitleCase(namaAnak);
+    payload.nama_ibu   = toTitleCase(namaIbu);
+    payload.nama_ayah  = toTitleCase(namaAyah);
+    if (namaKK) payload.nama_kk = toTitleCase(namaKK);
+    if (payload.tempat_lahir) payload.tempat_lahir = toTitleCase(payload.tempat_lahir.trim());
+
     // Combine RT and RW into rt_rw field (format: "001/005")
     if (payload.rt || payload.rw) {
         payload.rt_rw = `${payload.rt || ''}/${payload.rw || ''}`;
@@ -977,6 +1033,62 @@ async function doHapus(id) {
 }
 
 // ============================================================
+// HELPER VALIDASI
+// ============================================================
+
+// Kapitalisasi setiap kata (huruf pertama kapital, sisanya kecil)
+function toTitleCase(str) {
+    return str.replace(/\w\S*/g, txt => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+}
+
+// Validasi NIK: 16 digit angka
+function validateNIK(nik, label) {
+    if (!nik) return `${label} wajib diisi.`;
+    if (!/^\d{16}$/.test(nik)) return `${label} harus 16 digit angka.`;
+    return null;
+}
+
+// Validasi No HP: +62 atau 08, maksimal 13 angka total
+function validateHP(hp) {
+    if (!hp) return 'No HP wajib diisi.';
+    if (/^\+62/.test(hp)) {
+        // +62 diikuti 8-11 digit → total karakter +62XXXXXXXXXXX = maks 14 karakter tapi angkanya maks 13
+        const digits = hp.replace(/^\+62/, '');
+        if (!/^\d{8,11}$/.test(digits)) return 'Format +62: diikuti 8–11 digit angka (maks 13 angka total).';
+    } else if (/^08/.test(hp)) {
+        if (!/^08\d{7,11}$/.test(hp)) return 'Format 08: diikuti 7–11 digit angka (maks 13 angka total).';
+    } else {
+        return 'No HP harus diawali +62 atau 08.';
+    }
+    return null;
+}
+
+// Validasi nama: hanya huruf, spasi, apostrof — dan harus diawali huruf kapital tiap kata
+function validateNama(nama, label) {
+    if (!nama) return `${label} wajib diisi.`;
+    if (!/^[a-zA-Z\s'.]+$/.test(nama)) return `${label} hanya boleh berisi huruf, spasi, atau tanda baca nama.`;
+    const words = nama.trim().split(/\s+/);
+    for (const w of words) {
+        if (w && w[0] !== w[0].toUpperCase()) return `${label}: setiap kata harus diawali huruf kapital.`;
+    }
+    return null;
+}
+
+// Validasi alamat: boleh huruf, angka, spasi, dan simbol umum
+function validateAlamat(alamat) {
+    if (!alamat) return null; // alamat opsional
+    if (alamat.trim().length < 5) return 'Alamat terlalu pendek (minimal 5 karakter).';
+    return null;
+}
+
+// Auto-capitalize input nama saat blur
+function autoCapitalize(inputEl) {
+    inputEl.addEventListener('blur', function() {
+        if (this.value) this.value = toTitleCase(this.value);
+    });
+}
+
+// ============================================================
 // REGISTRASI LENGKAP
 // ============================================================
 async function submitRegistrasi(e) {
@@ -986,6 +1098,44 @@ async function submitRegistrasi(e) {
     const fd   = new FormData(form);
     const payload = {};
     fd.forEach((v, k) => { if (v) payload[k] = v; });
+
+    // --- VALIDASI ---
+    const namaKK    = (payload.nama_kk    || '').trim();
+    const namaIbu   = (payload.nama_ibu   || '').trim();
+    const namaAyah  = (payload.nama_ayah  || '').trim();
+    const namaAnak  = (payload.nama_anak  || '').trim();
+    const nikIbu    = (payload.nik_ibu    || '').trim();
+    const nikAyah   = (payload.nik_ayah   || '').trim();
+    const nikAnak   = (payload.nik_anak   || '').trim();
+    const hp        = (payload.no_hp_ibu  || '').trim();
+    const alamat    = (payload.alamat     || '').trim();
+
+    const errNamaKK   = validateNama(namaKK,   'Nama Kepala Keluarga');
+    const errNamaIbu  = validateNama(namaIbu,  'Nama Ibu');
+    const errNamaAyah = validateNama(namaAyah, 'Nama Ayah');
+    const errNamaAnak = validateNama(namaAnak, 'Nama Anak');
+    const errNikIbu   = validateNIK(nikIbu,   'NIK Ibu');
+    const errNikAyah  = validateNIK(nikAyah,  'NIK Ayah');
+    const errNikAnak  = validateNIK(nikAnak,  'NIK Anak');
+    const errHP       = validateHP(hp);
+    const errAlamat   = validateAlamat(alamat);
+
+    const errors = [errNamaKK, errNamaIbu, errNamaAyah, errNamaAnak, errNikIbu, errNikAyah, errNikAnak, errHP, errAlamat].filter(Boolean);
+    if (errors.length) { toast(errors[0], 'error'); return; }
+
+    // Auto-capitalize sebelum kirim
+    payload.nama_kk   = toTitleCase(namaKK);
+    payload.nama_ibu  = toTitleCase(namaIbu);
+    payload.nama_ayah = toTitleCase(namaAyah);
+    payload.nama_anak = toTitleCase(namaAnak);
+    if (payload.tempat_lahir) payload.tempat_lahir = toTitleCase(payload.tempat_lahir.trim());
+
+    // Gabungkan RT dan RW menjadi rt_rw (format: "001/005")
+    if (payload.rt || payload.rw) {
+        payload.rt_rw = `${payload.rt || ''}/${payload.rw || ''}`;
+        delete payload.rt;
+        delete payload.rw;
+    }
 
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
 
@@ -1042,18 +1192,24 @@ async function searchParents(q) {
             return;
         }
 
-        dd.innerHTML = data.data.map(p => `
-            <div class="autocomplete-item" onclick="selectParent(${JSON.stringify(p).replace(/"/g,'&quot;')})">
+        dd.innerHTML = data.data.map((p, idx) => {
+            // Simpan data di window object agar aman dari karakter khusus
+            window._parentData = window._parentData || {};
+            window._parentData[idx] = p;
+            return `
+            <div class="autocomplete-item" onclick="selectParent(${idx})">
                 <div class="name">${p.nama_ibu}</div>
                 <div class="detail">NIK: ${p.nik_ibu} | ${p.jumlah_anak} anak | ${p.alamat||'-'}</div>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
         dd.style.display = 'block';
     } catch (e) {}
 }
 
-function selectParent(p) {
-    document.getElementById('selectedParentId').value = p.user_id || '';
+function selectParent(idx) {
+    const p = (window._parentData || {})[idx];
+    if (!p) return;
+    document.getElementById('selectedParentId').value = p.id || '';
     document.getElementById('parentSearch').value     = p.nama_ibu;
     document.getElementById('parentDropdown').style.display = 'none';
 
@@ -1086,6 +1242,20 @@ async function submitTambah(e) {
     const fd   = new FormData(form);
     const payload = { parent_id: parseInt(parentId) };
     fd.forEach((v, k) => { if (v && k !== 'parent_id') payload[k] = v; });
+
+    // --- VALIDASI ---
+    const namaAnak = (payload.nama_anak || '').trim();
+    const nikAnak  = (payload.nik_anak  || '').trim();
+
+    const errNamaAnak = validateNama(namaAnak, 'Nama Anak');
+    const errNikAnak  = validateNIK(nikAnak,   'NIK Anak');
+
+    const errors = [errNamaAnak, errNikAnak].filter(Boolean);
+    if (errors.length) { toast(errors[0], 'error'); return; }
+
+    // Auto-capitalize sebelum kirim
+    payload.nama_anak = toTitleCase(namaAnak);
+    if (payload.tempat_lahir) payload.tempat_lahir = toTitleCase(payload.tempat_lahir.trim());
 
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
 
@@ -1169,7 +1339,7 @@ async function loadRiwayatGizi(anakId) {
                 <td style="text-align:center;font-weight:600;color:${zColor(r.z_tbu)};">${(r.z_tbu !== null && r.z_tbu !== undefined) ? parseFloat(r.z_tbu).toFixed(2) : '-'}</td>
                 <td style="text-align:center;font-weight:600;color:${zColor(r.z_bbu)};">${(r.z_bbu !== null && r.z_bbu !== undefined) ? parseFloat(r.z_bbu).toFixed(2) : '-'}</td>
                 <td style="text-align:center;font-weight:600;color:${zColor(r.z_bbtb)};">${(r.z_bbtb !== null && r.z_bbtb !== undefined) ? parseFloat(r.z_bbtb).toFixed(2) : '-'}</td>
-                <td style="text-align:center;"><span class="badge ${cls}" style="font-size:11px;padding:4px 8px;">${r.overall_8 || 'Belum diukur'}</span></td>
+                <td style="text-align:center;"><span class="badge ${cls}" style="font-size:11px;padding:4px 8px;">${r.overall_8 || 'Belum diukur'}</span><br><span onclick="hapusPengukuran(${r.id}, ${anakId})" style="margin-top:4px;display:inline-block;cursor:pointer;font-size:11px;color:#DC2626;" title="Hapus pengukuran ini"><i class="fas fa-trash"></i> Hapus</span></td>
             </tr>`;
         }).join('');
         const lastDate = data.data[0]?.tanggal_ukur ? new Date(data.data[0].tanggal_ukur + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'}) : '-';
@@ -1222,6 +1392,40 @@ async function submitPengukuranBaru(e) {
     }
 }
 
+async function hapusPengukuran(id, anakId) {
+    // Tampilkan modal konfirmasi
+    document.getElementById('hapusPengukuranId').value = id;
+    document.getElementById('hapusPengukuranAnakId').value = anakId;
+    openModal('modalHapusPengukuran');
+}
+
+async function doHapusPengukuran() {
+    const id = document.getElementById('hapusPengukuranId').value;
+    const anakId = document.getElementById('hapusPengukuranAnakId').value;
+    const btn = document.getElementById('btnKonfirmasiHapusPengukuran');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+    try {
+        const res = await fetch(`/web/pengukuran/${id}`, {
+            method: 'DELETE',
+            headers: { 'X-CSRF-TOKEN': CSRF_TOKEN, 'Accept': 'application/json' },
+            credentials: 'same-origin'
+        });
+        const data = await res.json();
+        if (data.success) {
+            toast('Pengukuran berhasil dihapus', 'success');
+            closeModal('modalHapusPengukuran');
+            await loadRiwayatGizi(anakId);
+            loadAnak();
+        } else {
+            toast(data.message || 'Gagal menghapus', 'error');
+        }
+    } catch (err) {
+        toast('Koneksi gagal', 'error');
+    } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Ya, Hapus';
+    }
+}
+
 // ============================================================
 // INIT
 // ============================================================
@@ -1230,6 +1434,35 @@ document.addEventListener('DOMContentLoaded', function() {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab');
     if (tab === 'tambah' || tab === 'registrasi') switchTab(tab);
+
+    // Auto-capitalize pada semua input nama di form registrasi & tambah
+    const namaFields = [
+        'nama_kk', 'nama_ibu', 'nama_ayah', 'nama_anak', 'tempat_lahir'
+    ];
+    document.querySelectorAll('input[type="text"]').forEach(input => {
+        if (namaFields.includes(input.name)) autoCapitalize(input);
+    });
+
+    // Auto-capitalize pada field edit modal
+    ['editNamaAnak','editNamaIbu','editNamaAyah','editNamaKK','editTempatLahir'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) autoCapitalize(el);
+    });
+
+    // Auto-format No HP: otomatis tambah +62 saat fokus jika kosong
+    document.querySelectorAll('input[name="no_hp_ibu"], #editHp').forEach(input => {
+        input.addEventListener('focus', function() {
+            if (!this.value) this.value = '+62';
+        });
+        input.addEventListener('input', function() {
+            // Batasi panjang: +62 + 11 digit = 14 karakter, atau 08 + 11 digit = 13 karakter
+            if (this.value.startsWith('+62') && this.value.length > 14) {
+                this.value = this.value.slice(0, 14);
+            } else if (this.value.startsWith('08') && this.value.length > 13) {
+                this.value = this.value.slice(0, 13);
+            }
+        });
+    });
 });
 </script>
 
@@ -1246,9 +1479,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 <input type="hidden" id="pengukuranAnakId">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
                     <div class="form-group"><label style="font-size:12px;">Tanggal Ukur *</label><input type="date" id="pengukuranTanggal" name="tanggal_ukur" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;"></div>
-                    <div class="form-group"><label style="font-size:12px;">Berat Badan (kg) *</label><input type="number" id="pengukuranBB" name="bb_kg" placeholder="12.5" step="0.1" min="1.5" max="30" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;"></div>
-                    <div class="form-group"><label style="font-size:12px;">Tinggi Badan (cm) *</label><input type="number" id="pengukuranTB" name="tb_cm" placeholder="85" step="0.1" min="40" max="130" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;"></div>
-                    <div class="form-group"><label style="font-size:12px;">Lingkar Kepala (cm)</label><input type="number" id="pengukuranLK" name="lk_cm" placeholder="48" step="0.1" min="20" max="60" style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;"></div>
+                    <div class="form-group"><label style="font-size:12px;">Berat Badan (kg) *</label><input type="number" id="pengukuranBB" name="bb_kg" placeholder="12.5" step="0.1" min="1.5" max="30" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;" oninvalid="this.setCustomValidity('Berat badan harus antara 1.5 - 30 kg')" oninput="this.setCustomValidity('')"></div>
+                    <div class="form-group"><label style="font-size:12px;">Tinggi Badan (cm) *</label><input type="number" id="pengukuranTB" name="tb_cm" placeholder="85" step="0.1" min="40" max="130" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;" oninvalid="this.setCustomValidity('Tinggi badan harus antara 40 - 130 cm')" oninput="this.setCustomValidity('')"></div>
+                    <div class="form-group"><label style="font-size:12px;">Lingkar Kepala (cm)</label><input type="number" id="pengukuranLK" name="lk_cm" placeholder="48" step="0.1" min="20" max="60" style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;" oninvalid="this.setCustomValidity('Lingkar kepala harus antara 20 - 60 cm')" oninput="this.setCustomValidity('')"></div>
                     <div class="form-group"><label style="font-size:12px;">Cara Ukur *</label><select id="pengukuranCaraUkur" name="cara_ukur" required style="padding:8px 10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;"><option value="berbaring">Berbaring (&lt;2 th)</option><option value="berdiri">Berdiri (&ge;2 th)</option></select></div>
                 </div>
                 <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;"><button type="submit" class="btn btn-primary" id="btnSimpanPengukuran" style="font-size:13px;padding:7px 14px;"><i class="fas fa-save"></i> Simpan Pengukuran</button></div>
@@ -1270,6 +1503,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <th style="padding:12px;text-align:center;">Z-BB/U</th>
                         <th style="padding:12px;text-align:center;">Z-BB/TB</th>
                         <th style="padding:12px;text-align:center;">Status Gizi</th>
+                        <th style="padding:12px;text-align:center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="riwayatGiziBody">
@@ -1284,3 +1518,4 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 @endsection
+

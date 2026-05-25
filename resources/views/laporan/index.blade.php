@@ -171,6 +171,23 @@
         <div class="empty-riwayat"><i class="fas fa-inbox"></i><br>Belum ada riwayat export</div>
     </div>
 </div>
+
+{{-- MODAL KONFIRMASI HAPUS RIWAYAT --}}
+<div id="modalHapusRiwayat" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:20px;padding:28px;width:90%;max-width:420px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+        <div style="margin-bottom:20px;">
+            <div style="width:60px;height:60px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <i class="fas fa-trash-alt" style="font-size:24px;color:#EF4444;"></i>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;color:#1E293B;margin-bottom:8px;">Hapus Riwayat Export?</h3>
+            <p style="font-size:14px;color:#64748B;">Apakah Anda yakin ingin menghapus riwayat export ini? Data akan dihapus secara permanen.</p>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <button id="btnKonfirmasiHapusRiwayat" onclick="doDeleteRiwayat()" style="padding:10px 20px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:#EF4444;color:#fff;display:inline-flex;align-items:center;gap:6px;"><i class="fas fa-trash"></i> Ya, Hapus</button>
+            <button onclick="document.getElementById('modalHapusRiwayat').style.display='none'" style="padding:10px 20px;border:2px solid #246BCE;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#246BCE;">Batal</button>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')
@@ -191,10 +208,20 @@ function saveRiwayat(item) {
     renderRiwayat();
 }
 
+let hapusRiwayatIdx = null;
+
 function deleteRiwayat(idx) {
+    hapusRiwayatIdx = idx;
+    document.getElementById('modalHapusRiwayat').style.display = 'flex';
+}
+
+function doDeleteRiwayat() {
+    if (hapusRiwayatIdx === null) return;
     const list = getRiwayat();
-    list.splice(idx, 1);
+    list.splice(hapusRiwayatIdx, 1);
     localStorage.setItem(RIWAYAT_KEY, JSON.stringify(list));
+    document.getElementById('modalHapusRiwayat').style.display = 'none';
+    hapusRiwayatIdx = null;
     renderRiwayat();
 }
 

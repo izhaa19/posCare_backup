@@ -9,13 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthApiController extends BaseApiController
 {
-    /**
-     * Login untuk aplikasi mobile
-     * Menghasilkan Sanctum token untuk autentikasi API
-     *
-     * POST /api/v1/auth/login
-     * Body: { "email": "...", "password": "..." }
-     */
+    // Login untuk aplikasi mobile, menghasilkan Sanctum token
     public function login(Request $request)
     {
         $request->validate([
@@ -76,13 +70,7 @@ class AuthApiController extends BaseApiController
         ], 'Login berhasil');
     }
 
-    /**
-     * Logout dari aplikasi mobile
-     * Menghapus token yang sedang dipakai
-     *
-     * POST /api/v1/auth/logout
-     * Header: Authorization: Bearer {token}
-     */
+    // Logout dari aplikasi mobile, hapus token yang sedang dipakai
     public function logout(Request $request)
     {
         // Hapus hanya token yang sedang dipakai
@@ -91,13 +79,7 @@ class AuthApiController extends BaseApiController
         return $this->successResponse(null, 'Logout berhasil');
     }
 
-    /**
-     * Cek token masih valid & ambil data user terbaru
-     * Dipakai Flutter saat app dibuka untuk validasi session
-     *
-     * GET /api/v1/auth/me
-     * Header: Authorization: Bearer {token}
-     */
+    // Cek token masih valid dan ambil data user terbaru
     public function me(Request $request)
     {
         $user = $request->user();
@@ -114,12 +96,7 @@ class AuthApiController extends BaseApiController
         ], 'Data user berhasil diambil');
     }
 
-    /**
-     * Register akun orangtua baru via aplikasi mobile
-     *
-     * POST /api/v1/auth/register
-     * Body: { "nama_lengkap", "username", "email", "password", "no_telp", "nik" }
-     */
+    // Register akun orangtua baru via aplikasi mobile
     public function register(Request $request)
     {
         $request->validate([
@@ -210,13 +187,7 @@ class AuthApiController extends BaseApiController
         ], 'Registrasi berhasil', 201);
     }
 
-    /**
-     * Verifikasi identitas untuk reset password via mobile
-     * Cukup NIK + No. Telepon, tanpa OTP
-     *
-     * POST /api/v1/auth/forgot-password
-     * Body: { "nik": "...", "no_telp": "..." }
-     */
+    // Verifikasi identitas untuk reset password via NIK dan nomor telepon
     public function forgotPassword(Request $request)
     {
         $request->validate([
@@ -251,12 +222,7 @@ class AuthApiController extends BaseApiController
         ], 'Identitas terverifikasi. Silakan buat kata sandi baru.');
     }
 
-    /**
-     * Reset password setelah verifikasi NIK + No. Telp
-     *
-     * POST /api/v1/auth/reset-password
-     * Body: { "user_id": ..., "new_password": "..." }
-     */
+    // Reset password setelah verifikasi identitas berhasil
     public function resetPassword(Request $request)
     {
         $request->validate([

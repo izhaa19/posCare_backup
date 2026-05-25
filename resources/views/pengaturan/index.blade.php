@@ -205,7 +205,7 @@
             <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-user-times"></i> Hapus Pengguna</h3>
             <button class="modal-close" onclick="closeModal('modalHapusUser')">&times;</button>
         </div>
-        <p style="color:#374151;margin-bottom:20px;">Hapus pengguna <strong id="hapusUserNama"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus pengguna <strong id="hapusUserNama"></strong>? Data akan dihapus secara permanen.</p>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
             <button class="btn btn-danger btn-sm" id="btnKonfirmasiHapusUser"><i class="fas fa-trash"></i> Ya, Hapus</button>
             <button class="btn btn-outline btn-sm" onclick="closeModal('modalHapusUser')">Batal</button>

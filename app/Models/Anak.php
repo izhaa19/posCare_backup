@@ -49,11 +49,7 @@ class Anak extends Model
         'status_gizi_detail'           => 'array', // otomatis decode JSON
     ];
 
-    // =====================
-    // RELASI
-    // =====================
-
-    // Anak dimiliki oleh satu User (orang tua)
+    // Relasi ke tabel users, anak dimiliki oleh satu user (orang tua)
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -71,11 +67,7 @@ class Anak extends Model
         return $this->hasMany(Imunisasi::class);
     }
 
-    // =====================
-    // SCOPE (filter siap pakai)
-    // =====================
-
-    // Hanya ambil data yang belum dihapus
+    // Scope untuk filter data yang belum dihapus saja
     public function scopeAktif($query)
     {
         return $query->where('is_deleted', 0);
@@ -87,19 +79,20 @@ class Anak extends Model
         return $query->where('jenis_kelamin', 'L');
     }
 
+    // Scope untuk filter anak perempuan saja
     public function scopePerempuan($query)
     {
         return $query->where('jenis_kelamin', 'P');
     }
 
-    // Hitung umur dalam bulan (sama seperti di children_list.php)
+    // Hitung umur anak dalam bulan dari tanggal lahir
     public function getUmurBulanAttribute()
     {
         if (!$this->tanggal_lahir) return 0;
         return \Carbon\Carbon::parse($this->tanggal_lahir)->diffInMonths(now());
     }
 
-    // Format tampilan umur (sama seperti di children_list.php)
+    // Format tampilan umur, contoh: "2 tahun 3 bulan"
     public function getUmurDisplayAttribute()
     {
         $bulan = $this->umur_bulan;

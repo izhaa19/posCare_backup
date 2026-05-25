@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: May 01, 2026 at 03:42 PM
+-- Generation Time: May 23, 2026 at 03:21 PM
 -- Server version: 11.8.6-MariaDB-log
 -- PHP Version: 7.2.34
 
@@ -60,52 +60,16 @@ CREATE TABLE `anak` (
 
 INSERT INTO `anak` (`id`, `nik_anak`, `nama_anak`, `tanggal_lahir`, `tempat_lahir`, `jenis_kelamin`, `anak_ke`, `alamat_domisili`, `rt_rw`, `nama_kk`, `nama_ayah`, `nama_ibu`, `nik_ayah`, `nik_ibu`, `hp_kontak_ortu`, `berat_badan`, `tinggi_badan`, `lingkar_kepala`, `cara_ukur`, `user_id`, `status_gizi`, `status_gizi_detail`, `tanggal_penimbangan_terakhir`, `is_deleted`) VALUES
 (12, '3301012024030007', 'Rina Aulia Anjani febri', '2025-09-01', 'Jakarta', 'P', 1, 'Jl. Merpati Putih No. 10, Jakarta', '005/006', 'Budi Santosa', 'Budi Santosa', 'Ani Wulandari', '3301011122334455', '3301011122334455', '081234000123', 5.00, 68.00, 35.00, 'berbaring', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":4.22,\"bbu\":-0.89,\"bbtb\":-4.39,\"imtu\":-4.39,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-21', 0),
-(62, '8515657653245678', 'juli agustus', '2025-06-04', 'nganjuk', 'L', 2, 'Jl. Merpati Putih No. 10, Jakarta', '005/006', 'Budi Santosa', 'Budi Santosa', 'Ani Wulandari', '3301011122334455', '3301011122334455', '081234000123', 8.00, 76.00, 45.00, 'berbaring', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":3.74,\"bbu\":0.16,\"bbtb\":-1.59,\"imtu\":-1.59,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-28', 0),
-(65, '8583765436128999', 'lando', '2025-05-08', 'sukomoro', 'L', 1, 'JL Sukomoro', '004/005', 'agus satria', 'agus satria', 'husna', '8519398477839208', '8592387437280123', '0859283765327', 8.50, 71.00, 44.00, NULL, 1, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":0.88,\"bbu\":0.42,\"bbtb\":1.13,\"imtu\":1.13,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-11-22', 0),
 (66, '8518776565456789', 'bombardillo.', '2023-02-19', 'nganjuk', 'L', 1, 'JL Suomoro', '005/006', 'tungtung', 'tungtung', 'barerina', '8519987665556781', '8519876567890876', '087817656431', 16.00, 78.00, 48.00, 'berdiri', NULL, 'Stunting', '{\"zscore\":{\"tbu\":-4.67,\"bbu\":1.2,\"bbtb\":4.86,\"imtu\":4.86,\"lku\":null},\"overall_8\":{\"kategori\":\"Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Sangat Pendek (Severely Stunted)\",\"color\":\"#DC2626\",\"severity\":\"severe\"}}', '2025-11-28', 0),
-(67, '8512354657897675', 'radeon', '2023-10-23', 'nganjuk', 'L', 1, 'JL. Sukomoro', '006/009', 'naruto', 'naruto', 'tenten', '8518765432345678', '8523456789786543', '0857675432456', 12.30, 90.00, 49.00, NULL, 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":0.48,\"bbu\":-0.04,\"bbtb\":-1.21,\"imtu\":-1.21,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-23', 0),
-(69, '8511872356432618', 'geant', '2022-05-08', 'nganjuk', 'L', 1, 'JL Sukomoro', '003/004', 'suroso', 'suroso', 'haris', '8518273463728903', '8512387463278983', '0851283756278', 17.00, 99.30, 47.00, 'berbaring', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":-0.32,\"bbu\":0.84,\"bbtb\":0.83,\"imtu\":0.83,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-01', 0),
 (74, '8512345654345675', 'Geovani', '2021-12-07', 'nganjuk', 'L', 1, 'JL SUkomoro', '005/003', 'rudi', 'Rudi', 'Rismawati', '8519892734628790', '8518735268798718', '0858972432879', 20.00, 100.00, 50.00, 'berdiri', 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":-0.66,\"bbu\":1.74,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-01', 0),
-(76, '0354628975642367', 'Ahmad rafi', '2021-04-03', 'Madura', 'L', 1, 'Jl. Ahmad Yani No. 34 Payaman Nganjuk', '006/007', 'Teguh harianto', 'Teguh harianto', 'Rahmawati', '1455266896321058', '0231546897102364', '0853546222125', 20.00, 120.00, 47.00, NULL, NULL, 'Gizi Baik', '{\"zscore\":{\"tbu\":3.05,\"bbu\":1.23,\"bbtb\":-0.97,\"imtu\":-0.97,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-24', 0),
-(77, '0235164589756139', 'Naura', '2024-02-20', 'Nganju', 'P', 2, 'Jl. Ahmad Yani No. 34 Payaman Nganjuk', '003/004', 'Teguh harianto', 'Teguh harianto', 'RahmawatO', '1455266896321058', '0231546897102364', '0853546222125', 20.00, 117.10, 45.00, 'berdiri', NULL, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":11.45,\"bbu\":4.52,\"bbtb\":1.59,\"imtu\":1.59,\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-11-28', 0),
-(78, '8519876543567890', 'farhan', '2023-09-08', 'nganjuk', 'L', 1, 'Jl Sukomoro', '004/067', 'suyono', 'suyono', 'bela', '8519876546789876', '8598765443456789', '089603902466', 20.00, 110.00, 49.00, 'berdiri', 85, 'Gizi Baik', '{\"zscore\":{\"tbu\":6.44,\"bbu\":3.89,\"bbtb\":0.63,\"imtu\":0.63,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-01', 0),
-(81, '2352624647324735', 'hahahas', '2025-11-05', 'nganjuk', 'L', 2, 'JL. Sukomoro', '003/004', 'naruto', 'naruto', 'tenten', '8518765432345678', '8523456789786543', '0857675432456', 25.00, 61.40, 35.00, 'berdiri', 1, 'Obesitas', '{\"zscore\":{\"tbu\":4.18,\"bbu\":16.24,\"bbtb\":8.22,\"imtu\":8.22,\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-12-01', 0),
-(84, '8512873465627819', 'netan', '2023-12-03', 'nganjuk', 'L', 1, 'JL SUkomroo', '002/003', 'heri', 'heri', 'julet', '8511987265678976', '8512873266789875', '0859873653627', 12.00, 102.40, 46.00, 'berdiri', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":5.06,\"bbu\":-0.1,\"bbtb\":-3.27,\"imtu\":-3.27,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-01', 0),
-(85, '8519827356638723', 'beni', '2025-11-02', 'nganjuk', 'L', 2, 'JL SUkomroo', NULL, 'heri', 'heri', 'jule', '8511987265678976', '8512873266789875', '0859873653627', 9.00, 70.00, 45.00, NULL, 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":8.05,\"bbu\":6.09,\"bbtb\":2.12,\"imtu\":2.12,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-11-26', 0),
-(86, '8518276342718937', 'arum', '2023-05-05', 'nganjuk', 'P', 1, 'JL Sukomoro', '034/113', 'hana', 'hana', 'sui', '0898733562879034', '8519287653487290', '0887234632879', 12.00, 100.00, 45.00, NULL, 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":2.68,\"bbu\":-0.56,\"bbtb\":-3.29,\"imtu\":-3.29,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-26', 0),
-(89, '8518273656278374', 'ayano', '2022-05-04', 'nganjuk', 'L', 2, 'jl.semanggi', '001/001', 'Mingyu', 'Hendra', 'Celine Shah', '0987654321123456', '1234567891245678', '0876543212345', 20.00, 110.00, 48.00, NULL, 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":2.68,\"bbu\":2.13,\"bbtb\":0.63,\"imtu\":0.63,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-26', 0),
-(96, '8519872635627890', 'jela', '2022-07-06', 'nganjuk', 'P', 1, 'jl sukomoro', '005/006', 'ruseel', 'reseel', 'dean', '8518276536789038', '8518765435678908', '0851287635678', 23.00, 100.00, 45.00, 'berdiri', 1, 'Obesitas', '{\"zscore\":{\"tbu\":0.81,\"bbu\":3.16,\"bbtb\":4.25,\"imtu\":4.25,\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-11-28', 0),
-(97, '8519387462781948', 'sofyan', '2025-05-06', 'surabaya', 'L', 3, 'jl sukomoro', '006/007', 'trump', 'trump', 'tehran', '8516789876543245', '8517654323456789', '0858765432345', 20.00, 76.00, 42.00, 'berbaring', NULL, 'Obesitas', '{\"zscore\":{\"tbu\":2.98,\"bbu\":8.58,\"bbtb\":7.25,\"imtu\":7.25,\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-11-29', 0),
-(102, '0323141123326548', 'Cahya', '2023-12-09', 'Surabaya', 'P', 1, 'Jl. Semeru No.30 Surabaya', '008/007', 'Rudi', 'Rudi', 'Diah', '9876543123456789', '0123456789000987', '0865423665475', 20.00, 115.70, 49.00, NULL, 84, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":9.77,\"bbu\":4.19,\"bbtb\":1.59,\"imtu\":1.59,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-11-27', 0),
-(103, '0323141123326515', 'Rasya', '2025-03-10', 'Surbaya', 'P', 2, 'Jl. Semeru No.30 Surabaya', '008/007', 'Rudi', 'Rudi', 'Diah', '9876543123456789', '0123456789000987', '0865423665475', 15.00, 111.10, 49.00, 'berdiri', 84, 'Gizi Baik', '{\"zscore\":{\"tbu\":18.99,\"bbu\":4.81,\"bbtb\":-1.76,\"imtu\":-1.76,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-11-28', 0),
-(107, '8518756342356378', 'dean', '2021-08-07', 'sukomoro', 'L', 1, 'JL. sukomoro', '003/004', 'palagan', 'palagan', 'yuli', '8518736527627819', '8512948586378290', '0853350079652', 12.00, 78.00, 45.00, NULL, 81, 'Stunting', '{\"zscore\":{\"tbu\":-6.39,\"bbu\":-2.5,\"bbtb\":1.72,\"imtu\":1.72,\"lku\":null},\"kategori\":{\"tbu\":\"Stunting\",\"bbu\":\"Gizi Kurang\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Stunting\",\"detail\":\"Sangat Pendek (Severely Stunted)\"},\"bbu\":{\"label\":\"Gizi Kurang\",\"detail\":\"Underweight (−3 s\\/d < −2 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Sangat Pendek (Severely Stunted)\",\"color\":\"#DC2626\",\"severity\":\"severe\"}}', '2025-11-30', 0),
-(108, '8529873656278903', 'luqman', '2023-01-31', 'nganjuk', 'L', 1, 'JL. Sukomoro', '003/004', 'harry', 'harry', 'shaira', '8518176514356789', '8518765453567829', '0869827564345', 20.00, 105.00, 45.00, NULL, 1, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":3.05,\"bbu\":2.96,\"bbtb\":1.5,\"imtu\":1.5,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-11-30', 0),
-(109, '8513656879865687', 'micah', '2024-12-04', 'nganjuk', 'L', 1, 'JL SUkomoro', '004/004', 'toni', 'toni', 'yoish', '8513887276275542', '8518765387971635', '+62851747880076', 25.00, 65.00, 39.00, 'berbaring', 1, 'Stunting', '{\"zscore\":{\"tbu\":-4.79,\"bbu\":9.01,\"bbtb\":8.37,\"imtu\":8.37,\"lku\":null},\"overall_8\":{\"kategori\":\"Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Sangat Pendek (Severely Stunted)\",\"color\":\"#DC2626\",\"severity\":\"severe\"}}', '2025-12-02', 0),
-(110, '1233445556667778', 'norris lando', '2023-04-03', 'Las Vegas', 'L', 1, 'Jl. Gatot Subroto No 02, Nganjuk', '009/009', 'piastri oscar', 'piastri oscar', 'carmenita', '3333445555555555', '1233456777888990', '+62857851412345', 10.00, 68.00, 45.00, 'berdiri', NULL, 'Stunting', '{\"zscore\":{\"tbu\":-7.47,\"bbu\":-2.63,\"bbtb\":2.68,\"imtu\":2.68,\"lku\":null},\"overall_8\":{\"kategori\":\"Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Sangat Pendek (Severely Stunted)\",\"color\":\"#DC2626\",\"severity\":\"severe\"}}', '2025-12-02', 0),
-(115, '8567129387427812', 'izha', '2025-09-09', 'jl. teukumar', 'L', 3, 'Jl. Semeru No.30 Surabaya', '008/007', 'Rudiger', 'Rudiger', 'Diah', '9876543123456789', '0123456789000987', '+62865403665475', 9.00, 67.00, 39.00, 'berbaring', 84, 'Obesitas', '{\"zscore\":{\"tbu\":2.75,\"bbu\":3.27,\"bbtb\":3.07,\"imtu\":3.07,\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-12-02', 0),
-(117, '8512875618773283', 'triyuwono', '2023-03-07', 'nganjuk', 'P', 1, 'JL sukomoro no 15', '002/021', 'irkham', 'irkham', 'bibi', '8273678363278362', '8612784976567826', '0346738246278', 20.00, 110.00, 47.00, NULL, 1, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":5.06,\"bbu\":3.03,\"bbtb\":1.05,\"imtu\":1.05,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-12-03', 0),
-(118, '8518765674747238', 'Farhan', '2023-05-04', 'nganjuk', 'L', 1, 'Jl. Sukomoro 12', '002/012', 'Toni', 'Toni', 'nurhasannah', '8519187653781290', '8518237656782193', '0861341523451', 20.00, 100.00, 47.00, NULL, 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":2.25,\"bbu\":3.3,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-03', 0),
-(119, '8617367168736164', 'elsa', '2021-05-04', 'nganjuk', 'P', 1, 'JL. SUkomoro4114', '003/004', 'habibi', 'habibi', 'nita', '8518478934623547', '8519876535178347', '0872848264762', 20.00, 110.00, 54.00, NULL, 1, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":1.27,\"bbu\":0.98,\"bbtb\":1.05,\"imtu\":1.05,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Beresiko Gizi Lebih\",\"imtu\":\"Beresiko Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-12-03', 0),
 (120, '3518131005050008', 'Aulia Widya', '2024-03-12', 'nganjuk', 'P', 1, 'JL. Sukomro 14', '004/007', 'robert lewandowski', 'robert lewandowski', 'linda ayunda', '3518131005050006', '3518131005050001', '+62918381736135', 13.00, 86.30, 45.00, 'berbaring', 96, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":-0.56,\"bbu\":0.78,\"bbtb\":1.06,\"imtu\":1.06,\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2026-04-26', 0),
-(121, '3518131005050007', 'panji nugroho aditya', '2021-02-15', 'nganjuk', 'L', 1, 'JL. Sukomoro kab.Nganjuk NO.12', '012/015', 'michael', 'michael olise', 'suci nurhandayani', '3518131005050009', '3518131005050004', '+62876543233456', 20.00, 110.60, 45.00, 'berdiri', 97, 'Gizi Baik', '{\"zscore\":{\"tbu\":0.66,\"bbu\":1.12,\"bbtb\":0.53,\"imtu\":0.53,\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-03', 0),
-(123, '8516783765456787', 'tasya', '2025-05-04', 'nganjuk', 'P', 2, '678765423456789098765432455', '003/004', 'joni', 'joni', 'berina', '8518876587997678', '8518973657898756', '0828725678975', 12.00, 76.00, 48.00, NULL, 1, 'Obesitas', '{\"zscore\":{\"tbu\":3.77,\"bbu\":3.64,\"bbtb\":3.6,\"imtu\":3.6,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Obesitas\",\"imtu\":\"Obesitas\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Obesitas\",\"detail\":\"> +3 SD (WHO: obese)\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-12-03', 0),
-(124, '8572381472532463', 'wildan', '2025-05-05', 'nganjuk', 'L', 2, 'JL. Sukomoro kab.Nganjuk NO.12', '012/015', 'michael', 'michael', 'arda', '8513456789876543', '8516535763468656', '0876543233456', 12.00, 78.00, 45.00, NULL, 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":3.81,\"bbu\":3.49,\"bbtb\":2.78,\"imtu\":2.78,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-03', 0),
-(126, '8517725427463874', 'yuki', '2021-04-08', 'nganjuk', 'L', 2, 'JL. Sukomoro', '003/012', 'dafa fehroza', 'dafa fehroza', 'devina lorenza', '8517721382386284', '8517824787813464', '0812317368172', 20.00, 100.00, 54.00, NULL, 1, 'Risiko Stunting', '{\"zscore\":{\"tbu\":-1.57,\"bbu\":1.22,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"kategori\":{\"tbu\":\"Risiko Stunting\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Risiko Stunting\",\"detail\":\"Band programatik (−2 s\\/d −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Risiko Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Band programatik (−2 s\\/d −1 SD)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"}}', '2025-12-03', 0),
-(128, '8512763461246916', 'Dewi', '2021-03-04', 'nganjuk', 'P', 1, 'Jl. Sukomoro', '004/032', 'egi saputro', 'egi saputro', 'dinda', '9384587387572656', '7246784676723645', '0872356216487', 17.00, 104.00, 48.00, NULL, 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":-0.29,\"bbu\":-0.35,\"bbtb\":0.23,\"imtu\":0.23,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-04', 0),
-(130, '8517638761463174', 'Versa', '2023-01-24', 'nganjuk', 'L', 1, 'JL Sukomo 45', '031/014', 'gibli', 'edi', 'aarina', '8517635154816486', '8737164614631874', '0134665315431', 20.00, 100.00, 45.00, NULL, 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":1.53,\"bbu\":2.92,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-04', 0),
-(131, '8337681648618468', 'jonathan', '2025-02-22', 'nganjuk', 'P', 1, 'JL sukomro', '003/023', 'aufa', 'aufa', 'reva', '8724623452387542', '8724367864632874', '0764734714324', 12.00, 98.70, 45.00, NULL, 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":12.74,\"bbu\":2.91,\"bbtb\":-2.49,\"imtu\":-2.49,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-04', 0),
-(132, '8274385453248735', 'Geonvani', '2022-02-04', 'nganjuk', 'L', 1, 'JL. SUkomoto', '003/004', 'yogi', 'yogi', 'elsa', '3265872515275678', '8126487654715547', '+62258742562646', 20.00, 105.30, 45.00, 'berdiri', 1, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":0.94,\"bbu\":1.88,\"bbtb\":1.45,\"imtu\":1.45,\"lku\":null},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"},\"flags\":{\"stunting\":false,\"wasting\":false,\"risk_over\":true,\"overweight\":false,\"obesity\":false}}', '2025-12-04', 0),
-(134, '8278466238648368', 'cherlin', '2025-02-04', 'Ngajjuk', 'P', 2, 'JL sukomro', '003/023', 'aufa', 'aufa', 'reva', '8724623452387542', '8724367864632874', '0764734714324', 15.00, 82.70, 43.00, 'berdiri', 1, 'Obesitas', '{\"zscore\":{\"tbu\":5.22,\"bbu\":4.45,\"bbtb\":3.95,\"imtu\":3.95,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Obesitas\",\"imtu\":\"Obesitas\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Obesitas\",\"detail\":\"> +3 SD (WHO: obese)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-12-04', 0),
+(132, '8274385453248735', 'Geonvani Junior Indonesiajr', '2022-02-04', 'nganjuk', 'L', 1, 'JL. SUkomoto', '003/004', 'yogi', 'yogi', 'elsa', '3265872515275678', '8126487654715547', '+62258742562646', 20.00, 105.30, 45.00, 'berdiri', 106, 'Beresiko Gizi Lebih', '{\"zscore\":{\"tbu\":0.94,\"bbu\":1.88,\"bbtb\":1.45,\"imtu\":1.45,\"lku\":null},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Beresiko Gizi Lebih\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Beresiko Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +1 s\\/d ≤ +2 SD (at risk)\",\"color\":\"#F59E0B\",\"severity\":\"risk\"},\"flags\":{\"stunting\":false,\"wasting\":false,\"risk_over\":true,\"overweight\":false,\"obesity\":false}}', '2025-12-04', 0),
 (135, '8673246785458154', 'Maradona Messian', '2022-02-22', 'nganjuk', 'L', 2, 'JL. Sukomro 14', '004/007', 'robert lewandowski', 'robert lewandowski', 'linda ayunda', '3518131005050006', '3518131005050001', '+62918381736135', 13.00, 87.00, 46.00, 'berdiri', 96, 'Stunting', '{\"zscore\":{\"tbu\":-4.09,\"bbu\":-1.77,\"bbtb\":0.24,\"imtu\":0.24,\"lku\":null},\"overall_8\":{\"kategori\":\"Stunting\",\"source\":\"TB\\/U\",\"detail\":\"Sangat Pendek (Severely Stunted)\",\"color\":\"#DC2626\",\"severity\":\"severe\"}}', '2026-04-26', 0),
-(136, '8127486126491294', 'Valentino Rossi', '2024-02-12', 'nganjuk', 'P', 2, 'Jl. Sukomoro', '004/032', 'egi saputro', 'egi saputro', 'dinda', '9384587387572656', '7246784676723645', '0872356216487', 13.00, 98.00, 45.00, 'berbaring', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":4.34,\"bbu\":1.32,\"bbtb\":-1.16,\"imtu\":-1.16,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-04', 0),
-(137, '8687124618648126', 'herdanue', '2023-04-04', 'nganjuk', 'L', 1, 'JL. Sukomro', '003/006', 'beni hartono', 'beni hartono', 'joish valrasari', '8174824896491266', '8512754715471576', '0435247657734', 19.00, 109.00, 45.00, 'berdiri', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":4.69,\"bbu\":2.76,\"bbtb\":0.19,\"imtu\":0.19,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"−2 s\\/d ≤ +1 SD (normal)\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-04', 0),
-(138, '8627451725471547', 'lalala', '2024-02-20', 'nganjuk', 'L', 1, 'JL. Sukomoro', '002/003', 'rahmdani', 'ghofir', 'erika', '8287467641545184', '8723856235628753', '0371289481646', 16.00, 87.70, 45.00, 'berdiri', 1, 'Obesitas', '{\"zscore\":{\"tbu\":0.98,\"bbu\":2.82,\"bbtb\":3.41,\"imtu\":3.41,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Obesitas\",\"imtu\":\"Obesitas\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Obesitas\",\"detail\":\"> +3 SD (WHO: obese)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Obesitas\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +3 SD (WHO: obese)\",\"color\":\"#7C3AED\",\"severity\":\"severe\"}}', '2025-12-04', 0),
-(139, '8517368716378267', 'pogba', '2022-12-23', 'nganjuk', 'L', 1, 'JL Sukomoro NO.19', '004/015', 'suharto', 'suharto', 'georgina', '8723816918626471', '8581237894714793', '0721678587357', 20.00, 100.00, 45.00, 'berdiri', 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":1.33,\"bbu\":2.81,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-04', 0),
-(140, '8517263761725375', 'joseph', '2025-02-12', 'nganjuk', 'L', 2, 'JL Sukomoro NO.19', '004/015', 'suharto', 'suharto', 'georgina', '8723816918626471', '8581237894714793', '0721678587357', 12.00, 98.00, 45.00, 'berbaring', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":10.73,\"bbu\":2.58,\"bbtb\":-2.29,\"imtu\":-2.29,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"source\":\"BB\\/PB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-04', 0),
-(141, '8182461481275414', 'edi', '2024-02-21', 'nganjuk', 'L', 1, 'JL. Sukomor 19', '003/004', 'sayuti', 'sayuti', 'melin', '2756265168668656', '8263468235686858', '0325587265628', 12.00, 105.70, 41.00, 'berdiri', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":7.21,\"bbu\":0.27,\"bbtb\":-3.8,\"imtu\":-3.8,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-05', 0),
-(142, '8742684552573453', 'deaf', '2023-05-04', 'nganjuk', 'P', 1, 'JL. Sukomro', '065/007', 'sujito', 'sujito', 'paniem', '3274861252183658', '3765723567528568', '0543465314647', 12.00, 100.00, 45.00, 'berdiri', 1, 'Gizi Baik', '{\"zscore\":{\"tbu\":2.58,\"bbu\":-0.61,\"bbtb\":-3.29,\"imtu\":-3.29,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Baik\",\"imtu\":\"Gizi Baik\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Baik\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Baik\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"Catatan: z < −2 di proporsi → cek wasting\",\"color\":\"#10B981\",\"severity\":null}}', '2025-12-08', 0),
-(143, '8274862425164752', 'dewa', '2022-02-12', 'nganjuk', 'L', 2, 'JL. Sukomro', '065/007', 'sujito', 'sujito', 'paniem', '3274861252183658', '3765723567528568', '0543465314647', 20.00, 100.00, 45.00, 'berdiri', 1, 'Gizi Lebih', '{\"zscore\":{\"tbu\":-0.39,\"bbu\":1.89,\"bbtb\":2.42,\"imtu\":2.42,\"lku\":null},\"kategori\":{\"tbu\":\"Normal\",\"bbu\":\"Normal\",\"bbtb\":\"Gizi Lebih\",\"imtu\":\"Gizi Lebih\"},\"axis\":{\"tbu\":{\"label\":\"Normal\",\"detail\":\"TB\\/U normal (≥ −1 SD)\"},\"bbu\":{\"label\":\"Normal\",\"detail\":\"BB\\/U normal (≥ −1 SD)\"},\"adiposity\":{\"label\":\"Gizi Lebih\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"source\":\"BB\\/TB\"},\"lku\":null},\"overall_8\":{\"kategori\":\"Gizi Lebih\",\"source\":\"BB\\/TB|IMT\\/U\",\"detail\":\"> +2 s\\/d ≤ +3 SD (overweight)\",\"color\":\"#8B5CF6\",\"severity\":\"moderate\"}}', '2025-12-08', 0),
-(145, '3518130101230001', 'Anak Test', '2023-01-01', NULL, 'L', 1, NULL, NULL, NULL, NULL, 'Siti Test', NULL, '3518136505800001', NULL, NULL, NULL, NULL, NULL, 98, 'Belum diukur', NULL, NULL, 0);
+(161, '3515131005050004', 'Dika Firnandah', '2025-01-01', 'Blitar', 'L', 1, 'Jl Barito Kecamatan Nganjuk', '003/007', 'Wafiq Mrzuk', 'Wafiq Mrzuk', 'Tiara Amora', '3515131005050002', '3515131005050003', '089301220103', 8.00, 70.00, 40.30, 'berbaring', NULL, 'Gizi Baik', '\"{\\\"zscore\\\":{\\\"tbu\\\":null,\\\"bbu\\\":null,\\\"bbtb\\\":null,\\\"imtu\\\":null,\\\"lku\\\":null},\\\"overall_8\\\":{\\\"kategori\\\":\\\"Gizi Baik\\\",\\\"source\\\":\\\"BB\\\\\\/TB|IMT\\\\\\/U\\\",\\\"detail\\\":\\\"Default normal\\\",\\\"color\\\":\\\"#10B981\\\",\\\"severity\\\":null}}\"', '2026-05-23', 0),
+(162, '3517131005050003', 'Vania Hasanah', '2025-07-15', 'Nganjuk', 'P', 1, 'Jl Raya Prambon Nganjuk', '004/015', 'Sururi Nurhaqi', 'Sururi Nurhaqi', 'Febriana Amalia', '3517131005050001', '3517131005050002', '089487217712', 9.00, 75.00, 43.00, 'berbaring', NULL, 'Gizi Baik', '\"{\\\"zscore\\\":{\\\"tbu\\\":null,\\\"bbu\\\":null,\\\"bbtb\\\":null,\\\"imtu\\\":null,\\\"lku\\\":null},\\\"overall_8\\\":{\\\"kategori\\\":\\\"Gizi Baik\\\",\\\"source\\\":\\\"BB\\\\\\/TB|IMT\\\\\\/U\\\",\\\"detail\\\":\\\"Default normal\\\",\\\"color\\\":\\\"#10B981\\\",\\\"severity\\\":null}}\"', '2026-05-23', 0),
+(163, '3514131005050003', 'Freeidea', '2025-03-05', 'Malang', 'P', 1, 'Jl Bengawan Solo', '004/015', 'Robert Lewandowski', 'Robert Lewandowski', 'Benjamin Sesko', '3514131005050001', '3514131005050002', '085673442211', 10.00, 75.00, 44.00, 'berbaring', NULL, 'Risiko Stunting', '\"{\\\"zscore\\\":{\\\"tbu\\\":-1.08,\\\"bbu\\\":0.4,\\\"bbtb\\\":null,\\\"imtu\\\":null,\\\"lku\\\":null},\\\"overall_8\\\":{\\\"kategori\\\":\\\"Risiko Stunting\\\",\\\"source\\\":\\\"TB\\\\\\/U\\\",\\\"detail\\\":\\\"Band programatik (\\\\u22122 s\\\\\\/d \\\\u22121 SD)\\\",\\\"color\\\":\\\"#F59E0B\\\",\\\"severity\\\":\\\"risk\\\"}}\"', '2026-05-23', 0),
+(164, '3518236505800005', 'Rayyan Cherki', '2025-08-20', 'Surabaya', 'L', 1, 'Jl Kapten Kasihin', '003/012', 'Muhammad Yugas', 'Muhammad Yugas', 'Elsa Safira', '3518236505800003', '3518236505800004', '085437262911', 6.00, 50.00, 41.00, 'berbaring', 120, 'Stunting', '\"{\\\"zscore\\\":{\\\"tbu\\\":-3.46,\\\"bbu\\\":-1,\\\"bbtb\\\":1.15,\\\"imtu\\\":1.15,\\\"lku\\\":null},\\\"overall_8\\\":{\\\"kategori\\\":\\\"Stunting\\\",\\\"source\\\":\\\"TB\\\\\\/U\\\",\\\"detail\\\":\\\"Sangat Pendek (Severely Stunted)\\\",\\\"color\\\":\\\"#DC2626\\\",\\\"severity\\\":\\\"severe\\\"}}\"', '2026-05-23', 0),
+(165, '3518236505800006', 'Erling Halland', '2025-08-21', 'Blitar', 'L', 2, 'Jl Kapten Kasihin', '003/012', 'Muhammad Yugas', 'Muhammad Yugas', 'Elsa Safira', '3518236505800003', '3518236505800004', '085437262911', 10.00, 80.00, 43.00, 'berdiri', 120, 'Gizi Baik', '\"{\\\"zscore\\\":{\\\"tbu\\\":4.18,\\\"bbu\\\":1.07,\\\"bbtb\\\":-1.51,\\\"imtu\\\":-1.51,\\\"lku\\\":null},\\\"overall_8\\\":{\\\"kategori\\\":\\\"Gizi Baik\\\",\\\"source\\\":\\\"BB\\\\\\/TB|IMT\\\\\\/U\\\",\\\"detail\\\":\\\"\\\\u22122 s\\\\\\/d \\\\u2264 +1 SD (normal)\\\",\\\"color\\\":\\\"#10B981\\\",\\\"severity\\\":null}}\"', '2026-05-23', 0);
 
 -- --------------------------------------------------------
 
@@ -137,7 +101,45 @@ INSERT INTO `edukasi_content` (`id`, `platform`, `url`, `title`, `category`, `th
 (28, 'youtube', 'https://youtu.be/Aq5u1XAls3c?si=wTiAR-sExRUYfojw', 'Tumbuh Kembang dan Gizi Anak Serta Masalah Gizi Buruk dan Stunting', 'gizi', 'https://img.youtube.com/vi/Aq5u1XAls3c/maxresdefault.jpg', '', NULL, 'balita'),
 (29, 'youtube', 'https://youtu.be/wiuLfH8IgS4?si=f_F8Nwhy9wvPjw92', 'Keterampilan bayi dan Balita', 'tumbuh-kembang', 'https://img.youtube.com/vi/wiuLfH8IgS4/maxresdefault.jpg', '', NULL, 'balita'),
 (34, 'youtube', 'https://youtu.be/snHW62berwk?si=oem9fF77LWQ_hvEp', 'Yuk Ibu! Cegah Anak Stunting dengan Rutin Membawa Bayi/Balita ke Posyandu', 'tumbuh-kembang', 'https://img.youtube.com/vi/snHW62berwk/maxresdefault.jpg', '', NULL, 'balita'),
-(35, 'youtube', 'https://youtu.be/JJ646i08QAA?si=s32tl7HRk-UBAs3-', 'GIZI SEIMBANG ITU PENTING - Riko The Series Season 03 - Episode 4', 'gizi', 'https://img.youtube.com/vi/JJ646i08QAA/maxresdefault.jpg', '', NULL, 'balita');
+(35, 'youtube', 'https://youtu.be/JJ646i08QAA?si=s32tl7HRk-UBAs3-', 'GIZI SEIMBANG ITU PENTING - Riko The Series Season 03 - Episode 4', 'gizi', 'https://img.youtube.com/vi/JJ646i08QAA/maxresdefault.jpg', '', NULL, 'balita'),
+(37, 'youtube', 'https://youtu.be/Ee4VkCE6DCQ?si=fqv2YR5s4wejIWmK', '510 - R U Broken 2? (Visualizer)', 'tumbuh-kembang', 'https://img.youtube.com/vi/Ee4VkCE6DCQ/maxresdefault.jpg', NULL, 1, 'balita'),
+(38, 'youtube', 'https://youtu.be/qS2BQoj9WVE?si=q7I4BBd-rfvL0m86', 'cak pin', 'tumbuh-kembang', 'https://img.youtube.com/vi/qS2BQoj9WVE/maxresdefault.jpg', NULL, 1, 'balita'),
+(39, 'article', 'https://youtu.be/qS2BQoj9WVE?si=q7I4BBd-rfvL0m86', 'warga', 'tumbuh-kembang', '', NULL, 1, 'balita'),
+(40, 'youtube', 'https://youtu.be/qS2BQoj9WVE?si=q7I4BBd-rfvL0m86', 'sasahan', 'tumbuh-kembang', 'https://img.youtube.com/vi/qS2BQoj9WVE/maxresdefault.jpg', NULL, 1, 'balita'),
+(41, 'article', 'https://youtu.be/qS2BQoj9WVE?si=q7I4BBd-rfvL0m86', 'sabung', 'imunisasi', '', NULL, 1, 'balita'),
+(42, 'youtube', 'https://youtu.be/qS2BQoj9WVE?si=q7I4BBd-rfvL0m86', 'Kesehatan balita', 'kesehatan', 'https://img.youtube.com/vi/qS2BQoj9WVE/maxresdefault.jpg', NULL, 1, 'balita');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `edukasi_lansia`
+--
+
+CREATE TABLE `edukasi_lansia` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `judul` varchar(255) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `platform` enum('Youtube','Tiktok','Facebook','Instagram','Artikel') NOT NULL,
+  `tautan` varchar(500) NOT NULL,
+  `thumbnail` varchar(500) DEFAULT NULL,
+  `kategori` enum('Kesehatan Lansia','Pola Hidup Sehat','Pencegahan Penyakit','Gizi Lansia','Olahraga Lansia','Tips Lansia','Lainnya') NOT NULL DEFAULT 'Kesehatan Lansia',
+  `dibuat_oleh` bigint(20) UNSIGNED DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `edukasi_lansia`
+--
+
+INSERT INTO `edukasi_lansia` (`id`, `judul`, `deskripsi`, `platform`, `tautan`, `thumbnail`, `kategori`, `dibuat_oleh`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'PENTINGNYA GIZI BAGI LANSIA !!', NULL, 'Youtube', 'https://youtu.be/qoh-bRD8hxg?si=qc-dOcZQUw_TnrPf', 'https://img.youtube.com/vi/qoh-bRD8hxg/maxresdefault.jpg', 'Gizi Lansia', 1, 1, '2026-05-11 17:24:45', '2026-05-11 17:24:45'),
+(2, 'Artikel Seputar Kesehatan Lansia | Hello Sehat', NULL, 'Artikel', 'https://hellosehat.com/lansia/', 'https://hellosehat.com/lansia/', 'Kesehatan Lansia', 1, 1, '2026-05-11 17:27:26', '2026-05-11 17:27:45'),
+(3, '#ngopenk BAHAS TOPIK HIPERTENSI BERSAMA dr. ADE MEIDIAN AMBARI, Sp.JP(K), Ph.D, FIHA, FAsCC, FJCS !', NULL, 'Youtube', 'https://youtu.be/0CvPzjJ9w0Q?si=JJo_GWqFOOG5Xyf8', 'https://img.youtube.com/vi/0CvPzjJ9w0Q/maxresdefault.jpg', 'Pencegahan Penyakit', 1, 1, '2026-05-11 17:49:00', '2026-05-11 17:49:00'),
+(4, '510 - Mimbar (Official Lyric Visualizer)', NULL, 'Youtube', 'https://youtu.be/qS2BQoj9WVE?si=zlS0JEd2tI490yW2', 'https://img.youtube.com/vi/qS2BQoj9WVE/maxresdefault.jpg', 'Pencegahan Penyakit', 1, 1, '2026-05-12 13:23:35', '2026-05-12 13:23:35'),
+(6, 'sarung', NULL, 'Artikel', 'https://youtu.be/qS2BQoj9WVE?si=zlS0JEd2tI490yW2', '', 'Kesehatan Lansia', 1, 1, '2026-05-21 22:30:32', '2026-05-21 22:30:32'),
+(7, 'lansia hebat', NULL, 'Youtube', 'https://youtu.be/qS2BQoj9WVE?si=zlS0JEd2tI490yW2', 'https://img.youtube.com/vi/qS2BQoj9WVE/maxresdefault.jpg', 'Tips Lansia', 1, 1, '2026-05-22 03:33:19', '2026-05-22 03:33:19');
 
 -- --------------------------------------------------------
 
@@ -158,50 +160,16 @@ CREATE TABLE `imunisasi` (
 --
 
 INSERT INTO `imunisasi` (`id`, `anak_id`, `master_vaksin_id`, `tanggal`, `umur_bulan`) VALUES
-(37, 62, 1, '2025-11-26', 5),
-(38, 62, 3, '2025-11-26', 5),
 (39, 12, 4, '2025-11-26', 2),
 (40, 12, 3, '2025-11-26', 2),
-(42, 62, 2, '2025-11-26', 5),
-(43, 62, 4, '2025-11-26', 5),
 (44, 12, 2, '2025-11-26', 2),
 (45, 12, 1, '2025-11-26', 2),
-(52, 76, 3, '2025-11-29', 55),
-(55, 85, 3, '2025-11-27', 0),
-(56, 89, 4, '2025-11-27', 42),
-(65, 97, 1, '2025-11-27', 5),
-(66, 97, 2, '2025-11-27', 5),
-(67, 97, 3, '2025-11-27', 5),
-(68, 97, 4, '2025-11-27', 5),
 (69, 66, 4, '2025-11-27', 33),
-(72, 76, 4, '2025-12-01', 55),
-(73, 102, 4, '2025-12-01', 23),
-(74, 102, 2, '2025-12-01', 23),
-(77, 109, 1, '2025-12-01', 11),
-(78, 109, 4, '2025-12-01', 11),
-(79, 107, 3, '2025-12-01', 51),
-(80, 78, 4, '2025-12-01', 26),
-(81, 69, 4, '2025-12-01', 42),
 (85, 74, 1, '2025-12-01', 47),
-(87, 85, 2, '2025-12-01', 0),
 (88, 66, 1, '2025-12-01', 33),
-(89, 77, 2, '2025-12-01', 21),
-(92, 65, 4, '2025-12-01', 6),
-(95, 81, 4, '2025-12-01', 0),
-(109, 110, 1, '2025-12-01', 31),
-(110, 84, 1, '2025-12-01', 23),
-(132, 81, 2, '2025-12-02', 0),
-(134, 108, 2, '2025-12-03', 34),
-(140, 86, 2, '2025-12-03', 30),
-(142, 121, 1, '2025-12-03', 57),
 (144, 120, 2, '2025-12-03', 20),
 (145, 120, 4, '2025-12-03', 20),
-(146, 118, 27, '2025-12-04', 31),
-(147, 117, 1, '2025-12-04', 32),
-(148, 137, 1, '2025-12-04', 32),
-(150, 76, 1, '2025-11-02', 54),
-(151, 86, 27, '2025-12-04', 30),
-(152, 76, 2, '2025-12-03', 56);
+(153, 135, 1, '2026-05-11', 50);
 
 -- --------------------------------------------------------
 
@@ -212,29 +180,35 @@ INSERT INTO `imunisasi` (`id`, `anak_id`, `master_vaksin_id`, `tanggal`, `umur_b
 CREATE TABLE `jadwal` (
   `id` int(11) NOT NULL,
   `nama_kegiatan` varchar(100) NOT NULL,
+  `judul_kegiatan` varchar(255) DEFAULT NULL,
   `jenis_kegiatan` enum('Penimbangan','Imunisasi','Penyuluhan','Lainnya') DEFAULT 'Penimbangan',
   `tanggal` date NOT NULL,
+  `tanggal_kegiatan` date DEFAULT NULL,
   `waktu_mulai` time DEFAULT NULL,
   `lokasi` varchar(200) DEFAULT NULL,
   `keterangan` text DEFAULT NULL,
   `status` enum('Terjadwal','Selesai','Dibatalkan') DEFAULT 'Terjadwal',
-  `created_by` int(11) DEFAULT NULL
+  `layanan` enum('balita','lansia') NOT NULL DEFAULT 'balita',
+  `created_by` int(11) DEFAULT NULL,
+  `dibuat_oleh` bigint(20) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `jadwal`
 --
 
-INSERT INTO `jadwal` (`id`, `nama_kegiatan`, `jenis_kegiatan`, `tanggal`, `waktu_mulai`, `lokasi`, `keterangan`, `status`, `created_by`) VALUES
-(49, 'Imunisasi Polio', 'Imunisasi', '2025-12-14', '09:30:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'sehat', 'Terjadwal', 1),
-(50, 'posyandu rutinan', 'Penimbangan', '2025-12-04', '12:00:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', 'bawa buku kms', 'Terjadwal', NULL),
-(52, 'Imunisasi Polio', 'Imunisasi', '2025-12-10', '08:20:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', '', 'Terjadwal', 1),
-(54, 'Pemeriksaan secara teliti', 'Penimbangan', '2025-12-10', '10:08:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'bawa buku', 'Terjadwal', NULL),
-(58, 'Imunisasi BCG', 'Imunisasi', '2026-04-26', '09:42:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'tes notifikasi', 'Terjadwal', 1),
-(59, 'Imunisasi DPT HB HIB', 'Imunisasi', '2026-04-28', '09:47:00', 'Posyandu Anggrek di Dsn. Padasan', 'tes notif part 2', 'Terjadwal', 1),
-(61, 'posyandu khusus', 'Penimbangan', '2026-04-26', '09:07:00', 'Posyandu Teratai di Dsn. Ngronggo', 'posyandu khusus sangar tes notifikasi', 'Terjadwal', NULL),
-(62, 'Imunisasi BCG', 'Imunisasi', '2026-04-30', '10:10:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', 'anjay sangar boss', 'Terjadwal', 1),
-(65, 'posyandu khusus bapak bapak', 'Penimbangan', '2026-04-27', '08:20:00', 'Posyandu Teratai di Dsn. Ngronggo', 'membawa buku bermaterai 10.000', 'Terjadwal', NULL);
+INSERT INTO `jadwal` (`id`, `nama_kegiatan`, `judul_kegiatan`, `jenis_kegiatan`, `tanggal`, `tanggal_kegiatan`, `waktu_mulai`, `lokasi`, `keterangan`, `status`, `layanan`, `created_by`, `dibuat_oleh`) VALUES
+(49, 'Imunisasi Polio', NULL, 'Imunisasi', '2025-12-14', NULL, '09:30:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'sehat', 'Terjadwal', 'balita', 1, NULL),
+(52, 'Imunisasi Polio', NULL, 'Imunisasi', '2025-12-10', NULL, '08:20:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', '', 'Terjadwal', 'balita', 1, NULL),
+(58, 'Imunisasi BCG', NULL, 'Imunisasi', '2026-04-26', NULL, '09:42:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'tes notifikasi', 'Terjadwal', 'balita', 1, NULL),
+(62, 'Imunisasi BCG', NULL, 'Imunisasi', '2026-05-15', NULL, '10:10:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', 'bawa buku posyandu pink', 'Terjadwal', 'balita', 1, NULL),
+(82, 'Imunisasi DPT/HB/HiB', NULL, 'Imunisasi', '2026-05-19', NULL, '08:30:00', 'Posyandu Kenanga di Ds. Bagorwetan 2', 'lincah, teges', 'Terjadwal', 'balita', 1, NULL),
+(89, 'pengambilan obat', 'pengambilan obat', 'Penimbangan', '2026-05-25', '2026-05-25', '10:00:00', 'posyandu begadung', 'wajib', 'Terjadwal', 'lansia', 1, 1),
+(92, 'tes sabok', 'tes sabok', 'Penimbangan', '2026-05-21', '2026-05-21', '00:00:00', 'polije nganjuk', 'wajib', 'Terjadwal', 'lansia', 1, 1),
+(93, 'tes sabok', 'tes sabok', 'Penimbangan', '2026-05-21', '2026-05-21', '10:15:00', NULL, NULL, 'Terjadwal', 'lansia', 1, 1),
+(96, 'tes kesehatan lansia', 'tes kesehatan lansia', 'Penimbangan', '2026-05-23', '2026-05-23', '08:00:00', 'begadung nganjuk', 'wajib bahagia', 'Terjadwal', 'lansia', 1, 1),
+(97, 'posyandu balita ceria', NULL, 'Penimbangan', '2026-05-28', NULL, '08:30:00', 'Posyandu Sedap Malam di Ds. Bagorwetan 1', 'wajib', 'Terjadwal', 'balita', 1, NULL),
+(98, 'tes sabok', 'tes sabok', 'Penimbangan', '2026-05-26', '2026-05-26', '09:00:00', 'begadung', 'wajib', 'Terjadwal', 'lansia', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -319,19 +293,102 @@ INSERT INTO `kbm_reference` (`id`, `umur_bulan`, `kbm_gram`, `keterangan`) VALUE
 -- --------------------------------------------------------
 
 --
--- Table structure for table `laporan`
+-- Table structure for table `kunjungan_lansia`
 --
 
-CREATE TABLE `laporan` (
-  `id` int(11) NOT NULL,
-  `judul` varchar(200) NOT NULL,
-  `jenis_laporan` enum('Bulanan','Imunisasi','Pertumbuhan','Dinkes','Custom') NOT NULL,
-  `format_file` enum('Excel') NOT NULL,
-  `periode_awal` date DEFAULT NULL,
-  `periode_akhir` date DEFAULT NULL,
-  `file_path` varchar(255) DEFAULT NULL,
-  `created_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `kunjungan_lansia` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `lansia_id` bigint(20) UNSIGNED NOT NULL,
+  `tanggal_kunjungan` date NOT NULL,
+  `berat_badan` decimal(5,2) DEFAULT NULL,
+  `tinggi_badan` decimal(5,2) DEFAULT NULL,
+  `tekanan_darah` varchar(20) DEFAULT NULL,
+  `status_tensi` enum('normal','prehipertensi','hipertensi1','hipertensi2') DEFAULT NULL,
+  `gula_darah` decimal(5,2) DEFAULT NULL,
+  `status_gula` enum('rendah','normal','tinggi','sangat_tinggi') DEFAULT NULL,
+  `kolesterol` decimal(5,2) DEFAULT NULL,
+  `status_kolesterol` enum('normal','batas','tinggi') DEFAULT NULL,
+  `asam_urat` decimal(5,2) DEFAULT NULL,
+  `status_asam_urat` enum('normal','tinggi') DEFAULT NULL,
+  `ada_keluhan` tinyint(1) NOT NULL DEFAULT 0,
+  `keluhan` text DEFAULT NULL,
+  `obat_diberikan` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`obat_diberikan`)),
+  `vitamin_diberikan` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`vitamin_diberikan`)),
+  `catatan_bidan` text DEFAULT NULL,
+  `dicatat_oleh` bigint(20) UNSIGNED DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `kunjungan_lansia`
+--
+
+INSERT INTO `kunjungan_lansia` (`id`, `lansia_id`, `tanggal_kunjungan`, `berat_badan`, `tinggi_badan`, `tekanan_darah`, `status_tensi`, `gula_darah`, `status_gula`, `kolesterol`, `status_kolesterol`, `asam_urat`, `status_asam_urat`, `ada_keluhan`, `keluhan`, `obat_diberikan`, `vitamin_diberikan`, `catatan_bidan`, `dicatat_oleh`, `created_at`, `updated_at`) VALUES
+(8, 8, '2026-01-07', 53.00, 148.00, '157/80', 'hipertensi2', 144.00, 'sangat_tinggi', 159.00, 'batas', 6.00, 'normal', 1, NULL, NULL, NULL, NULL, 1, '2026-03-15 07:26:14', '2026-05-10 07:26:14'),
+(26, 26, '2026-01-23', 56.00, 169.00, '116/75', 'hipertensi1', 124.00, 'normal', 194.00, 'batas', 3.00, 'normal', 1, NULL, NULL, NULL, NULL, 1, '2026-05-04 07:26:14', '2026-05-10 07:26:14'),
+(39, 8, '2026-04-03', 60.00, 161.00, '134/92', 'prehipertensi', 105.00, 'normal', 186.00, 'tinggi', 5.00, 'tinggi', 1, NULL, NULL, NULL, NULL, 1, '2026-03-12 07:28:39', '2026-05-10 07:28:39'),
+(57, 26, '2026-04-25', 76.00, 150.00, '126/70', 'normal', 128.00, 'sangat_tinggi', 236.00, 'tinggi', 8.00, 'tinggi', 1, NULL, NULL, NULL, NULL, 1, '2025-11-13 07:28:39', '2026-05-10 07:28:39'),
+(70, 8, '2026-02-09', 58.00, 159.00, '122/93', 'normal', 122.00, 'normal', 247.00, 'batas', 8.00, 'normal', 0, NULL, NULL, NULL, NULL, 1, '2026-03-02 07:28:47', '2026-05-10 07:28:47'),
+(88, 26, '2026-01-10', 45.00, 146.00, '118/90', 'hipertensi2', 167.00, 'sangat_tinggi', 246.00, 'batas', 5.00, 'normal', 1, NULL, NULL, NULL, NULL, 1, '2026-04-13 07:28:47', '2026-05-10 07:28:47'),
+(101, 8, '2026-02-03', 69.00, 172.00, '134/91', 'normal', 122.00, 'normal', 190.00, 'normal', 7.00, 'normal', 0, NULL, NULL, NULL, NULL, 1, '2025-12-27 07:28:52', '2026-05-10 07:28:52'),
+(119, 26, '2026-04-15', 68.00, 171.00, '134/92', 'normal', 186.00, 'sangat_tinggi', 184.00, 'tinggi', 3.00, 'normal', 1, NULL, NULL, NULL, NULL, 1, '2026-01-18 07:28:52', '2026-05-10 07:28:52'),
+(139, 35, '2026-05-21', 76.00, 170.00, '120/70', 'prehipertensi', 95.00, 'normal', 188.00, 'normal', 5.60, 'normal', 0, NULL, '[\"Simvastatin\"]', '[\"Vitamin C\"]', 'wajib', 1, '2026-05-21 22:11:31', '2026-05-21 22:11:31'),
+(140, 35, '2026-05-21', 70.00, 171.00, '120/70', 'prehipertensi', 80.00, 'normal', 180.00, 'normal', 4.30, 'normal', 1, 'geleng geleng', '[\"Paracetamol\",\"Amlodipin\",\"Captopril\"]', '[\"Vitamin C\",\"Vitamin B12\",\"Asam Folat\"]', 'alhamdulilah', 1, '2026-05-21 23:38:18', '2026-05-21 23:38:18'),
+(142, 8, '2026-05-23', 62.00, 161.00, '100/85', 'prehipertensi', 98.00, 'normal', 172.70, 'normal', 4.70, 'normal', 1, 'Mudah Kelelahan', '[\"Amlodipin\",\"Metformin\",\"Captopril\",\"Simvastatin\"]', '[\"Vitamin C\",\"Vitamin D\",\"Vitamin B12\"]', 'Perbanyak Istirahat dulu', 1, '2026-05-23 01:49:37', '2026-05-23 01:49:37'),
+(143, 38, '2026-05-23', 68.00, 150.00, '120/70', 'prehipertensi', 95.00, 'normal', 180.00, 'normal', 5.30, 'normal', 1, 'Kadang nyeri nyeri di kepala', '[\"Paracetamol\",\"Captopril\",\"Antasida\",\"Asam Mefenamat\",\"Glibenklamid\"]', '[\"Vitamin C\",\"Vitamin D\",\"Asam Folat\"]', 'Harus Lebih Banyak Istirahat', 1, '2026-05-23 16:28:49', '2026-05-23 16:28:49'),
+(144, 39, '2026-05-23', 67.00, 165.00, '112/84', 'prehipertensi', 90.00, 'normal', 175.00, 'normal', 5.50, 'normal', 0, NULL, NULL, NULL, NULL, 1, '2026-05-23 16:55:08', '2026-05-23 16:55:08'),
+(145, 39, '2026-05-23', 66.00, 165.00, '145/91', 'hipertensi1', 90.00, 'normal', 178.00, 'normal', 14.90, 'tinggi', 1, 'kadang nyeri nyeri', '[\"Paracetamol\",\"Amlodipin\",\"Captopril\"]', '[\"Vitamin C\",\"Vitamin D\",\"Vitamin B12\"]', 'perbanyak air putih', 1, '2026-05-23 17:14:28', '2026-05-23 17:14:28'),
+(146, 40, '2026-05-23', 70.00, 169.20, '100/80', 'prehipertensi', 92.00, 'normal', 178.00, 'normal', 5.50, 'normal', 0, NULL, NULL, NULL, NULL, 1, '2026-05-23 17:56:29', '2026-05-23 17:56:29'),
+(147, 41, '2026-05-23', 68.00, 170.00, '100/85', 'prehipertensi', 85.00, 'normal', 185.00, 'normal', 4.50, 'normal', 0, NULL, NULL, NULL, NULL, 1, '2026-05-23 20:31:13', '2026-05-23 20:31:13'),
+(148, 41, '2026-05-23', 69.00, 170.00, '100/85', 'prehipertensi', 98.00, 'normal', 185.00, 'normal', 4.60, 'normal', 1, 'Sesak Nafas', '[\"Paracetamol\",\"Amlodipin\",\"Metformin\"]', '[\"Vitamin C\",\"Vitamin B12\",\"Asam Folat\"]', 'Kurangi Nonton Marapthon', 1, '2026-05-23 20:35:35', '2026-05-23 20:35:35');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `lansia`
+--
+
+CREATE TABLE `lansia` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `nik_lansia` varchar(16) DEFAULT NULL,
+  `nama_lengkap` varchar(255) NOT NULL,
+  `tgl_lahir` date NOT NULL,
+  `tempat_lahir` varchar(100) DEFAULT NULL,
+  `jenis_kelamin` enum('L','P') NOT NULL,
+  `alamat_domisili` text DEFAULT NULL,
+  `rt_rw` varchar(10) DEFAULT NULL,
+  `nama_kk` varchar(255) DEFAULT NULL,
+  `nama_wali` varchar(255) DEFAULT NULL,
+  `nik_wali` varchar(16) DEFAULT NULL,
+  `hp_kontak_wali` varchar(20) DEFAULT NULL,
+  `berat_badan` decimal(5,2) DEFAULT NULL,
+  `tinggi_badan` decimal(5,2) DEFAULT NULL,
+  `tekanan_darah` varchar(20) DEFAULT NULL,
+  `gula_darah` decimal(5,2) DEFAULT NULL,
+  `kolesterol` decimal(5,2) DEFAULT NULL,
+  `asam_urat` decimal(5,2) DEFAULT NULL,
+  `status_kesehatan` enum('Sehat','Hipertensi','Diabetes','Kolesterol Tinggi','Asam Urat Tinggi','Penyakit Jantung','Stroke','Lainnya') NOT NULL DEFAULT 'Sehat',
+  `tanggal_pemeriksaan_terakhir` date DEFAULT NULL,
+  `dicatat_oleh` bigint(20) UNSIGNED DEFAULT NULL,
+  `is_deleted` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `lansia`
+--
+
+INSERT INTO `lansia` (`id`, `user_id`, `nik_lansia`, `nama_lengkap`, `tgl_lahir`, `tempat_lahir`, `jenis_kelamin`, `alamat_domisili`, `rt_rw`, `nama_kk`, `nama_wali`, `nik_wali`, `hp_kontak_wali`, `berat_badan`, `tinggi_badan`, `tekanan_darah`, `gula_darah`, `kolesterol`, `asam_urat`, `status_kesehatan`, `tanggal_pemeriksaan_terakhir`, `dicatat_oleh`, `is_deleted`, `created_at`, `updated_at`) VALUES
+(8, 107, '3518000000000008', 'Bu Sari Lestari', '1947-10-24', 'Nganjuk', 'P', 'Jl. Ahmad Yani No. 15, Nganjuk', '005/010', 'Bu Yuni Astuti', 'Kartika Sari', '3518780778606155', '089347052685', 62.00, 161.00, '100/85', 98.00, 172.70, 4.70, 'Sehat', '2026-05-23', 1, 0, NULL, '2026-05-23 01:49:37'),
+(26, 96, '3518000000000026', 'Bu Dewi Kartika', '1954-09-29', 'Nganjuk', 'P', 'Jl. Sudirman No. 25, Nganjuk', '014/004', 'Bu Dewi Kartika', 'Gilang Permana', '3518131005050001', '081204830098', 63.60, 173.00, '121/94', 84.30, 248.70, 8.40, 'Hipertensi', '2026-05-09', 1, 0, NULL, '2026-05-12 08:14:50'),
+(35, 112, '3518000000000029', 'Jokoju', '1950-06-14', 'Nganjuk', 'L', 'Jalan Barito no 136 Begadung Nganjuk', '006/010', 'Sujito', 'Sulis', '3518345678765434', '089501220201', 70.00, 171.00, '120/70', 80.00, 180.00, 4.30, 'Sehat', '2026-05-21', 1, 0, '2026-05-21 22:08:09', '2026-05-21 23:38:18'),
+(38, 119, '3518000000000028', 'Siti Humairoh', '1961-06-23', 'Nganjuk', 'P', 'Jl raya bagor wetan', '001/005', 'Bayu Firmansyah', 'Febri Amalia', '3514131005050007', '089501220201', 68.00, 150.00, '120/70', 95.00, 180.00, 5.30, 'Sehat', '2026-05-23', 1, 0, '2026-05-23 16:27:01', '2026-05-23 20:44:34'),
+(39, NULL, '3515131005050002', 'Dzaki Naufal', '1952-06-10', 'Blitar', 'L', 'Jl Citandui No 20 Bogor', '014/004', 'Dika Nanda', 'Dika Nanda', '3518131705050008', '+6287647846222', 66.00, 165.00, '145/91', 90.00, 178.00, 14.90, 'Hipertensi', '2026-05-23', 1, 0, '2026-05-23 16:42:24', '2026-05-23 17:14:28'),
+(40, NULL, '3517131005050004', 'Sofiah Nurhasanah', '1952-07-10', 'Mojokerto', 'P', 'Jl Soekarno Hatta No 64', '001/006', 'Sururi Nurhaqi', 'Sururi Nurhaqi', '3518137005050009', '+6287658639232', 70.00, 169.20, '100/80', 92.00, 178.00, 5.50, 'Sehat', '2026-05-23', 1, 0, '2026-05-23 17:56:29', '2026-05-23 17:56:29'),
+(41, NULL, '3518631005050002', 'Ryan Bayu', '1960-02-24', 'Ngluyu', 'L', 'Kutoharjo Nganjuk', '008/004', 'Aufa Sodikin', 'Aufa Sodikin', '3518161005050009', '+6289767252725', 69.00, 170.00, '100/85', 98.00, 185.00, 4.60, 'Sehat', '2026-05-23', 1, 0, '2026-05-23 20:31:13', '2026-05-23 20:35:35');
 
 -- --------------------------------------------------------
 
@@ -356,8 +413,38 @@ INSERT INTO `master_vaksin` (`id`, `nama_vaksin`, `usia_standar_bulan`, `usia_mi
 (1, 'BCG', 0, 0, 'Diberikan segera setelah lahir untuk mencegah TBC.', 1),
 (2, 'Polio ', 0, 2, 'Dosis pertama kombinasi Difteri, Pertusis, Tetanus, Hepatitis B, dan Haemophilus influenzae type b.', 4),
 (3, 'DPT/HB/HiB ', 2, 3, 'Mencegah infeksi hati (liver) yang kronis, Mencegah infeksi bakteri yang dapat menyebabkan meningitis (radang selaput otak) dan pneumonia.', 4),
-(4, 'Campak ', 9, 9, 'Diberikan pada usia 9 bulan untuk mencegah campak dan rubella.', 18),
-(27, 'DPT HB HIB', 0, 0, 'Vaksin tambahan', 60);
+(4, 'Campak ', 9, 9, 'Diberikan pada usia 9 bulan untuk mencegah campak dan rubella.', 18);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+
+CREATE TABLE `migrations` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `migration` varchar(255) NOT NULL,
+  `batch` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `migrations`
+--
+
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+(1, '2014_10_12_000000_create_users_table', 1),
+(2, '2014_10_12_100000_create_password_resets_table', 1),
+(3, '2019_08_19_000000_create_failed_jobs_table', 1),
+(4, '2019_12_14_000001_create_personal_access_tokens_table', 1),
+(5, '2026_04_19_000000_create_core_tables', 1),
+(6, '2026_04_20_000000_create_jadwal_table', 1),
+(7, '2026_04_21_040412_create_sessions_table', 1),
+(8, '2026_05_03_142321_update_users_role_enum_add_admin', 1),
+(9, '2026_05_04_074038_add_layanan_to_jadwal_table', 2),
+(10, '2026_05_04_164717_create_lansia_tables', 2),
+(11, '2026_05_05_000001_update_jadwal_for_lansia', 2),
+(12, '2026_05_05_000002_add_wali_lansia_role', 2),
+(13, '2026_05_12_000001_add_user_id_to_lansia_table', 3);
 
 -- --------------------------------------------------------
 
@@ -388,35 +475,118 @@ INSERT INTO `notifikasi` (`id`, `judul`, `pesan`, `tipe`, `created_at`, `is_read
 (7, '📅 Jadwal Dibatalkan', 'posyandu rock and roll - 28/04/2026 pukul 10:20:00 di Posyandu Kenanga di Ds. Bagorwetan 2', 'jadwal', '2026-04-25 08:15:03', 1),
 (8, '💉 Jadwal Imunisasi Baru!', 'Imunisasi Polio - 29/04/2026 pukul 08:20 di Posyandu Teratai di Dsn. Ngronggo', 'imunisasi', '2026-04-25 08:16:02', 1),
 (9, '💉 Jadwal Dibatalkan', 'Imunisasi DPT HB HIB - 29/04/2026 pukul 08:20:00 di Posyandu Teratai di Dsn. Ngronggo', 'imunisasi', '2026-04-25 08:16:39', 1),
-(10, '📅 Jadwal Posyandu Baru!', 'posyandu khusus bapak bapak - 27/04/2026 pukul 08:20 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-04-26 09:24:20', 1);
+(10, '📅 Jadwal Posyandu Baru!', 'posyandu khusus bapak bapak - 27/04/2026 pukul 08:20 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-04-26 09:24:20', 1),
+(11, '📅 Jadwal Penimbangan Baru!', 'posyandu test - 11/05/2026 pukul 16:30 di Posyandu Flamboyan di Dsn. Jogolewon', 'penimbangan', '2026-05-11 09:55:40', 1),
+(12, '📅 Jadwal Posyandu Diperbarui', 'posyandu test 123 - 11/05/2026 pukul 16:30 di Posyandu Flamboyan di Dsn. Jogolewon', 'jadwal', '2026-05-11 09:57:13', 1),
+(13, '📅 Jadwal Dibatalkan', 'posyandu test 123 - 11/05/2026 telah dibatalkan', 'jadwal', '2026-05-11 10:15:47', 1),
+(14, '📅 Jadwal Posyandu Diperbarui', 'posyandu balita ceria - 12/05/2026 pukul 09:30 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-11 10:16:28', 1),
+(15, '📅 Jadwal Posyandu Diperbarui', 'posyandu balita ceria - 12/05/2026 pukul 09:40 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-11 10:24:57', 1),
+(16, '📅 Jadwal Posyandu Diperbarui', 'posyandu balita ceria - 12/05/2026 pukul 10:40 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-11 10:29:06', 1),
+(17, '⏰ Pengingat Jadwal Besok!', 'posyandu balita ceria - 12/05/2026 pukul 10:40 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-11 10:49:19', 1),
+(18, '📅 Jadwal Penimbangan Baru!', 'posyandu rutinan - 13/05/2026 pukul 09:00 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'penimbangan', '2026-05-13 01:28:11', 1),
+(19, '📅 Jadwal Penimbangan Baru!', 'posyandu - 14/05/2026 pukul 08:30 di Posyandu Kenanga di Ds. Bagorwetan 2', 'penimbangan', '2026-05-13 01:28:48', 1),
+(20, '📅 Jadwal Penimbangan Baru!', 'posyandu bulan mei - 18/05/2026 pukul 08:00 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'penimbangan', '2026-05-14 11:22:35', 1),
+(21, '📅 Jadwal Penimbangan Baru!', 'posyandu bulan mei - 19/05/2026 pukul 08:30 di Posyandu Kenanga di Ds. Bagorwetan 2', 'penimbangan', '2026-05-14 11:23:24', 1),
+(22, '📅 Jadwal Posyandu Diperbarui', 'posyandu bulan mei - 20/05/2026 pukul 08:30 di Posyandu Kenanga di Ds. Bagorwetan 2', 'jadwal', '2026-05-14 11:25:16', 1),
+(23, '📅 Jadwal Posyandu Diperbarui', 'posyandu bulan mei - 18/05/2026 pukul 08:30 di Posyandu Kenanga di Ds. Bagorwetan 2', 'jadwal', '2026-05-14 11:26:17', 1),
+(24, '📅 Jadwal Dibatalkan', 'posyandu bulan mei - 18/05/2026 telah dibatalkan', 'jadwal', '2026-05-14 11:28:49', 1),
+(25, '📅 Jadwal Posyandu Diperbarui', 'Imunisasi BCG - 15/05/2026 pukul 10:10 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'jadwal', '2026-05-14 11:32:47', 1),
+(26, '📅 Jadwal Dibatalkan', 'Imunisasi DPT HB HIB - 28/04/2026 telah dibatalkan', 'jadwal', '2026-05-14 11:34:52', 1),
+(27, '📅 Jadwal Dibatalkan', 'posyandu bulan mei - 18/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 04:30:41', 1),
+(28, '📅 Jadwal Penimbangan Baru!', 'test notifikasi pengingat - 15/05/2026 pukul 14:10 di Posyandu Kenanga di Ds. Bagorwetan 2', 'penimbangan', '2026-05-15 13:41:57', 1),
+(29, '📅 Jadwal Posyandu Diperbarui', 'test notifikasi pengingat - 15/05/2026 pukul 14:20 di Posyandu Kenanga di Ds. Bagorwetan 2', 'jadwal', '2026-05-15 13:44:14', 1),
+(30, '📅 Jadwal Dibatalkan', 'test notifikasi pengingat - 15/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 13:44:37', 1),
+(31, '📅 Jadwal Penimbangan Baru!', 'tes pengingat notifikasi - 15/05/2026 pukul 14:25 di Posyandu Anggrek di Dsn. Padasan', 'penimbangan', '2026-05-15 13:45:22', 1),
+(32, '⏰ Jadwal Dimulai 30 Menit Lagi!', 'tes pengingat notifikasi - 15/05/2026 pukul 14:25 di Posyandu Anggrek di Dsn. Padasan', 'jadwal', '2026-05-15 13:55:24', 1),
+(33, '📅 Jadwal Penimbangan Baru!', 'posyandu balita ceria tes notif - 15/05/2026 pukul 15:25 di Posyandu Kenanga di Ds. Bagorwetan 2', 'penimbangan', '2026-05-15 14:53:25', 1),
+(34, '📅 Jadwal Posyandu Diperbarui', 'imunisasi campak - 15/05/2026 pukul 15:30 di Posyandu Anggrek di Dsn. Padasan', 'jadwal', '2026-05-15 14:55:03', 1),
+(35, '📅 Jadwal Dibatalkan', 'imunisasi campak - 15/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:45', 1),
+(36, '📅 Jadwal Dibatalkan', 'posyandu balita ceria tes notif - 15/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:47', 1),
+(37, '📅 Jadwal Dibatalkan', 'posyandu - 14/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:49', 1),
+(38, '📅 Jadwal Dibatalkan', 'posyandu rutinan - 13/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:53', 1),
+(39, '📅 Jadwal Dibatalkan', 'posyandu balita ceria - 12/05/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:55', 1),
+(40, '📅 Jadwal Dibatalkan', 'posyandu khusus bapak bapak - 27/04/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:55:57', 1),
+(41, '📅 Jadwal Dibatalkan', 'posyandu khusus - 26/04/2026 telah dibatalkan', 'jadwal', '2026-05-15 14:56:00', 1),
+(42, '📅 Jadwal Dibatalkan', 'posyandu rutinan - 04/12/2025 telah dibatalkan', 'jadwal', '2026-05-15 14:56:02', 1),
+(43, '📅 Jadwal Dibatalkan', 'Pemeriksaan secara teliti - 10/12/2025 telah dibatalkan', 'jadwal', '2026-05-15 14:56:07', 1),
+(44, '📅 Jadwal Penimbangan Baru!', 'posyandu rutinan bulanan - 15/05/2026 pukul 15:30 di Posyandu Anggrek di Dsn. Padasan', 'penimbangan', '2026-05-15 14:57:05', 1),
+(45, '📅 Jadwal Penimbangan Baru!', 'sss - 15/05/2026 pukul 15:32 di Posyandu Kenanga di Ds. Bagorwetan 2', 'penimbangan', '2026-05-15 15:03:15', 1),
+(46, '⏰ Jadwal Dimulai 30 Menit Lagi!', 'sss - 15/05/2026 pukul 15:32 di Posyandu Kenanga di Ds. Bagorwetan 2', 'jadwal', '2026-05-15 15:03:47', 1),
+(47, '📅 Jadwal Penimbangan Baru!', 'Minum - 18/05/2026 pukul 09:30 di Posyandu Teratai di Dsn. Ngronggo', 'penimbangan', '2026-05-17 14:14:51', 1),
+(48, '📅 Jadwal Posyandu Diperbarui', 'Minum - 18/05/2026 pukul 10:30 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-17 14:15:37', 1),
+(49, '📅 Jadwal Dibatalkan', 'Minum - 18/05/2026 telah dibatalkan', 'jadwal', '2026-05-17 14:15:52', 1),
+(50, '💉 Jadwal Imunisasi Baru!', 'Imunisasi DPT/HB/HiB - 19/05/2026 pukul 08:30 di Posyandu Kenanga di Ds. Bagorwetan 2', 'imunisasi', '2026-05-17 14:16:44', 1),
+(51, '🧓 Jadwal Posyandu Lansia Baru!', 'lincah, teges, sregep - 18/05/2026 pukul 09:00 di Pos kamling', 'jadwal_lansia', '2026-05-17 14:26:13', 1),
+(52, '🧓 Jadwal Posyandu Lansia Baru!', 'test notifikasi - 19/05/2026 pukul 09:00 di polije nganjuk', 'jadwal_lansia', '2026-05-18 08:21:02', 1),
+(53, '❌ Jadwal Posyandu Lansia Dibatalkan', 'test notifikasi - 19/05/2026 pukul 09:00 di polije nganjuk', 'jadwal_lansia', '2026-05-19 01:10:27', 1),
+(54, '🧓 Jadwal Posyandu Lansia Baru!', 'tes notifikasi mendatang - 19/05/2026 pukul 09:00 di begadung nganjuk', 'jadwal_lansia', '2026-05-19 01:12:29', 1),
+(55, '🧓 Jadwal Posyandu Lansia Baru!', 'tes notifikasi mendatang - 20/05/2026 pukul 09:30 di polije nganjuk', 'jadwal_lansia', '2026-05-19 01:14:11', 1),
+(56, '⏰ Pengingat Jadwal Besok!', 'tes notifikasi mendatang - 20/05/2026 pukul 09:30 di polije nganjuk', 'jadwal', '2026-05-19 01:14:33', 1),
+(57, '⏰ Pengingat Jadwal Besok!', '[Lansia] tes notifikasi mendatang - 20/05/2026 pukul 09:30 di polije nganjuk', 'jadwal_lansia', '2026-05-19 01:41:02', 1),
+(58, '🧓 Jadwal Posyandu Lansia Baru!', 'pengambilan obat - 27/05/2026 pukul 08:00 di posyandu begadung', 'jadwal_lansia', '2026-05-19 14:26:38', 1),
+(59, '❌ Jadwal Posyandu Lansia Dibatalkan', 'Pemeriksaan Diabetes - 13/05/2026 pukul 08:00 di Posyandu bagor wetan', 'jadwal_lansia', '2026-05-19 14:42:17', 1),
+(60, '❌ Jadwal Posyandu Lansia Dibatalkan', 'pemeriksaan bulanan - 15/05/2026 pukul 09:00 di posyandu kenanga', 'jadwal_lansia', '2026-05-19 14:42:22', 1),
+(61, '❌ Jadwal Posyandu Lansia Dibatalkan', 'lincah, teges, sregep - 18/05/2026 pukul 09:00 di Pos kamling', 'jadwal_lansia', '2026-05-19 14:42:29', 1),
+(62, '❌ Jadwal Posyandu Lansia Dibatalkan', 'tes notifikasi mendatang - 19/05/2026 pukul 09:00 di begadung nganjuk', 'jadwal_lansia', '2026-05-19 14:42:34', 1),
+(63, '❌ Jadwal Posyandu Lansia Dibatalkan', 'tes notifikasi mendatang - 20/05/2026 pukul 09:30 di polije nganjuk', 'jadwal_lansia', '2026-05-19 14:42:40', 1),
+(64, '❌ Jadwal Posyandu Lansia Dibatalkan', 'kunjungn lansia - 25/05/2026 pukul 08:00 di posyandu begadung', 'jadwal_lansia', '2026-05-19 14:42:46', 1),
+(65, '❌ Jadwal Posyandu Lansia Dibatalkan', 'pengambilan obat - 27/05/2026 pukul 08:00 di posyandu begadung', 'jadwal_lansia', '2026-05-19 14:42:54', 1),
+(66, '❌ Jadwal Posyandu Lansia Dibatalkan', 'Pemeriksaan Kesehatan Rutinan - 29/05/2026 pukul 08:30 di posyandu begadung', 'jadwal_lansia', '2026-05-19 14:43:01', 1),
+(67, '🧓 Jadwal Posyandu Lansia Baru!', 'kunjungan lansia - 20/05/2026 pukul 09:00 di posyandu begadung', 'jadwal_lansia', '2026-05-19 14:44:28', 1),
+(68, '🧓 Jadwal Posyandu Lansia Baru!', 'pengambilan obat - 25/05/2026 pukul 10:00 di posyandu begadung', 'jadwal_lansia', '2026-05-19 15:01:31', 1),
+(69, '📅 Jadwal Penimbangan Baru!', 'posyandu balita ceria - 20/05/2026 pukul 12:00 di Posyandu Teratai di Dsn. Ngronggo', 'penimbangan', '2026-05-20 09:41:19', 1),
+(70, '📅 Jadwal Penimbangan Baru!', 'posyandu test - 21/05/2026 pukul 08:00 di Posyandu Flamboyan di Dsn. Jogolewon', 'penimbangan', '2026-05-20 09:41:46', 1),
+(71, '🧓 Jadwal Posyandu Lansia Baru!', 'tes sabok - 21/05/2026 pukul 00:00 di polije nganjuk', 'jadwal_lansia', '2026-05-21 22:16:29', 1),
+(72, '🧓 Jadwal Posyandu Lansia Baru!', 'tes sabok - 21/05/2026 pukul 10:16 di ', 'jadwal_lansia', '2026-05-21 22:16:53', 1),
+(73, '📝 Jadwal Posyandu Lansia Diperbarui', 'tes sabok - 21/05/2026 pukul 10:15 di ', 'jadwal_lansia', '2026-05-21 22:17:27', 1),
+(74, '📅 Jadwal Penimbangan Baru!', 'tes warga - 21/05/2026 pukul 07:00 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'penimbangan', '2026-05-21 22:20:57', 1),
+(75, '📅 Jadwal Penimbangan Baru!', 'test kesehatan - 25/05/2026 pukul 08:30 di Posyandu Teratai di Dsn. Ngronggo', 'penimbangan', '2026-05-22 03:08:09', 1),
+(76, '🧓 Jadwal Posyandu Lansia Baru!', 'tes kesehatan lansia - 23/05/2026 pukul 08:00 di begadung nganjuk', 'jadwal_lansia', '2026-05-22 03:28:45', 1),
+(77, '📅 Jadwal Dibatalkan', 'test kesehatan - 25/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:28', 1),
+(78, '📅 Jadwal Dibatalkan', 'posyandu test - 21/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:31', 1),
+(79, '📅 Jadwal Dibatalkan', 'tes warga - 21/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:34', 1),
+(80, '📅 Jadwal Dibatalkan', 'posyandu balita ceria - 20/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:37', 1),
+(81, '📅 Jadwal Dibatalkan', 'posyandu rutinan bulanan - 15/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:39', 1),
+(82, '📅 Jadwal Dibatalkan', 'sss - 15/05/2026 telah dibatalkan', 'jadwal', '2026-05-22 05:47:42', 1),
+(83, '📅 Jadwal Penimbangan Baru!', 'posyandu balita ceria - 28/05/2026 pukul 08:30 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'penimbangan', '2026-05-22 06:45:10', 1),
+(84, '🧓 Jadwal Posyandu Lansia Baru!', 'tes sabok - 26/05/2026 pukul 09:00 di begadung nganjuk', 'jadwal_lansia', '2026-05-22 06:46:18', 1),
+(85, '❌ Jadwal Posyandu Lansia Dibatalkan', 'kunjungan lansia - 20/05/2026 pukul 09:00 di posyandu begadung', 'jadwal_lansia', '2026-05-22 06:46:41', 1),
+(86, '📝 Jadwal Posyandu Lansia Diperbarui', 'tes sabok - 26/05/2026 pukul 09:00 di begadung', 'jadwal_lansia', '2026-05-22 06:48:11', 1),
+(87, '📅 Jadwal Penimbangan Baru!', 'MBG - 27/05/2026 pukul 08:00 di Posyandu Sedap Malam di Ds. Bagorwetan 1', 'penimbangan', '2026-05-23 21:18:20', 0),
+(88, '📅 Jadwal Posyandu Diperbarui', 'MBG - 27/05/2026 pukul 08:00 di Posyandu Anggrek di Dsn. Padasan', 'jadwal', '2026-05-23 21:18:33', 0),
+(89, '💉 Jadwal Imunisasi Baru!', 'Imunisasi Polio - 29/05/2026 pukul 08:00 di Posyandu Kenanga di Ds. Bagorwetan 2', 'imunisasi', '2026-05-23 21:19:09', 0),
+(90, '📅 Jadwal Posyandu Diperbarui', 'Imunisasi Polio - 29/05/2026 pukul 08:00 di Posyandu Teratai di Dsn. Ngronggo', 'jadwal', '2026-05-23 21:19:27', 0),
+(91, '📅 Jadwal Dibatalkan', 'Imunisasi Polio - 29/05/2026 telah dibatalkan', 'jadwal', '2026-05-23 21:19:31', 0),
+(92, '📅 Jadwal Dibatalkan', 'MBG - 27/05/2026 telah dibatalkan', 'jadwal', '2026-05-23 21:19:39', 0);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `penimbangan`
+-- Table structure for table `personal_access_tokens`
 --
 
-CREATE TABLE `penimbangan` (
-  `id` int(11) NOT NULL,
-  `anak_id` int(11) NOT NULL COMMENT 'FK ke tabel anak',
-  `tanggal_ukur` date NOT NULL COMMENT 'Tanggal penimbangan',
-  `umur_bulan` int(11) NOT NULL COMMENT 'Umur anak saat ditimbang (bulan)',
-  `bb_kg` decimal(5,2) DEFAULT NULL COMMENT 'Berat badan dalam kg',
-  `tb_cm` decimal(5,2) DEFAULT NULL COMMENT 'Tinggi badan dalam cm',
-  `lk_cm` decimal(5,2) DEFAULT NULL COMMENT 'Lingkar kepala dalam cm',
-  `cara_ukur` enum('berbaring','berdiri') DEFAULT 'berbaring' COMMENT 'Cara pengukuran TB',
-  `status_gizi` varchar(100) DEFAULT NULL COMMENT 'Kategori status gizi: Gizi Baik, Gizi Kurang, dll',
-  `zscore_bbu` decimal(5,2) DEFAULT NULL COMMENT 'Z-score BB/U (Berat Badan menurut Umur)',
-  `zscore_tbu` decimal(5,2) DEFAULT NULL COMMENT 'Z-score TB/U (Tinggi Badan menurut Umur)',
-  `zscore_bbtb` decimal(5,2) DEFAULT NULL COMMENT 'Z-score BB/TB (Berat Badan menurut Tinggi Badan)',
-  `status_nt` char(1) DEFAULT NULL COMMENT 'Status Naik/Tidak: N = Naik, T = Tidak Naik',
-  `kbm_gram` int(11) DEFAULT NULL COMMENT 'Kenaikan Berat Minimal (gram) sesuai umur',
-  `kenaikan_bb_gram` int(11) DEFAULT NULL COMMENT 'Kenaikan berat badan aktual (gram) dari bulan lalu',
-  `catatan` text DEFAULT NULL COMMENT 'Catatan tambahan dari bidan/petugas',
-  `user_id` int(11) DEFAULT NULL COMMENT 'ID petugas yang input data',
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Riwayat penimbangan anak untuk grafik KMS';
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `abilities` text DEFAULT NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `personal_access_tokens`
+--
+
+INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
+(63, 'App\\Models\\User', 101, 'orangtua-mobile-token', '64c508e9e5ae86aef4625d1490eff09f5621fa71dea8c9c5db83b915bc07b406', '[\"*\"]', NULL, NULL, '2026-05-14 16:55:40', '2026-05-14 16:55:40'),
+(135, 'App\\Models\\User', 109, 'orangtua-mobile-token', '67f042dec5b84c8df1eabafbe8b03b774179246f9f690c9c886a01db41e2c58d', '[\"*\"]', NULL, NULL, '2026-05-21 20:51:57', '2026-05-21 20:51:57'),
+(154, 'App\\Models\\User', 117, 'orangtua-mobile-token', '529fcd9602a1da169eea8900c926fde541641fb4ae90b4558c3f069cb3104e26', '[\"*\"]', NULL, NULL, '2026-05-22 06:12:18', '2026-05-22 06:12:18'),
+(176, 'App\\Models\\User', 96, 'mobile-token', '516d33ada7c3b9ff48a73649f1a03da3e1cefce44dbed285a55300b33ce79ca6', '[\"*\"]', '2026-05-23 21:54:12', NULL, '2026-05-23 21:54:07', '2026-05-23 21:54:12');
 
 -- --------------------------------------------------------
 
@@ -462,98 +632,31 @@ INSERT INTO `riwayat_pengukuran` (`id`, `anak_id`, `tanggal_ukur`, `umur_hari`, 
 (11, 12, '2025-11-21', 81, 2.66, 5.00, 50.00, 34.50, 'berbaring', 20.00, -4.800, -0.890, 4.150, 4.150, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
 (12, 12, '2025-11-21', 81, 2.66, 4.00, 65.00, 34.50, 'berbaring', 9.47, 2.720, -2.620, -6.640, -6.640, 'Normal', 'Gizi Kurang', 'Gizi Baik', 'Gizi Baik', 'Gizi Kurang', 'BB/U'),
 (13, 12, '2025-11-21', 81, 2.66, 5.00, 68.00, 35.00, 'berbaring', 10.81, 4.220, -0.890, -4.390, -4.390, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(14, 62, '2025-11-21', 170, 5.59, 6.80, 50.00, NULL, 'berbaring', 27.20, -8.280, -1.190, 5.350, 5.350, 'Stunting', 'Beresiko Gizi Kurang', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(17, 65, '2025-11-22', 198, 6.51, 8.50, 71.00, 44.00, 'berbaring', 16.86, 0.880, 0.420, 1.130, 1.130, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
 (18, 66, '2025-11-23', 1008, 33.12, 16.00, 101.00, NULL, 'berdiri', 15.68, 2.070, 1.220, -0.390, -0.390, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (19, 66, '2025-11-23', 1008, 33.12, 16.00, 101.00, 54.00, 'berdiri', 15.68, 2.070, 1.220, -0.390, -0.390, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(20, 67, '2025-11-23', 762, 25.03, 12.30, 90.00, 49.00, 'berdiri', 15.19, 0.480, -0.040, -1.210, -1.210, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(22, 69, '2025-11-24', 1296, 42.58, 20.00, 98.00, 50.00, 'berdiri', 20.82, -0.440, 2.140, 2.810, 2.810, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'BB/TB|IMT/U'),
 (23, 74, '2025-11-24', 1813, 59.56, 20.00, 100.00, 50.00, 'berdiri', 20.00, -1.930, 1.010, 2.420, 2.420, 'Risiko Stunting', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Risiko Stunting', 'TB/U'),
-(25, 76, '2025-11-24', 1696, 55.69, 20.00, 120.00, 47.00, 'berdiri', 13.89, 3.050, 1.230, -0.970, -0.970, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(26, 77, '2025-11-24', 643, 21.13, 14.00, 115.70, 45.00, 'berdiri', 10.46, 11.050, 1.970, -2.570, -2.570, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (27, 74, '2025-11-24', 1448, 47.57, 20.00, 100.00, 50.00, 'berdiri', 20.00, -0.620, 1.760, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'BB/TB|IMT/U'),
-(28, 78, '2025-11-24', 808, 26.53, 20.00, 110.00, 49.00, 'berdiri', 16.53, 6.520, 3.930, 0.630, 0.630, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(31, 81, '2025-11-25', 20, 0.66, 25.00, 60.70, 35.00, 'berdiri', 67.85, 4.310, 16.920, 8.180, 8.180, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(36, 84, '2025-11-26', 724, 23.76, 12.00, 101.70, 46.00, 'berdiri', 11.60, 4.900, -0.080, -3.140, -3.140, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(37, 85, '2025-11-26', 24, 0.79, 9.00, 70.00, 45.00, 'berbaring', 18.37, 8.050, 6.090, 2.120, 2.120, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'BB/TB|IMT/U'),
-(38, 86, '2025-11-26', 936, 30.69, 12.00, 100.00, 45.00, 'berdiri', 12.00, 2.680, -0.560, -3.290, -3.290, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(41, 89, '2025-11-26', 1302, 42.72, 20.00, 110.00, 48.00, 'berdiri', 16.53, 2.680, 2.130, 0.630, 0.630, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(42, 77, '2025-11-26', 645, 21.19, 14.00, 116.40, 45.00, 'berdiri', 10.33, 11.260, 1.960, -2.570, -2.570, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (43, 66, '2025-11-26', 1011, 33.22, 16.00, 60.00, NULL, 'berdiri', 44.44, -9.920, 1.210, 8.220, 8.220, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(44, 96, '2025-11-27', 1240, 40.69, 19.00, 87.00, 45.00, 'berdiri', 25.10, -2.540, 1.850, 4.840, 4.840, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'WHO-2006'),
-(45, 97, '2025-11-27', 175, 5.72, 18.00, 76.00, 42.00, 'berbaring', 31.16, 3.830, 8.010, 6.590, 6.590, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'WHO-2006'),
-(50, 102, '2025-11-27', 719, 23.59, 20.00, 115.70, 49.00, 'berdiri', 14.94, 9.770, 4.190, 1.590, 1.590, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
-(51, 103, '2025-11-27', 262, 8.56, 15.00, 109.70, 49.00, 'berdiri', 12.46, 18.440, 4.840, -1.760, -1.760, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(53, 103, '2025-11-28', 263, 8.64, 13.00, 110.40, 49.00, 'berdiri', 10.67, 18.680, 3.730, -3.430, -3.430, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (60, 66, '2025-11-28', 1013, 33.28, 16.00, 78.00, 48.00, 'berdiri', 26.30, -4.670, 1.200, 4.860, 4.860, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(61, 62, '2025-11-28', 177, 5.82, 8.00, 76.00, 45.00, 'berbaring', 13.85, 3.740, 0.160, -1.590, -1.590, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(62, 77, '2025-11-28', 647, 21.26, 20.00, 117.10, 45.00, 'berdiri', 14.59, 11.450, 4.520, 1.590, 1.590, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
-(63, 103, '2025-11-28', 263, 8.64, 10.00, 111.10, 49.00, 'berdiri', 8.10, 18.990, 1.680, -6.490, -6.490, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(64, 103, '2025-11-28', 263, 8.64, 8.00, 111.10, 50.00, 'berdiri', 6.48, 18.990, -0.130, -9.080, -9.080, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(65, 103, '2025-11-28', 263, 8.64, 13.00, 76.70, 49.00, 'berdiri', 22.10, 3.500, 3.730, 3.990, 3.990, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(67, 96, '2025-11-28', 1241, 40.77, 23.00, 87.00, 45.00, 'berdiri', 30.39, -2.550, 3.160, 6.690, 6.690, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(68, 96, '2025-11-28', 1241, 40.77, 24.00, 87.00, 45.00, 'berdiri', 31.71, -2.550, 3.450, 7.080, 7.080, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(69, 96, '2025-11-28', 1241, 40.77, 23.00, 100.00, 45.00, 'berdiri', 23.00, 0.810, 3.160, 4.250, 4.250, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(70, 103, '2025-11-28', 263, 8.64, 15.00, 111.10, 49.00, 'berdiri', 12.15, 18.990, 4.810, -1.760, -1.760, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(71, 69, '2025-11-28', 1300, 42.71, 17.00, 100.00, 47.00, 'berdiri', 17.00, 0.060, 0.850, 0.540, 0.540, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(72, 97, '2025-11-29', 207, 6.80, 18.00, 76.00, 42.00, 'berbaring', 31.16, 2.980, 7.510, 6.590, 6.590, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(73, 97, '2025-11-29', 207, 6.80, 18.00, 76.00, 42.00, 'berbaring', 31.16, 2.980, 7.510, 6.590, 6.590, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(74, 97, '2025-11-29', 207, 6.80, 20.00, 76.00, 42.00, 'berbaring', 34.63, 2.980, 8.580, 7.250, 7.250, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(75, 97, '2025-11-29', 207, 6.80, 20.00, 76.00, 42.00, 'berbaring', 34.63, 2.980, 8.580, 7.250, 7.250, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(76, 107, '2025-11-30', 1576, 51.76, 12.00, 78.00, 45.00, 'berdiri', 19.72, -6.390, -2.500, 1.720, 1.720, 'Stunting', 'Gizi Kurang', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Stunting', 'WHO-2006'),
-(77, 108, '2025-11-30', 1034, 33.99, 20.00, 105.00, 45.00, 'berdiri', 18.14, 3.050, 2.960, 1.500, 1.500, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
-(78, 109, '2025-11-30', 361, 11.85, 10.00, 65.00, 39.00, 'berbaring', 23.67, -4.760, 0.360, 4.470, 4.470, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'WHO-2006'),
-(79, 109, '2025-11-30', 361, 11.86, 14.00, 73.00, 42.00, 'berbaring', 26.27, -1.380, 3.480, 5.270, 5.270, 'Risiko Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Risiko Stunting', 'TB/U'),
-(80, 109, '2025-12-01', 362, 11.89, 25.00, 65.00, 39.00, 'berbaring', 59.17, -4.770, 9.020, 8.370, 8.370, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(81, 109, '2025-12-01', 362, 11.89, 25.00, 66.00, 39.00, 'berbaring', 57.39, -4.350, 9.020, 8.400, 8.400, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(82, 109, '2025-12-01', 362, 11.89, 25.00, 74.10, 41.00, 'berbaring', 45.53, -0.930, 9.020, 8.490, 8.490, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(83, 110, '2025-12-01', 973, 31.92, 10.00, 68.00, 45.00, 'berdiri', 21.63, -7.460, -2.620, 2.680, 2.680, 'Stunting', 'Gizi Kurang', 'Gizi Lebih', 'Gizi Lebih', 'Stunting', 'WHO-2006'),
-(84, 78, '2025-12-01', 815, 26.78, 20.00, 110.00, 49.00, 'berdiri', 16.53, 6.440, 3.890, 0.630, 0.630, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (86, 74, '2025-12-01', 1455, 47.80, 20.00, 100.00, 50.00, 'berdiri', 20.00, -0.660, 1.740, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'BB/TB|IMT/U'),
-(87, 81, '2025-12-01', 26, 0.85, 25.00, 61.40, 35.00, 'berdiri', 66.31, 4.180, 16.240, 8.220, 8.220, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(88, 69, '2025-12-01', 1303, 42.81, 17.00, 99.30, 47.00, 'berbaring', 17.24, -0.320, 0.840, 0.830, 0.830, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(89, 84, '2025-12-01', 729, 23.95, 12.00, 102.40, 46.00, 'berdiri', 11.44, 5.060, -0.100, -3.270, -3.270, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(94, 110, '2025-12-02', 974, 32.00, 10.00, 68.00, 45.00, 'berdiri', 21.63, -7.470, -2.630, 2.680, 2.680, 'Stunting', 'Gizi Kurang', 'Gizi Lebih', 'Gizi Lebih', 'Stunting', 'TB/U'),
-(95, 115, '2025-12-02', 84, 2.76, 12.00, 76.00, 45.00, 'berbaring', 20.78, 7.170, 5.930, 3.290, 3.290, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'WHO-2006'),
-(96, 110, '2025-12-02', 974, 32.00, 10.00, 68.00, 45.00, 'berdiri', 21.63, -7.470, -2.630, 2.680, 2.680, 'Stunting', 'Gizi Kurang', 'Gizi Lebih', 'Gizi Lebih', 'Stunting', 'TB/U'),
-(97, 109, '2025-12-02', 363, 11.93, 25.00, 65.00, 39.00, 'berbaring', 59.17, -4.790, 9.010, 8.370, 8.370, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(98, 115, '2025-12-02', 84, 2.76, 12.00, 76.00, 45.00, 'berbaring', 20.78, 7.170, 5.930, 3.290, 3.290, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(99, 115, '2025-12-02', 84, 2.76, 9.00, 67.00, 39.00, 'berbaring', 20.05, 2.750, 3.270, 3.070, 3.070, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'BB/TB|IMT/U'),
-(100, 117, '2025-12-03', 1002, 32.85, 20.00, 110.00, 47.00, 'berdiri', 16.53, 5.060, 3.030, 1.050, 1.050, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
-(101, 118, '2025-12-03', 944, 30.95, 20.00, 100.00, 47.00, 'berdiri', 20.00, 2.250, 3.300, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'WHO-2006'),
-(102, 119, '2025-12-03', 1674, 54.95, 20.00, 110.00, 54.00, 'berdiri', 16.53, 1.270, 0.980, 1.050, 1.050, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
 (103, 120, '2025-12-03', 631, 20.69, 12.00, 89.00, 45.00, 'berbaring', 15.15, 1.690, 0.850, 0.080, 0.080, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
 (104, 120, '2025-12-03', 631, 20.73, 15.00, 100.00, 40.00, 'berbaring', 15.00, 5.430, 2.550, 0.160, 0.160, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(105, 121, '2025-12-03', 1752, 57.59, 20.00, 110.00, 45.00, 'berdiri', 16.53, 0.520, 1.120, 0.630, 0.630, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(107, 123, '2025-12-03', 213, 6.95, 12.00, 76.00, 48.00, 'berbaring', 20.78, 3.770, 3.640, 3.600, 3.600, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'WHO-2006'),
-(108, 124, '2025-12-03', 212, 6.92, 12.00, 78.00, 45.00, 'berbaring', 19.72, 3.810, 3.490, 2.780, 2.780, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'WHO-2006'),
-(110, 126, '2025-12-03', 1700, 55.82, 20.00, 100.00, 54.00, 'berdiri', 20.00, -1.570, 1.220, 2.420, 2.420, 'Risiko Stunting', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Risiko Stunting', 'WHO-2006'),
-(111, 121, '2025-12-03', 1752, 57.56, 20.00, 60.00, 45.00, 'berdiri', 55.56, -10.810, 1.120, 10.070, 10.070, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(112, 121, '2025-12-03', 1752, 57.56, 25.00, 60.00, 35.00, 'berdiri', 69.44, -10.810, 2.770, 11.760, 11.760, 'Stunting', 'Normal', 'Obesitas', 'Obesitas', 'Stunting', 'TB/U'),
-(113, 121, '2025-12-03', 1752, 57.56, 20.00, 110.60, 45.00, 'berdiri', 16.35, 0.660, 1.120, 0.530, 0.530, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
-(115, 128, '2025-12-04', 1736, 57.00, 17.00, 104.00, 48.00, 'berdiri', 15.72, -0.290, -0.350, 0.230, 0.230, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(117, 130, '2025-12-04', 1045, 34.33, 20.00, 100.00, 45.00, 'berdiri', 20.00, 1.530, 2.920, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'WHO-2006'),
-(118, 131, '2025-12-04', 285, 9.39, 12.00, 98.70, 45.00, 'berdiri', 12.32, 12.740, 2.910, -2.490, -2.490, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
 (119, 132, '2025-12-04', 1399, 46.00, 20.00, 105.30, 45.00, 'berbaring', 18.04, 0.750, 1.870, 1.570, 1.570, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
 (122, 132, '2025-12-04', 1399, 45.96, 20.00, 105.30, 45.00, 'berdiri', 18.04, 0.940, 1.880, 1.450, 1.450, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
 (123, 132, '2025-12-04', 1399, 45.96, 20.00, 105.30, 45.00, 'berdiri', 18.04, 0.940, 1.880, 1.450, 1.450, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
 (124, 132, '2025-12-04', 1399, 45.96, 20.00, 105.30, 45.00, 'berdiri', 18.04, 0.940, 1.880, 1.450, 1.450, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
-(125, 134, '2025-12-04', 303, 10.00, 15.00, 82.70, 43.00, 'berdiri', 21.93, 5.220, 4.450, 3.950, 3.950, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'WHO-2006'),
 (126, 135, '2025-12-04', 1381, 45.39, 21.00, 108.00, 46.00, 'berdiri', 18.00, 1.710, 2.300, 1.530, 1.530, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'WHO-2006'),
-(127, 136, '2025-12-04', 661, 21.72, 13.00, 98.00, 45.00, 'berbaring', 13.54, 4.340, 1.320, -1.160, -1.160, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(128, 137, '2025-12-04', 975, 32.00, 19.00, 109.00, 45.00, 'berdiri', 15.99, 4.690, 2.760, 0.190, 0.190, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(129, 138, '2025-12-04', 653, 21.46, 16.00, 87.70, 45.00, 'berdiri', 20.80, 0.980, 2.820, 3.410, 3.410, 'Normal', 'Normal', 'Obesitas', 'Obesitas', 'Obesitas', 'WHO-2006'),
-(130, 139, '2025-12-04', 1077, 35.36, 20.00, 100.00, 45.00, 'berdiri', 20.00, 1.330, 2.810, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'WHO-2006'),
-(131, 140, '2025-12-04', 295, 9.72, 12.00, 98.00, 45.00, 'berbaring', 12.49, 10.730, 2.580, -2.290, -2.290, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(132, 141, '2025-12-05', 653, 21.46, 12.00, 105.70, 41.00, 'berdiri', 10.74, 7.210, 0.270, -3.800, -3.800, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(133, 142, '2025-12-08', 949, 31.13, 12.00, 100.00, 45.00, 'berdiri', 12.00, 2.580, -0.610, -3.290, -3.290, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006'),
-(134, 143, '2025-12-08', 1395, 45.85, 20.00, 100.00, 45.00, 'berdiri', 20.00, -0.390, 1.890, 2.420, 2.420, 'Normal', 'Normal', 'Gizi Lebih', 'Gizi Lebih', 'Gizi Lebih', 'WHO-2006'),
 (136, 120, '2025-12-03', 631, 20.73, 15.00, 100.00, 40.00, 'berbaring', 15.00, 5.430, 2.550, 0.160, 0.160, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (137, 120, '2026-04-26', 775, 25.46, 13.00, 87.00, 45.00, 'berbaring', 17.18, -0.340, 0.780, 0.880, 0.880, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'BB/TB|IMT/U'),
 (138, 120, '2026-04-26', 775, 25.46, 13.00, 86.30, 45.00, 'berbaring', 17.46, -0.560, 0.780, 1.060, 1.060, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
 (139, 135, '2025-12-04', 1381, 45.37, 21.00, 108.00, 46.00, 'berdiri', 18.00, 1.710, 2.300, 1.530, 1.530, 'Normal', 'Normal', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'Beresiko Gizi Lebih', 'BB/TB|IMT/U'),
 (140, 135, '2026-04-26', 1524, 50.07, 13.00, 87.00, 46.00, 'berdiri', 17.18, -4.090, -1.770, 0.240, 0.240, 'Stunting', 'Beresiko Gizi Kurang', 'Gizi Baik', 'Gizi Baik', 'Stunting', 'TB/U'),
-(141, 135, '2026-04-26', 1524, 50.07, 13.00, 87.00, 46.00, 'berdiri', 17.18, -4.090, -1.770, 0.240, 0.240, 'Stunting', 'Beresiko Gizi Kurang', 'Gizi Baik', 'Gizi Baik', 'Stunting', 'TB/U');
+(141, 135, '2026-04-26', 1524, 50.07, 13.00, 87.00, 46.00, 'berdiri', 17.18, -4.090, -1.770, 0.240, 0.240, 'Stunting', 'Beresiko Gizi Kurang', 'Gizi Baik', 'Gizi Baik', 'Stunting', 'TB/U'),
+(152, 161, '2026-05-23', 507, 16.66, 8.00, 70.00, 40.30, 'berbaring', 16.33, -4.420, -2.580, -0.630, -0.630, 'Stunting', 'Gizi Kurang', 'Gizi Baik', 'Tidak Dapat Dihitung', 'Stunting', 'WHO-2006'),
+(153, 162, '2026-05-23', 312, 10.25, 9.00, 75.00, 43.00, 'berbaring', 16.00, 1.090, 0.430, -0.340, -0.340, 'Normal', 'Normal', 'Gizi Baik', 'Tidak Dapat Dihitung', 'Gizi Baik', 'WHO-2006'),
+(154, 163, '2026-05-23', 444, 14.59, 10.00, 75.00, 44.00, 'berbaring', 17.78, -1.080, 0.400, 0.930, 0.930, 'Risiko Stunting', 'Normal', 'Gizi Baik', 'Tidak Dapat Dihitung', 'Risiko Stunting', 'WHO-2006'),
+(155, 164, '2026-05-23', 276, 9.07, 6.00, 50.00, 41.00, 'berbaring', 24.00, -10.130, -3.580, -2.470, -2.470, 'Stunting', 'Gizi Kurang', 'Gizi Baik', 'Gizi Baik', 'Stunting', 'WHO-2006'),
+(156, 165, '2026-05-23', 275, 9.03, 10.00, 80.70, 43.00, 'berdiri', 15.36, 4.180, 1.070, -1.510, -1.510, 'Normal', 'Normal', 'Gizi Baik', 'Gizi Baik', 'Gizi Baik', 'WHO-2006');
 
 -- --------------------------------------------------------
 
@@ -569,26 +672,34 @@ CREATE TABLE `users` (
   `email` varchar(100) DEFAULT NULL,
   `no_telp` varchar(15) DEFAULT NULL,
   `nik` varchar(16) DEFAULT NULL,
-  `role` enum('admin','kader','petugas','orangtua') DEFAULT 'orangtua',
+  `role` enum('admin','kader','orangtua','wali_lansia','orangtua_lansia') NOT NULL DEFAULT 'orangtua',
   `profile_image_url` varchar(255) DEFAULT NULL,
   `reset_otp_code` varchar(10) DEFAULT NULL COMMENT 'Kode OTP 6 digit untuk reset password',
   `reset_otp_expires_at` datetime DEFAULT NULL COMMENT 'Waktu kadaluwarsa OTP (biasanya 10 menit dari request)',
-  `fcm_token` varchar(255) DEFAULT NULL
+  `fcm_token` varchar(255) DEFAULT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `email`, `no_telp`, `nik`, `role`, `profile_image_url`, `reset_otp_code`, `reset_otp_expires_at`, `fcm_token`) VALUES
-(1, 'admin', '$2y$10$sOD6L8rHuxi3szm2dabNCey/HzcWvpyVehj2CQaR8AWy6WPuFsyJq', NULL, 'poscarenganjuk@gmail.com', NULL, NULL, 'admin', NULL, '195232', '2025-12-08 08:59:32', NULL),
-(81, 'yuli', '$2y$10$O9aoXfqWUYOmlPXEqVKeLeCRXSs/6lU8721MNpTRGFSaX0pAU7g66', 'yuli', 'aldopann06@gmail.com', '0853350079652', '8512948586378290', 'orangtua', NULL, NULL, NULL, NULL),
-(83, 'ortu_0123456789000987', '$2y$10$3VPONTjTmopr5bGRAGn6Mu8atUq377hJtc4lFAd65IepRYZPqS/Xi', 'Diah', NULL, NULL, '0123456789000987', 'orangtua', NULL, NULL, NULL, NULL),
-(84, 'budi', '$2y$10$gIJjzPpfvX29qfBos37tA.wMZD74c8VnxSPDbnHaJWkfeyU1RuY8q', 'budi', 'budijhshsk', '085434643464(', '9876543123456789', 'orangtua', NULL, NULL, NULL, NULL),
-(85, 'ortu_8598765443456789', '$2y$10$Zv145jm.yqX.G./.iDSWa./KUOCgrwz8T.sJUeuGkhkDIJAKf/3wq', 'bela', NULL, NULL, '8598765443456789', 'orangtua', NULL, NULL, NULL, NULL),
-(96, 'linda12345', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'LINDA AYUNDAA', 'linda@gmail.com', '089501220201', '3518131005050001', 'orangtua', 'https://poscare.pbltifnganjuk.com/uploads/profile_images/96_1777035932.jpg', NULL, NULL, 'fYem_xT0Sx6n2UO5WLff0w:APA91bGNvvsP7hWeo2a3cxUMYQdYk7dWMrS93TX1lYSlqizg4OU3OzCUI9krDyHjGHpeFBTjo_qyJOf8-1k7OUK46ZNT0oE3_2VRRJFABg9He7ANuXFTm-g'),
-(97, 'febri_yugas', '$2y$10$rOuDIHArLYkRLdOLmk.7FOVnXJBoqN9DbDijnOSG9QoG8gNt8O/XO', 'ferbiani nur hasanah', 'febri@gmail.com', '089504020102', '3518131005050004', 'orangtua', NULL, NULL, NULL, 'fYem_xT0Sx6n2UO5WLff0w:APA91bGNvvsP7hWeo2a3cxUMYQdYk7dWMrS93TX1lYSlqizg4OU3OzCUI9krDyHjGHpeFBTjo_qyJOf8-1k7OUK46ZNT0oE3_2VRRJFABg9He7ANuXFTm-g'),
-(98, 'sitiTest', '$2y$10$Je2HMZnN0F1qZQtRDG3e/eYXXa.Z9kTB4tQ3ZhKMEFEjOGERYb/lK', 'Siti Test', 'siti@gmail.com', '081234567890', '3518136505800001', 'orangtua', NULL, NULL, NULL, 'fYem_xT0Sx6n2UO5WLff0w:APA91bGNvvsP7hWeo2a3cxUMYQdYk7dWMrS93TX1lYSlqizg4OU3OzCUI9krDyHjGHpeFBTjo_qyJOf8-1k7OUK46ZNT0oE3_2VRRJFABg9He7ANuXFTm-g');
+INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `email`, `no_telp`, `nik`, `role`, `profile_image_url`, `reset_otp_code`, `reset_otp_expires_at`, `fcm_token`, `email_verified_at`, `remember_token`, `created_at`, `updated_at`) VALUES
+(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'poscarenganjuk@gmail.com', '082141645671', NULL, 'admin', NULL, '920983', '2026-05-19 13:25:17', NULL, NULL, NULL, NULL, '2026-05-21 15:32:35'),
+(96, 'linda12345', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'LINDA AYUNDAAA', 'meizhadva@gmail.com', '089501220277', '3518131005050001', 'orangtua_lansia', 'https://poscare.pbltifnganjuk.com/uploads/profile_images/profile_96_1778498113.jpg', '966374', '2026-05-12 01:59:40', 'e1CRTbOPQ02Dhl52UpCgyp:APA91bHMH6rMP3DPv3E34kr4bfURn5AxFJN5aL3NpASks8dvdDUnCm86KBN3Z-TAhvTkxe_Tww2aEGZ2J_DuXS1zY-S-pWlwj1EHfAf05TYKItbeWKKkFas', NULL, NULL, NULL, '2026-05-23 21:54:08'),
+(99, 'kader_poscare', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Kader Posyandu', 'kader@poscare.id', NULL, NULL, 'kader', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(106, 'elsaaaa', '$2y$10$CS.U9u7aZ5DGQ/oNQ/VNtu85cLkeHeeHa6RcUwlNg36QIZgBQqAE6', 'elsa safira delonge', 'elsasafira@gmail.com', '0861543152', '8126487654715547', 'orangtua', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-15 04:15:46', '2026-05-23 21:54:08'),
+(107, 'kartikaaja', '$2y$10$zZK3zetc6MxKuOv0d553JejVFJHiOcH7j40LxO7dotpehHgafzXbe', 'Kartika Sari', 'kartikasari@gmail.com', '08546434614', '3518780778606155', 'wali_lansia', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-15 04:18:14', '2026-05-23 20:44:57'),
+(112, 'bayu', '$2y$10$gLan7BLEoSnGfHIl0JkRn.uSOOrs62jb9eyt7IUIPetheMBvbUReK', 'Bayuu', 'bayuju@gmail.com', '08214568745', '3518345678765434', 'orangtua_lansia', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-21 21:57:52', '2026-05-22 06:38:01'),
+(115, 'bubub', '$2y$10$w1qwh20oDu0lJxBdELrnWO3ZLNm2NtY1aMPW.fwq8z6IairOIqrkC', 'Supri', 'sayangmu@gmail.com', '0821564785', '3518131005050007', 'orangtua', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-22 05:50:09', '2026-05-22 05:57:35'),
+(116, 'juky', '$2y$10$etiClnkdnqRALAgx6YeyAOMDOnS8ONAD.xMTEjZT0d5JydELaArLq', 'Suarez', 'juky@gmail.com', '082156777942', '3518131005080005', 'wali_lansia', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-22 05:57:25', '2026-05-22 06:18:14'),
+(117, 'Bagongle', '$2y$10$lnkRMpkZmQfgbzvSoXeXW.PpTwLLLLzjrRhhNL1ETkcojOz1sVoyy', 'Bagong', 'Bagongku@gmail.com', '08215677548', '3518507000321459', 'orangtua', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-22 06:12:18', '2026-05-22 06:12:18'),
+(118, 'bagong', '$2y$10$/ZBt.9sRQV4LPC5ACpTmq.gE9viqYjPv2TlLYjSF3qsqtAuxTBBNK', 'Bagong', 'bagongle@gmail.com', '08215678412', '3518136505800022', 'orangtua', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-22 06:17:53', '2026-05-22 06:22:30'),
+(119, 'febrijr', '$2y$10$OTBTzE/ZJyl8oo0v6Gvu6OJLV3xUxDxqI.p7vtVyPu00NkEcMoRHy', 'Febri Amalia', 'febriamalia@gmail.com', '08547123444', '3514131005050007', 'wali_lansia', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-23 20:44:34', '2026-05-23 20:47:14'),
+(120, 'safira123', '$2y$10$ZCs.ENaIKh/LTTga6PUn1eGeHnDe1U5zaC08DluJDR2NA4qBoN96C', 'Elsa Safira', 'elsaindo@gmail.com', '08576432165', '3518236505800004', 'orangtua', NULL, NULL, NULL, NULL, NULL, NULL, '2026-05-23 20:47:05', '2026-05-23 21:04:18');
 
 -- --------------------------------------------------------
 
@@ -716,6 +827,15 @@ ALTER TABLE `edukasi_content`
   ADD KEY `fk_edukasi_content_penulis` (`penulis_id`);
 
 --
+-- Indexes for table `edukasi_lansia`
+--
+ALTER TABLE `edukasi_lansia`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `edukasi_lansia_platform_index` (`platform`),
+  ADD KEY `edukasi_lansia_kategori_index` (`kategori`),
+  ADD KEY `edukasi_lansia_is_active_index` (`is_active`);
+
+--
 -- Indexes for table `imunisasi`
 --
 ALTER TABLE `imunisasi`
@@ -741,11 +861,25 @@ ALTER TABLE `kbm_reference`
   ADD UNIQUE KEY `idx_umur` (`umur_bulan`);
 
 --
--- Indexes for table `laporan`
+-- Indexes for table `kunjungan_lansia`
 --
-ALTER TABLE `laporan`
+ALTER TABLE `kunjungan_lansia`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `created_by` (`created_by`);
+  ADD KEY `kunjungan_lansia_lansia_id_index` (`lansia_id`),
+  ADD KEY `kunjungan_lansia_tanggal_kunjungan_index` (`tanggal_kunjungan`),
+  ADD KEY `kunjungan_lansia_lansia_id_tanggal_kunjungan_index` (`lansia_id`,`tanggal_kunjungan`);
+
+--
+-- Indexes for table `lansia`
+--
+ALTER TABLE `lansia`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `lansia_nik_lansia_unique` (`nik_lansia`),
+  ADD KEY `lansia_nik_lansia_index` (`nik_lansia`),
+  ADD KEY `lansia_nama_lengkap_index` (`nama_lengkap`),
+  ADD KEY `lansia_is_deleted_index` (`is_deleted`),
+  ADD KEY `lansia_status_kesehatan_index` (`status_kesehatan`),
+  ADD KEY `lansia_user_id_index` (`user_id`);
 
 --
 -- Indexes for table `master_vaksin`
@@ -755,18 +889,24 @@ ALTER TABLE `master_vaksin`
   ADD UNIQUE KEY `nama_vaksin` (`nama_vaksin`);
 
 --
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `notifikasi`
 --
 ALTER TABLE `notifikasi`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `penimbangan`
+-- Indexes for table `personal_access_tokens`
 --
-ALTER TABLE `penimbangan`
+ALTER TABLE `personal_access_tokens`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `idx_anak_tanggal` (`anak_id`,`tanggal_ukur`),
-  ADD KEY `idx_tanggal` (`tanggal_ukur`);
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`);
 
 --
 -- Indexes for table `riwayat_pengukuran`
@@ -805,25 +945,31 @@ ALTER TABLE `who_zscore_bbu`
 -- AUTO_INCREMENT for table `anak`
 --
 ALTER TABLE `anak`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=146;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=167;
 
 --
 -- AUTO_INCREMENT for table `edukasi_content`
 --
 ALTER TABLE `edukasi_content`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+
+--
+-- AUTO_INCREMENT for table `edukasi_lansia`
+--
+ALTER TABLE `edukasi_lansia`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `imunisasi`
 --
 ALTER TABLE `imunisasi`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
 
 --
 -- AUTO_INCREMENT for table `jadwal`
 --
 ALTER TABLE `jadwal`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
 
 --
 -- AUTO_INCREMENT for table `kbm_reference`
@@ -832,40 +978,52 @@ ALTER TABLE `kbm_reference`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
 
 --
--- AUTO_INCREMENT for table `laporan`
+-- AUTO_INCREMENT for table `kunjungan_lansia`
 --
-ALTER TABLE `laporan`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `kunjungan_lansia`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=149;
+
+--
+-- AUTO_INCREMENT for table `lansia`
+--
+ALTER TABLE `lansia`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `master_vaksin`
 --
 ALTER TABLE `master_vaksin`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `notifikasi`
 --
 ALTER TABLE `notifikasi`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=93;
 
 --
--- AUTO_INCREMENT for table `penimbangan`
+-- AUTO_INCREMENT for table `personal_access_tokens`
 --
-ALTER TABLE `penimbangan`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
 
 --
 -- AUTO_INCREMENT for table `riwayat_pengukuran`
 --
 ALTER TABLE `riwayat_pengukuran`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=142;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=160;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=99;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT for table `who_zscore_bbu`
@@ -912,16 +1070,10 @@ ALTER TABLE `jadwal`
   ADD CONSTRAINT `fk_jadwal_created_by_final` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
 
 --
--- Constraints for table `laporan`
+-- Constraints for table `kunjungan_lansia`
 --
-ALTER TABLE `laporan`
-  ADD CONSTRAINT `fk_laporan_created_by_final` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
-
---
--- Constraints for table `penimbangan`
---
-ALTER TABLE `penimbangan`
-  ADD CONSTRAINT `fk_penimbangan_anak` FOREIGN KEY (`anak_id`) REFERENCES `anak` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `kunjungan_lansia`
+  ADD CONSTRAINT `kunjungan_lansia_lansia_id_foreign` FOREIGN KEY (`lansia_id`) REFERENCES `lansia` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `riwayat_pengukuran`

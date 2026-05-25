@@ -169,7 +169,7 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>Platform <span style="color:red">*</span></label>
-                    <select id="platform" onchange="onPlatformChange()" required>
+                    <select id="platform" onchange="onPlatformChange()" required oninvalid="this.setCustomValidity('Platform wajib dipilih')" oninput="this.setCustomValidity('')">
                         <option value="">-- Pilih Platform --</option>
                         <option value="youtube">YouTube</option>
                         <option value="tiktok">TikTok</option>
@@ -180,7 +180,7 @@
                 </div>
                 <div class="form-group">
                     <label>Kategori <span style="color:red">*</span></label>
-                    <select id="category" required>
+                    <select id="category" required oninvalid="this.setCustomValidity('Kategori wajib dipilih')" oninput="this.setCustomValidity('')">
                         <option value="">Pilih Kategori...</option>
                         <option value="kesehatan-lansia">Kesehatan Lansia</option>
                         <option value="pola-hidup-sehat">Pola Hidup Sehat</option>
@@ -193,14 +193,15 @@
 
             <div class="form-group">
                 <label>Tautan Konten <span style="color:red">*</span></label>
-                <input type="url" id="url" placeholder="https://..." required>
+                <input type="url" id="url" placeholder="https://..." required onblur="checkUrlPlatform()" oninvalid="this.setCustomValidity('Tautan konten wajib diisi')" oninput="this.setCustomValidity('')">
                 <div id="platformHint" class="platform-hint" style="display:none;"></div>
+                <div id="urlError" style="display:none;color:#EF4444;font-size:12px;margin-top:4px;"></div>
             </div>
 
             <div class="form-group">
                 <label>Judul Konten <span style="color:red">*</span></label>
                 <div style="display:flex;gap:8px;">
-                    <input type="text" id="title" placeholder="Judul konten edukasi" required style="flex:1;">
+                    <input type="text" id="title" placeholder="Judul konten edukasi" required style="flex:1;" oninvalid="this.setCustomValidity('Judul konten wajib diisi')" oninput="this.setCustomValidity('')">
                     <button type="button" class="btn btn-outline btn-sm" id="btnFetch" onclick="fetchInfo()">
                         <i class="fas fa-magic"></i> Auto-fetch
                     </button>
@@ -233,6 +234,23 @@
     </div>
 </div>
 @endif
+
+{{-- MODAL KONFIRMASI HAPUS --}}
+<div class="modal-overlay" id="modalHapusEdukasi" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:20px;padding:28px;width:90%;max-width:420px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+        <div style="margin-bottom:20px;">
+            <div style="width:60px;height:60px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <i class="fas fa-trash-alt" style="font-size:24px;color:#EF4444;"></i>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;color:#1E293B;margin-bottom:8px;">Hapus Konten Edukasi?</h3>
+            <p style="font-size:14px;color:#64748B;">Data konten edukasi akan dihapus secara permanen. Lanjutkan?</p>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <button id="btnKonfirmasiHapusEdukasi" onclick="doHapusEdukasi()" style="padding:10px 20px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:#EF4444;color:#fff;display:inline-flex;align-items:center;gap:6px;"><i class="fas fa-trash"></i> Ya, Hapus</button>
+            <button onclick="document.getElementById('modalHapusEdukasi').style.display='none'" style="padding:10px 20px;border:2px solid #10B981;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#10B981;">Batal</button>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')
@@ -278,6 +296,7 @@ function onPlatformChange() {
     const platform = document.getElementById('platform').value;
     const urlInput = document.getElementById('url');
     const hint     = document.getElementById('platformHint');
+    const errEl    = document.getElementById('urlError');
     const cfg      = PLATFORM_CONFIG[platform];
     const hintCfg  = PLATFORM_HINTS[platform];
 
@@ -291,12 +310,58 @@ function onPlatformChange() {
     } else {
         hint.style.display = 'none';
     }
+    // Reset error URL saat platform berubah
+    if (errEl) errEl.style.display = 'none';
+    urlInput.style.borderColor = '';
+    // Re-validasi jika URL sudah diisi
+    if (urlInput.value.trim()) checkUrlPlatform();
 }
 
 // ── Format tanggal ─────────────────────────────────────────
 function formatDate(d) {
     if (!d) return '';
     return new Date(d).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+}
+
+// ── Validasi URL sesuai platform ──────────────────────────
+function validateUrlPlatform(platform, url) {
+    if (!url || !platform) return { valid: false, msg: 'Platform dan URL wajib diisi.' };
+    const patterns = {
+        youtube:   { re: /(?:youtube\.com|youtu\.be)/i, name: 'YouTube' },
+        tiktok:    { re: /tiktok\.com/i,                name: 'TikTok' },
+        facebook:  { re: /facebook\.com|fb\.watch/i,    name: 'Facebook' },
+        instagram: { re: /instagram\.com/i,             name: 'Instagram' },
+    };
+    // Artikel: URL tidak boleh dari platform video/sosmed
+    if (platform === 'article') {
+        const socialRe = /youtube\.com|youtu\.be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com/i;
+        if (socialRe.test(url)) {
+            return { valid: false, msg: 'Platform "Artikel" tidak boleh menggunakan link YouTube, TikTok, Facebook, atau Instagram. Gunakan URL artikel/website.' };
+        }
+        return { valid: true };
+    }
+    const cfg = patterns[platform];
+    if (cfg && !cfg.re.test(url)) {
+        return { valid: false, msg: `URL tidak sesuai platform ${cfg.name}. Pastikan link berasal dari ${cfg.name}.` };
+    }
+    return { valid: true };
+}
+
+function checkUrlPlatform() {
+    const platform = document.getElementById('platform').value;
+    const url      = document.getElementById('url').value.trim();
+    const errEl    = document.getElementById('urlError');
+    const urlInput = document.getElementById('url');
+    if (!platform || !url) { errEl.style.display = 'none'; return; }
+    const check = validateUrlPlatform(platform, url);
+    if (!check.valid) {
+        errEl.textContent    = '⚠ ' + check.msg;
+        errEl.style.display  = 'block';
+        urlInput.style.borderColor = '#EF4444';
+    } else {
+        errEl.style.display  = 'none';
+        urlInput.style.borderColor = '#10B981';
+    }
 }
 
 // ── Build card konten ──────────────────────────────────────
@@ -452,7 +517,18 @@ async function fetchInfo() {
 // ── Submit tambah konten ───────────────────────────────────
 async function submitEdukasi(e) {
     e.preventDefault();
-    const btn = document.getElementById('btnSubmit');
+    const btn      = document.getElementById('btnSubmit');
+    const platform = document.getElementById('platform').value;
+    const url      = document.getElementById('url').value.trim();
+
+    // Validasi URL vs platform sebelum kirim
+    const check = validateUrlPlatform(platform, url);
+    if (!check.valid) {
+        toast(check.msg, 'error');
+        document.getElementById('url').focus();
+        return;
+    }
+
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
 
     const body = {
@@ -504,6 +580,14 @@ async function editKonten(id) {
         btn.innerHTML = '<i class="fas fa-save"></i> Simpan Perubahan';
         btn.onclick = async (e) => {
             e.preventDefault();
+            const platform = document.getElementById('platform').value;
+            const url      = document.getElementById('url').value.trim();
+            const check    = validateUrlPlatform(platform, url);
+            if (!check.valid) {
+                toast(check.msg, 'error');
+                document.getElementById('url').focus();
+                return;
+            }
             btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             try {
                 const r = await fetch(`/lansia/web/edukasi/${id}`, {
@@ -533,10 +617,20 @@ async function editKonten(id) {
 }
 
 // ── Hapus konten ───────────────────────────────────────────
+let hapusEdukasiId = null;
+
 async function hapusKonten(id, nama) {
-    if (!confirm(`Hapus konten "${nama}"?`)) return;
+    hapusEdukasiId = id;
+    document.getElementById('modalHapusEdukasi').style.display = 'flex';
+}
+
+async function doHapusEdukasi() {
+    if (!hapusEdukasiId) return;
+    const btn = document.getElementById('btnKonfirmasiHapusEdukasi');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
     try {
-        const res  = await fetch(`/lansia/web/edukasi/${id}`, {
+        const res  = await fetch(`/lansia/web/edukasi/${hapusEdukasiId}`, {
             method: 'DELETE',
             headers: { 'X-CSRF-TOKEN': CSRF_TOKEN, 'Accept': 'application/json' },
             credentials: 'same-origin'
@@ -544,10 +638,16 @@ async function hapusKonten(id, nama) {
         const data = await res.json();
         if (data.success) {
             toast('Konten berhasil dihapus!', 'success');
+            document.getElementById('modalHapusEdukasi').style.display = 'none';
             loadKontenList();
             loadEdukasi();
         } else { toast(data.message || 'Gagal menghapus', 'error'); }
     } catch (e) { toast('Koneksi gagal', 'error'); }
+    finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-trash"></i> Ya, Hapus';
+        hapusEdukasiId = null;
+    }
 }
 
 function resetForm() {

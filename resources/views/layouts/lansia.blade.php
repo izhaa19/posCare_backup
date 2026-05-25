@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Cegah browser cache halaman dalam aplikasi --}}
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
 
     <link rel="icon" type="image/png" href="{{ asset('images/poscare-logo.png') }}">
     <title>@yield('title', 'PosCare Lansia') - PosCare</title>
@@ -234,6 +238,65 @@
     </style>
 
     @yield('styles')
+
+    <script>
+        // ── HISTORY GUARD: Lansia Dashboard ──────────────────────────────
+        (function() {
+            var LANSIA_DASHBOARD = '{{ route("lansia.dashboard") }}';
+            var LANDING = '{{ route("landing") }}';
+
+            var navEntry = performance.getEntriesByType('navigation')[0];
+            var isBackForward = navEntry && navEntry.type === 'back_forward';
+
+            // Jika halaman ini muncul via back/forward setelah logout → ke landing
+            if (isBackForward && sessionStorage.getItem('poscare_just_logged_out') === '1') {
+                window.location.replace(LANDING);
+                return;
+            }
+
+            // Tandai zona aktif = lansia
+            sessionStorage.setItem('poscare_zona', 'lansia');
+            sessionStorage.setItem('poscare_logged_in', 'lansia');
+            // Hapus flag logout karena user sudah masuk dashboard
+            sessionStorage.removeItem('poscare_just_logged_out');
+
+            // Push 10 entry buffer
+            for (var i = 0; i < 10; i++) {
+                history.pushState({ app: 'lansia', i: i }, '', window.location.href);
+            }
+
+            window.addEventListener('popstate', function(e) {
+                if (_lansiaNavigating) {
+                    _lansiaNavigating = false;
+                    return;
+                }
+
+                // Jika URL berubah ke non-lansia → redirect paksa kembali ke lansia
+                if (!window.location.pathname.startsWith('/lansia')) {
+                    window.location.replace(LANSIA_DASHBOARD);
+                    return;
+                }
+
+                // Masih di zona lansia → isi ulang buffer
+                for (var i = 0; i < 10; i++) {
+                    history.pushState({ app: 'lansia', i: i }, '', window.location.href);
+                }
+            });
+        })();
+
+        var _lansiaNavigating = false;
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest('a');
+            if (a && a.href && !a.href.startsWith('javascript')) {
+                if (a.href.includes('/lansia')) {
+                    _lansiaNavigating = true;
+                }
+                if (!a.href.includes('/lansia') && !a.href.includes('logout')) {
+                    sessionStorage.setItem('poscare_zona', 'balita');
+                }
+            }
+        });
+    </script>
 </head>
 <body>
 

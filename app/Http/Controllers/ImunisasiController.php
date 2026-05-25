@@ -12,19 +12,13 @@ use Illuminate\Support\Facades\DB;
 
 class ImunisasiController extends Controller
 {
-    // =============================================
-    // HALAMAN IMUNISASI
-    // Menggantikan: pages/imunisasi.php
-    // =============================================
+    // Menampilkan halaman imunisasi
     public function index()
     {
         return view('imunisasi.index');
     }
 
-    // =============================================
-    // API: List Imunisasi (pivot per vaksin)
-    // Menggantikan: api_web/immunization_list.php
-    // =============================================
+    // Mengambil daftar imunisasi dalam format pivot per vaksin, dikirim sebagai JSON ke tabel frontend
     public function list(Request $request)
     {
         $user   = Auth::user();
@@ -44,7 +38,7 @@ class ImunisasiController extends Controller
             $query->where('nama_anak', 'like', "%{$search}%");
         }
 
-        $children = $query->orderBy('nama_anak')->get();
+        $children = $query->orderBy('id', 'desc')->get();
 
         // Build pivot data (sama seperti immunization_list.php lama)
         $data = $children->map(function ($anak) use ($vaccines) {
@@ -81,10 +75,7 @@ class ImunisasiController extends Controller
         ]);
     }
 
-    // =============================================
-    // TANDAI IMUNISASI SUDAH DILAKUKAN
-    // Menggantikan: api_web/save_jadwal_imunisasi.php
-    // =============================================
+    // Tandai imunisasi sudah dilakukan untuk anak tertentu pada tanggal tertentu
     public function tandai(Request $request)
     {
         $request->validate([
@@ -119,10 +110,7 @@ class ImunisasiController extends Controller
         ]);
     }
 
-    // =============================================
-    // UNDO IMUNISASI
-    // Menggantikan: api_web/immunization_undo.php
-    // =============================================
+    // Batalkan imunisasi yang sudah dicatat, hapus data dari database
     public function undo(Request $request)
     {
         $request->validate([

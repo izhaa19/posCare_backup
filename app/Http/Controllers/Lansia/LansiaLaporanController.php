@@ -14,12 +14,84 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class LansiaLaporanController extends Controller
 {
+    // Menampilkan halaman laporan lansia
     public function index()
     {
         return view('lansia.laporan.index');
     }
 
-    // ── API: Statistik ringkas ─────────────────────────────────
+    // Mengambil data kunjungan lansia per bulan/tahun, dikirim sebagai JSON untuk tabel laporan
+    public function list(Request $request)
+    {
+        $bulan = $request->get('bulan', date('m'));
+        $tahun = $request->get('tahun', date('Y'));
+
+        $kunjungan = KunjunganLansia::with('lansia')
+            ->whereMonth('tanggal_kunjungan', $bulan)
+            ->whereYear('tanggal_kunjungan', $tahun)
+            ->orderBy('tanggal_kunjungan')
+            ->get()
+            ->map(function ($k) {
+                $l = $k->lansia;
+
+                $obatArr    = $k->obat_diberikan    ?? [];
+                $vitaminArr = $k->vitamin_diberikan ?? [];
+
+                $labelTensi = [
+                    'normal'        => 'Normal',
+                    'prehipertensi' => 'Prehipertensi',
+                    'hipertensi1'   => 'Hipertensi I',
+                    'hipertensi2'   => 'Hipertensi II',
+                ];
+                $labelGula = [
+                    'rendah'        => 'Rendah',
+                    'normal'        => 'Normal',
+                    'tinggi'        => 'Tinggi',
+                    'sangat_tinggi' => 'Sangat Tinggi',
+                ];
+                $labelKolesterol = [
+                    'normal' => 'Normal',
+                    'batas'  => 'Batas',
+                    'tinggi' => 'Tinggi',
+                ];
+                $labelAsamUrat = [
+                    'normal' => 'Normal',
+                    'tinggi' => 'Tinggi',
+                ];
+
+                return [
+                    'id'                => $k->id,
+                    'nama_lengkap'      => $l?->nama_lengkap ?? '-',
+                    'nik_lansia'        => $l?->nik_lansia ?? '-',
+                    'jenis_kelamin'     => $l?->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
+                    'usia'              => $l ? ($l->umur . ' tahun') : '-',
+                    'tanggal_kunjungan' => $k->tanggal_kunjungan?->format('d/m/Y') ?? '-',
+                    'berat_badan'       => $k->berat_badan ?? '-',
+                    'tinggi_badan'      => $k->tinggi_badan ?? '-',
+                    'tekanan_darah'     => $k->tekanan_darah ?? '-',
+                    'status_tensi'      => $labelTensi[$k->status_tensi] ?? '-',
+                    'gula_darah'        => $k->gula_darah ?? '-',
+                    'status_gula'       => $labelGula[$k->status_gula] ?? '-',
+                    'kolesterol'        => $k->kolesterol ?? '-',
+                    'status_kolesterol' => $labelKolesterol[$k->status_kolesterol] ?? '-',
+                    'asam_urat'         => $k->asam_urat ?? '-',
+                    'status_asam_urat'  => $labelAsamUrat[$k->status_asam_urat] ?? '-',
+                    'ada_keluhan'       => $k->ada_keluhan ? 'Ya' : 'Tidak',
+                    'keluhan'           => $k->keluhan ?: '-',
+                    'obat_diberikan'    => !empty($obatArr) ? implode(', ', array_filter($obatArr)) : '-',
+                    'vitamin_diberikan' => !empty($vitaminArr) ? implode(', ', array_filter($vitaminArr)) : '-',
+                    'catatan_bidan'     => $k->catatan_bidan ?: '-',
+                ];
+            });
+
+        return response()->json([
+            'success' => true,
+            'data'    => $kunjungan,
+            'total'   => $kunjungan->count(),
+        ]);
+    }
+
+    // Mengambil statistik ringkas lansia (total, jenis kelamin, rata-rata usia)
     public function stats()
     {
         $totalLansia    = Lansia::aktif()->count();
@@ -38,7 +110,7 @@ class LansiaLaporanController extends Controller
         ]);
     }
 
-    // ── Export Excel: 12 sheet per bulan ──────────────────────
+    // Export laporan kunjungan lansia ke Excel dengan 12 sheet per bulan dalam setahun
     public function exportExcel(Request $request)
     {
         $tahun = $request->get('tahun', date('Y'));
@@ -91,7 +163,7 @@ class LansiaLaporanController extends Controller
             $sheet = $spreadsheet->createSheet();
             $sheet->setTitle($nama);
 
-            // ── Judul sheet ──────────────────────────────────
+            // Judul sheet
             $lastCol = 'U'; // kolom terakhir (21 kolom)
             $sheet->setCellValue('A1', "LAPORAN KUNJUNGAN LANSIA - {$nama} {$tahun}");
             $sheet->mergeCells("A1:{$lastCol}1");
@@ -109,7 +181,7 @@ class LansiaLaporanController extends Controller
                 'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
             ]);
 
-            // ── Header kolom ─────────────────────────────────
+            // Header kolom
             $col = 'A';
             foreach ($headers as $h) {
                 $sheet->setCellValue($col . '3', $h);
@@ -123,7 +195,7 @@ class LansiaLaporanController extends Controller
             ]);
             $sheet->getRowDimension(3)->setRowHeight(22);
 
-            // ── Data kunjungan bulan ini ──────────────────────
+            // Data kunjungan bulan ini
             $kunjungan = KunjunganLansia::with('lansia')
                 ->whereMonth('tanggal_kunjungan', $bulan)
                 ->whereYear('tanggal_kunjungan', $tahun)
@@ -144,12 +216,23 @@ class LansiaLaporanController extends Controller
                 $no  = 1;
                 foreach ($kunjungan as $k) {
                     $l = $k->lansia;
-                    $obat    = is_array($k->obat_diberikan)    ? implode(', ', $k->obat_diberikan)    : ($k->obat_diberikan    ?: '-');
-                    $vitamin = is_array($k->vitamin_diberikan) ? implode(', ', $k->vitamin_diberikan) : ($k->vitamin_diberikan ?: '-');
+
+                    // Obat & vitamin — cast array, handle null/empty
+                    $obatArr    = $k->obat_diberikan    ?? [];
+                    $vitaminArr = $k->vitamin_diberikan ?? [];
+                    $obat    = !empty($obatArr)    ? implode(', ', array_filter($obatArr))    : '-';
+                    $vitamin = !empty($vitaminArr) ? implode(', ', array_filter($vitaminArr)) : '-';
 
                     $sheet->setCellValue('A' . $row, $no++);
                     $sheet->setCellValue('B' . $row, $l?->nama_lengkap ?: '-');
-                    $sheet->setCellValue('C' . $row, $l?->nik_lansia   ?: '-');
+
+                    // NIK — set sebagai string agar tidak jadi scientific notation
+                    $sheet->setCellValueExplicit(
+                        'C' . $row,
+                        $l?->nik_lansia ?: '-',
+                        \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING
+                    );
+
                     $sheet->setCellValue('D' . $row, $l?->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan');
                     $sheet->setCellValue('E' . $row, $l ? ($l->umur . ' tahun') : '-');
                     $sheet->setCellValue('F' . $row, $k->tanggal_kunjungan?->format('d/m/Y') ?: '-');

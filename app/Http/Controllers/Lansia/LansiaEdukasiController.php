@@ -24,12 +24,13 @@ class LansiaEdukasiController extends Controller
         'Artikel'   => 'Artikel',
     ];
 
+    // Menampilkan halaman edukasi lansia
     public function index()
     {
         return view('lansia.edukasi.index');
     }
 
-    // ── API: List konten ───────────────────────────────────────
+    // Mengambil daftar konten edukasi lansia, bisa filter berdasarkan platform dan kategori
     public function list(Request $request)
     {
         $query = EdukasiLansia::aktif();
@@ -47,14 +48,14 @@ class LansiaEdukasiController extends Controller
         return response()->json(['success' => true, 'data' => $data]);
     }
 
-    // ── API: Show single ───────────────────────────────────────
+    // Lihat detail satu konten edukasi lansia
     public function show($id)
     {
         $item = EdukasiLansia::findOrFail($id);
         return response()->json(['success' => true, 'data' => $this->formatItem($item)]);
     }
 
-    // ── API: Store ─────────────────────────────────────────────
+    // Simpan konten edukasi lansia baru, auto-fetch title dan thumbnail dari URL
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -106,7 +107,7 @@ class LansiaEdukasiController extends Controller
         ], 201);
     }
 
-    // ── API: Update ────────────────────────────────────────────
+    // Edit konten edukasi lansia yang sudah ada
     public function update(Request $request, $id)
     {
         $item = EdukasiLansia::findOrFail($id);
@@ -146,7 +147,7 @@ class LansiaEdukasiController extends Controller
         return response()->json(['success' => true, 'message' => 'Konten berhasil diperbarui!', 'data' => $this->formatItem($item->fresh())]);
     }
 
-    // ── API: Delete ────────────────────────────────────────────
+    // Hapus konten edukasi lansia dari database
     public function destroy($id)
     {
         $item = EdukasiLansia::findOrFail($id);
@@ -154,7 +155,7 @@ class LansiaEdukasiController extends Controller
         return response()->json(['success' => true, 'message' => 'Konten berhasil dihapus!']);
     }
 
-    // ── API: Fetch info (auto-fill title & thumbnail) ──────────
+    // Ambil info title dan thumbnail dari URL secara otomatis untuk auto-fill form
     public function fetchInfo(Request $request)
     {
         $request->validate([
@@ -176,7 +177,7 @@ class LansiaEdukasiController extends Controller
         return response()->json(['success' => true, 'data' => $info]);
     }
 
-    // ── Helper: format item untuk response ────────────────────
+    // Format data edukasi untuk response JSON
     private function formatItem(EdukasiLansia $e): array
     {
         return [
@@ -195,7 +196,7 @@ class LansiaEdukasiController extends Controller
         ];
     }
 
-    // ── Helper: normalisasi kategori ──────────────────────────
+    // Normalisasi kategori dari slug ke format tampilan
     private function normalizeKategori(string $raw): string
     {
         $map = [
@@ -210,7 +211,7 @@ class LansiaEdukasiController extends Controller
         return $map[strtolower($raw)] ?? ($raw ?: 'Kesehatan Lansia');
     }
 
-    // ── Helper: fetch title & thumbnail dari URL ──────────────
+    // Ambil info konten (title dan thumbnail) berdasarkan platform
     private function fetchContentInfo(string $platform, string $url): array
     {
         return match ($platform) {

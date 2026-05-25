@@ -5,12 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Model Kunjungan Lansia - History Pemeriksaan Kesehatan
- * 
- * Menyimpan history semua kunjungan dan pemeriksaan kesehatan lansia.
- * Setiap kunjungan = 1 baris baru (tidak update, tapi insert).
- */
+// Model KunjunganLansia - menyimpan history pemeriksaan kesehatan lansia per kunjungan
 class KunjunganLansia extends Model
 {
     protected $table = 'kunjungan_lansia';
@@ -56,50 +51,32 @@ class KunjunganLansia extends Model
         'vitamin_diberikan' => 'array',
     ];
 
-    // ============================================================
-    // RELASI
-    // ============================================================
-
-    /**
-     * Relasi ke Lansia
-     */
+    // Relasi ke tabel lansia, kunjungan ini milik satu lansia
     public function lansia(): BelongsTo
     {
         return $this->belongsTo(Lansia::class, 'lansia_id');
     }
 
-    /**
-     * Relasi ke User (kader yang menginput)
-     */
+    // Relasi ke user (kader yang menginput kunjungan)
     public function pencatat(): BelongsTo
     {
         return $this->belongsTo(User::class, 'dicatat_oleh');
     }
 
-    // ============================================================
-    // SCOPES
-    // ============================================================
-
-    /**
-     * Scope untuk kunjungan bulan ini
-     */
+    // Scope untuk filter kunjungan bulan ini saja
     public function scopeBulanIni($query)
     {
         return $query->whereMonth('tanggal_kunjungan', now()->month)
             ->whereYear('tanggal_kunjungan', now()->year);
     }
 
-    /**
-     * Scope untuk kunjungan dalam rentang tanggal
-     */
+    // Scope untuk filter kunjungan dalam rentang tanggal tertentu
     public function scopeBetweenDates($query, $startDate, $endDate)
     {
         return $query->whereBetween('tanggal_kunjungan', [$startDate, $endDate]);
     }
 
-    /**
-     * Scope untuk kunjungan dengan kondisi tidak normal
-     */
+    // Scope untuk filter kunjungan dengan kondisi kesehatan tidak normal
     public function scopeTidakNormal($query)
     {
         return $query->where(function ($q) {
@@ -110,18 +87,7 @@ class KunjunganLansia extends Model
         });
     }
 
-    // ============================================================
-    // STATIC METHODS - KALKULASI STATUS
-    // ============================================================
-
-    /**
-     * Hitung status tensi berdasarkan nilai sistolik/diastolik
-     * 
-     * Normal: < 120/80
-     * Prehipertensi: 120-139/80-89
-     * Hipertensi 1: 140-159/90-99
-     * Hipertensi 2: >= 160/100
-     */
+    // Hitung status tekanan darah berdasarkan nilai sistolik/diastolik
     public static function hitungStatusTensi(?string $tekananDarah): ?string
     {
         if (!$tekananDarah) return null;
@@ -139,14 +105,7 @@ class KunjunganLansia extends Model
         return 'normal';
     }
 
-    /**
-     * Hitung status gula darah (sewaktu)
-     * 
-     * Rendah: < 70
-     * Normal: 70-139
-     * Tinggi: 140-199
-     * Sangat Tinggi: >= 200
-     */
+    // Hitung status gula darah sewaktu berdasarkan nilainya
     public static function hitungStatusGula(?float $gula): ?string
     {
         if ($gula === null) return null;
@@ -158,13 +117,7 @@ class KunjunganLansia extends Model
         return 'sangat_tinggi';
     }
 
-    /**
-     * Hitung status kolesterol
-     * 
-     * Normal: < 200
-     * Batas: 200-239
-     * Tinggi: >= 240
-     */
+    // Hitung status kolesterol berdasarkan nilainya
     public static function hitungStatusKolesterol(?float $kolesterol): ?string
     {
         if ($kolesterol === null) return null;
@@ -175,13 +128,7 @@ class KunjunganLansia extends Model
         return 'tinggi';
     }
 
-    /**
-     * Hitung status asam urat
-     * 
-     * Normal Laki-laki: <= 7.0
-     * Normal Perempuan: <= 6.0
-     * Tinggi: di atas batas normal
-     */
+    // Hitung status asam urat berdasarkan nilai dan jenis kelamin
     public static function hitungStatusAsamUrat(?float $asamUrat, string $jenisKelamin = 'L'): ?string
     {
         if ($asamUrat === null) return null;
@@ -191,13 +138,7 @@ class KunjunganLansia extends Model
         return $asamUrat <= $batas ? 'normal' : 'tinggi';
     }
 
-    // ============================================================
-    // ACCESSORS
-    // ============================================================
-
-    /**
-     * Accessor untuk BMI
-     */
+    // Hitung BMI dari berat dan tinggi badan pada kunjungan ini
     public function getBmiAttribute(): ?float
     {
         if (!$this->berat_badan || !$this->tinggi_badan) {
@@ -208,45 +149,31 @@ class KunjunganLansia extends Model
         return round($this->berat_badan / ($tinggiMeter ** 2), 2);
     }
 
-    /**
-     * Accessor untuk label status tensi
-     */
+    // Ambil label dan warna untuk status tekanan darah
     public function getLabelStatusTensiAttribute(): array
     {
         return $this->getLabelStatus('status_tensi', $this->status_tensi);
     }
 
-    /**
-     * Accessor untuk label status gula
-     */
+    // Ambil label dan warna untuk status gula darah
     public function getLabelStatusGulaAttribute(): array
     {
         return $this->getLabelStatus('status_gula', $this->status_gula);
     }
 
-    /**
-     * Accessor untuk label status kolesterol
-     */
+    // Ambil label dan warna untuk status kolesterol
     public function getLabelStatusKolesterolAttribute(): array
     {
         return $this->getLabelStatus('status_kolesterol', $this->status_kolesterol);
     }
 
-    /**
-     * Accessor untuk label status asam urat
-     */
+    // Ambil label dan warna untuk status asam urat
     public function getLabelStatusAsamUratAttribute(): array
     {
         return $this->getLabelStatus('status_asam_urat', $this->status_asam_urat);
     }
 
-    // ============================================================
-    // HELPER METHODS
-    // ============================================================
-
-    /**
-     * Get label dan warna untuk status
-     */
+    // Helper untuk mendapatkan label dan warna berdasarkan status
     private function getLabelStatus(string $field, ?string $status): array
     {
         if (!$status) {
@@ -280,9 +207,7 @@ class KunjunganLansia extends Model
         return $map[$field][$status] ?? ['label' => '-', 'color' => '#9CA3AF', 'bg' => '#F3F4F6'];
     }
 
-    /**
-     * Cek apakah kunjungan ini menunjukkan kondisi tidak normal
-     */
+    // Cek apakah kunjungan ini menunjukkan kondisi kesehatan tidak normal
     public function isTidakNormal(): bool
     {
         return in_array($this->status_tensi, ['hipertensi1', 'hipertensi2'])
@@ -291,9 +216,7 @@ class KunjunganLansia extends Model
             || $this->status_asam_urat === 'tinggi';
     }
 
-    /**
-     * Get daftar kondisi tidak normal
-     */
+    // Ambil daftar kondisi tidak normal pada kunjungan ini
     public function getKondisiTidakNormal(): array
     {
         $kondisi = [];

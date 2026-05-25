@@ -6,7 +6,9 @@ use App\Http\Requests\Anak\StoreAnakRequest;
 use App\Http\Requests\Anak\StoreRegistrasiRequest;
 use App\Http\Requests\Anak\UpdateAnakRequest;
 use App\Models\Anak;
+use App\Models\RiwayatPengukuran;
 use App\Models\User;
+use App\Services\WhoService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,18 +16,13 @@ use Illuminate\Support\Facades\DB;
 
 class AnakController extends Controller
 {
-    // =============================================
-    // INDEX - List Data Anak
-    // Menggantikan: pages/data-anak.php + api_web/children_list.php
-    // =============================================
+    // Menampilkan halaman utama data anak, nanti data ditarik dari method list() lewat JavaScript
     public function index()
     {
         return view('anak.index');
     }
 
-    // =============================================
-    // API: List Data Anak (JSON)
-    // =============================================
+    // Mengambil daftar semua data anak dari database, dikirim ke frontend sebagai JSON untuk ditampilkan di tabel
     public function list(Request $request)
     {
         $user   = $request->user();
@@ -58,7 +55,7 @@ class AnakController extends Controller
 
         $children = $query->orderBy('id', 'desc')->limit($limit)->get();
 
-        // Format data sama seperti children_list.php lama
+        // Format data anak untuk ditampilkan di tabel frontend
         $data = $children->map(function ($anak) {
             $umurBulan = Carbon::parse($anak->tanggal_lahir)->diffInMonths(now());
             $tahun     = floor($umurBulan / 12);
@@ -104,10 +101,7 @@ class AnakController extends Controller
         ]);
     }
 
-    // =============================================
-    // SHOW - Detail Anak
-    // Menggantikan: api_web/children_detail.php
-    // =============================================
+    // Lihat detail lengkap data anak beserta riwayat pengukuran dan imunisasinya, dikirim sebagai JSON ke frontend
     public function show(Request $request, $id)
     {
         $user  = $request->user();
@@ -257,10 +251,7 @@ class AnakController extends Controller
         ]);
     }
 
-    // =============================================
-    // STORE - Registrasi Lengkap (Anak + Orang Tua Baru)
-    // Menggantikan: api_web/registrasi_lengkap.php
-    // =============================================
+    // Registrasi anak pertama beserta data orang tua baru, validasi NIK, hitung status gizi awal jika BB dan TB diisi
     public function store(StoreRegistrasiRequest $request)
     {
         DB::beginTransaction();
@@ -298,27 +289,18 @@ class AnakController extends Controller
                 ], 422);
             }
 
-            // Buat atau cari user orang tua
+            // Cari user orang tua berdasarkan NIK ibu (jika sudah registrasi di mobile)
             $user = User::where('nik', $data['nik_ibu'])->first();
-            if (!$user) {
-                $user = User::create([
-                    'username'     => 'ortu_' . $data['nik_ibu'],
-                    'password'     => bcrypt('poscare123'),
-                    'role'         => 'orangtua',
-                    'nama_lengkap' => $data['nama_ibu'],
-                    'nik'          => $data['nik_ibu'],
-                    'no_telp'      => $hp,
-                ]);
-            } else {
-                // Jika user sudah ada dan punya lansia, upgrade ke orangtua_lansia
-                if ($user->role === 'wali_lansia') {
-                    $user->update(['role' => 'orangtua_lansia']);
-                }
+
+            // Jika user sudah ada dan punya lansia, upgrade ke orangtua_lansia
+            if ($user && $user->role === 'wali_lansia') {
+                $user->update(['role' => 'orangtua_lansia']);
             }
 
-            // Insert anak
+            // Insert anak — user_id NULL jika orang tua belum registrasi
+            // Data akan terhubung otomatis saat orang tua registrasi/login di mobile
             $anak = Anak::create([
-                'user_id'        => $user->id,
+                'user_id'        => $user?->id,
                 'nik_anak'       => $data['nik_anak'],
                 'nama_anak'      => trim($data['nama_anak']),
                 'tanggal_lahir'  => $data['tanggal_lahir'],
@@ -333,8 +315,23 @@ class AnakController extends Controller
                 'hp_kontak_ortu' => $hp,
                 'alamat_domisili'=> trim($data['alamat']),
                 'rt_rw'          => $data['rt_rw'] ?? null,
+                'berat_badan'    => $data['berat_badan'] ?? null,
+                'tinggi_badan'   => $data['tinggi_badan'] ?? null,
+                'lingkar_kepala' => $data['lingkar_kepala'] ?? null,
+                'cara_ukur'      => $data['cara_ukur'] ?? null,
                 'is_deleted'     => 0,
             ]);
+
+            // Otomatis buat record pengukuran pertama + hitung status gizi jika BB & TB diisi
+            \Log::info('store() check BB/TB', [
+                'berat_badan' => $data['berat_badan'] ?? 'NOT SET',
+                'tinggi_badan' => $data['tinggi_badan'] ?? 'NOT SET',
+                'empty_bb' => empty($data['berat_badan']),
+                'empty_tb' => empty($data['tinggi_badan']),
+            ]);
+            if (!empty($data['berat_badan']) && !empty($data['tinggi_badan'])) {
+                $this->createInitialMeasurement($anak, $data);
+            }
 
             DB::commit();
 
@@ -354,10 +351,7 @@ class AnakController extends Controller
         }
     }
 
-    // =============================================
-    // STORE TAMBAH - Tambah Anak ke-2, ke-3 dst
-    // Menggantikan: api_web/tambah_anak_baru.php
-    // =============================================
+    // Tambah anak ke-2, ke-3 dst untuk orang tua yang sudah terdaftar, data orang tua diambil dari anak pertama
     public function storeTambah(StoreAnakRequest $request)
     {
         DB::beginTransaction();
@@ -428,8 +422,17 @@ class AnakController extends Controller
                 'hp_kontak_ortu' => $parentAnak->hp_kontak_ortu,
                 'alamat_domisili'=> $parentAnak->alamat_domisili,
                 'rt_rw'          => $parentAnak->rt_rw,
+                'berat_badan'    => $data['berat_badan'] ?? null,
+                'tinggi_badan'   => $data['tinggi_badan'] ?? null,
+                'lingkar_kepala' => $data['lingkar_kepala'] ?? null,
+                'cara_ukur'      => $data['cara_ukur'] ?? null,
                 'is_deleted'     => 0,
             ]);
+
+            // Otomatis buat record pengukuran pertama + hitung status gizi jika BB & TB diisi
+            if (!empty($data['berat_badan']) && !empty($data['tinggi_badan'])) {
+                $this->createInitialMeasurement($anak, $data);
+            }
 
             DB::commit();
 
@@ -449,10 +452,7 @@ class AnakController extends Controller
         }
     }
 
-    // =============================================
-    // UPDATE - Edit Data Anak
-    // Menggantikan: api_web/children_update.php
-    // =============================================
+    // Edit data anak, jika ada perubahan pengukuran maka data lama disimpan ke riwayat dulu baru diupdate
     public function update(UpdateAnakRequest $request, $id)
     {
         $user  = $request->user();
@@ -572,14 +572,11 @@ class AnakController extends Controller
         ]);
     }
 
-    // =============================================
-    // DESTROY - Soft Delete
-    // Menggantikan: api_web/children_delete.php
-    // =============================================
+    // Hapus permanen data anak beserta semua riwayat pengukuran dan imunisasinya dari database
     public function destroy(Request $request, $id)
     {
         $user  = $request->user();
-        $query = Anak::aktif()->where('id', $id);
+        $query = Anak::where('id', $id)->where('is_deleted', 0);
 
         if ($user->role !== 'admin') {
             $query->where('user_id', $user->id);
@@ -594,19 +591,22 @@ class AnakController extends Controller
             ], 404);
         }
 
-        // Soft delete
-        $anak->update(['is_deleted' => 1]);
+        $namaAnak = $anak->nama_anak;
+
+        // Hapus data terkait
+        RiwayatPengukuran::where('anak_id', $id)->delete();
+        \App\Models\Imunisasi::where('anak_id', $id)->delete();
+
+        // Hard delete
+        $anak->delete();
 
         return response()->json([
             'success' => true,
-            'message' => "Data anak {$anak->nama_anak} berhasil dihapus.",
+            'message' => "Data anak {$namaAnak} berhasil dihapus permanen.",
         ]);
     }
 
-    // =============================================
-    // PARENTS LIST - Autocomplete Orang Tua
-    // Menggantikan: api_web/parents_list.php
-    // =============================================
+    // Cari data orang tua berdasarkan nama ibu untuk fitur autocomplete di form tambah anak
     public function parentsList(Request $request)
     {
         $search = trim($request->get('search', ''));
@@ -619,20 +619,31 @@ class AnakController extends Controller
             ]);
         }
 
-        // Cari dari tabel anak, group by nik_ibu (sama seperti parents_list.php lama)
+        // Cari dari tabel anak, ambil 1 data per NIK ibu (anak pertama)
         $parents = Anak::aktif()
-            ->select('user_id', 'nama_ibu', 'nik_ibu', 'nama_ayah', 'nik_ayah', 'nama_kk', 'hp_kontak_ortu', 'alamat_domisili', 'rt_rw')
+            ->select('id', 'user_id', 'nama_ibu', 'nik_ibu', 'nama_ayah', 'nik_ayah', 'nama_kk', 'hp_kontak_ortu', 'alamat_domisili', 'rt_rw')
             ->where(function ($q) use ($search) {
                 $q->where('nama_ibu', 'like', "%{$search}%")
                   ->orWhere('nik_ibu', 'like', "%{$search}%");
             })
             ->whereNotNull('nama_ibu')
-            ->groupBy('nik_ibu', 'user_id', 'nama_ibu', 'nama_ayah', 'nik_ayah', 'nama_kk', 'hp_kontak_ortu', 'alamat_domisili', 'rt_rw')
+            ->whereIn('id', function ($sub) use ($search) {
+                $sub->selectRaw('MIN(id)')
+                    ->from('anak')
+                    ->where('is_deleted', 0)
+                    ->where(function ($q) use ($search) {
+                        $q->where('nama_ibu', 'like', "%{$search}%")
+                          ->orWhere('nik_ibu', 'like', "%{$search}%");
+                    })
+                    ->whereNotNull('nama_ibu')
+                    ->groupBy('nik_ibu');
+            })
             ->limit(20)
             ->get()
             ->map(function ($p) {
                 $jumlahAnak = Anak::aktif()->where('nik_ibu', $p->nik_ibu)->count();
                 return [
+                    'id'          => $p->id,
                     'user_id'     => $p->user_id,
                     'nama_ibu'    => $p->nama_ibu,
                     'nik_ibu'     => $p->nik_ibu,
@@ -652,10 +663,7 @@ class AnakController extends Controller
         ]);
     }
 
-    // =============================================
-    // GET CHILDREN COUNT — menggantikan api_web/get_children_count.php
-    // Dipakai saat tambah anak baru untuk hitung urutan anak ke-berapa
-    // =============================================
+    // Hitung jumlah anak yang sudah dimiliki orang tua, untuk menentukan anak baru ini anak ke berapa
     public function getChildrenCount(Request $request)
     {
         $nikIbu   = trim($request->get('nik_ibu', ''));
@@ -715,5 +723,106 @@ class AnakController extends Controller
             'children'     => $children,
             'message'      => "Ibu {$namaIbu} sudah punya {$totalAnak} anak. Anak baru akan jadi anak ke-" . ($totalAnak + 1) . '.',
         ]);
+    }
+
+    // Buat pengukuran pertama saat anak didaftarkan, hitung z-score dan status gizi otomatis pakai standar WHO
+    private function createInitialMeasurement(Anak $anak, array $data): void
+    {
+        try {
+            $bbKg     = (float) $data['berat_badan'];
+            $tbCm     = (float) $data['tinggi_badan'];
+            $lkCm     = isset($data['lingkar_kepala']) ? (float) $data['lingkar_kepala'] : null;
+            $caraUkur = $data['cara_ukur'] ?? 'berbaring';
+
+            $birthDate   = Carbon::parse($anak->tanggal_lahir);
+            $measureDate = Carbon::now();
+            $umurHari    = $birthDate->diffInDays($measureDate);
+            $umurBulan   = round($umurHari / 30.4375, 2);
+
+            // Skip jika usia > 60 bulan
+            if ($umurBulan > 60) return;
+
+            // Normalisasi TB/PB sesuai WHO
+            $tbPbCm = $tbCm;
+            if ($umurBulan < 24 && $caraUkur === 'berdiri') {
+                $tbPbCm = $tbCm + 0.7;
+            } elseif ($umurBulan >= 24 && $caraUkur === 'berbaring') {
+                $tbPbCm = $tbCm - 0.7;
+            }
+
+            // Hitung IMT
+            $imt = ($tbPbCm > 0) ? $bbKg / (($tbPbCm / 100) ** 2) : 0;
+
+            // Hitung z-score WHO
+            $who = app(WhoService::class);
+            $zResult = $who->hitungStatusGiziLengkap(
+                $umurBulan, $bbKg, $tbPbCm,
+                $anak->jenis_kelamin, $caraUkur, $lkCm
+            );
+
+            \Log::info('createInitialMeasurement debug', [
+                'anak_id' => $anak->id,
+                'umur_bulan' => $umurBulan,
+                'bb_kg' => $bbKg,
+                'tb_pb_cm' => $tbPbCm,
+                'jk' => $anak->jenis_kelamin,
+                'cara_ukur' => $caraUkur,
+                'zResult_keys' => array_keys($zResult),
+                'has_error' => isset($zResult['error']),
+                'zscore' => $zResult['status_gizi_detail']['zscore'] ?? 'N/A',
+            ]);
+
+            if (isset($zResult['error'])) return;
+
+            $detail   = $zResult['status_gizi_detail'];
+            $zscore   = $detail['zscore'];
+            $axis     = $detail['axis'];
+            $overall8 = $detail['overall_8'];
+
+            $kategori = [
+                'tbu'  => $axis['tbu']['label'],
+                'bbu'  => $axis['bbu']['label'],
+                'bbtb' => $axis['adiposity']['label'],
+                'imtu' => $axis['adiposity']['label'],
+            ];
+
+            $safeZ = fn($v) => ($v !== null && is_finite($v)) ? $v : null;
+
+            // Insert riwayat pengukuran
+            RiwayatPengukuran::create([
+                'anak_id'        => $anak->id,
+                'tanggal_ukur'   => now()->toDateString(),
+                'umur_hari'      => $umurHari,
+                'umur_bulan'     => $umurBulan,
+                'bb_kg'          => $bbKg,
+                'tb_pb_cm'       => $tbPbCm,
+                'lk_cm'          => $lkCm,
+                'cara_ukur'      => $caraUkur,
+                'imt'            => is_finite($imt) ? round($imt, 2) : null,
+                'z_tbu'          => $safeZ($zscore['tbu']),
+                'z_bbu'          => $safeZ($zscore['bbu']),
+                'z_bbtb'         => $safeZ($zscore['bbtb']),
+                'z_imtu'         => $safeZ($zscore['imtu']),
+                'kat_tbu'        => $kategori['tbu'],
+                'kat_bbu'        => $kategori['bbu'],
+                'kat_bbtb'       => $kategori['bbtb'],
+                'kat_imtu'       => $kategori['imtu'],
+                'overall_8'      => $overall8['kategori'],
+                'overall_source' => 'WHO-2006',
+            ]);
+
+            // Update status gizi di tabel anak
+            $anak->update([
+                'tanggal_penimbangan_terakhir' => now()->toDateString(),
+                'status_gizi'                  => $overall8['kategori'],
+                'status_gizi_detail'           => json_encode([
+                    'zscore'    => $zscore,
+                    'overall_8' => $overall8,
+                ]),
+            ]);
+        } catch (\Exception $e) {
+            // Jangan gagalkan registrasi jika hitung z-score error
+            \Log::warning('createInitialMeasurement gagal: ' . $e->getMessage());
+        }
     }
 }

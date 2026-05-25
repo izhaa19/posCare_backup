@@ -15,10 +15,7 @@ class PengukuranController extends Controller
 {
     public function __construct(private WhoService $who) {}
 
-    // =============================================
-    // HALAMAN GRAFIK PERTUMBUHAN
-    // Menggantikan: pages/grafik_pertumbuhan.php
-    // =============================================
+    // Menampilkan halaman grafik pertumbuhan anak berdasarkan riwayat pengukuran
     public function grafik(Request $request, $anakId)
     {
         $user  = Auth::user();
@@ -51,10 +48,7 @@ class PengukuranController extends Controller
         return view('pengukuran.grafik-baru', compact('anak', 'riwayat'));
     }
 
-    // =============================================
-    // STORE - Input Pengukuran Baru
-    // Menggantikan: api_web/growth_insert.php
-    // =============================================
+    // Simpan pengukuran baru, hitung z-score WHO otomatis, update status gizi anak
     public function store(StorePengukuranRequest $request)
     {
         $data    = $request->validated();
@@ -187,9 +181,7 @@ class PengukuranController extends Controller
         }
     }
 
-    // =============================================
-    // GET RIWAYAT - Ambil riwayat pengukuran anak
-    // =============================================
+    // Ambil riwayat pengukuran anak, dikirim sebagai JSON untuk ditampilkan di tabel atau grafik
     public function riwayat(Request $request, $anakId)
     {
         $user  = Auth::user();
@@ -224,5 +216,45 @@ class PengukuranController extends Controller
             ]);
 
         return response()->json(['success' => true, 'data' => $riwayat]);
+    }
+
+    // Hapus data pengukuran dan update status gizi anak ke pengukuran sebelumnya
+    public function destroy($id)
+    {
+        $riwayat = RiwayatPengukuran::findOrFail($id);
+        $anakId  = $riwayat->anak_id;
+
+        $riwayat->delete();
+
+        // Update status gizi anak ke pengukuran sebelumnya (atau reset jika tidak ada)
+        $latest = RiwayatPengukuran::where('anak_id', $anakId)
+            ->orderBy('tanggal_ukur', 'desc')
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $anak = Anak::find($anakId);
+        if ($anak) {
+            if ($latest) {
+                $anak->update([
+                    'berat_badan'                  => $latest->bb_kg,
+                    'tinggi_badan'                 => $latest->tb_pb_cm,
+                    'lingkar_kepala'               => $latest->lk_cm,
+                    'cara_ukur'                    => $latest->cara_ukur,
+                    'tanggal_penimbangan_terakhir' => $latest->tanggal_ukur,
+                    'status_gizi'                  => $latest->overall_8 ?? 'Belum diukur',
+                ]);
+            } else {
+                $anak->update([
+                    'tanggal_penimbangan_terakhir' => null,
+                    'status_gizi'                  => 'Belum diukur',
+                    'status_gizi_detail'           => null,
+                ]);
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data pengukuran berhasil dihapus.',
+        ]);
     }
 }

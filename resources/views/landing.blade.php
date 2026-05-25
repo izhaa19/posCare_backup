@@ -7,6 +7,12 @@
     <link rel="icon" type="image/png" href="{{ asset('images/poscare-logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/fontawesome/all.min.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // Hapus flag login SEGERA saat landing dimuat — sebelum apapun
+        // Ini memastikan jika user back ke dashboard, flag sudah tidak ada
+        sessionStorage.removeItem('poscare_logged_in');
+    </script>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Inter',sans-serif; background:linear-gradient(135deg,#E8F4FF 0%,#D4E9FF 50%,#C5E2FF 100%); min-height:100vh; }
@@ -16,7 +22,17 @@
         .navbar-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
         .navbar-logo { display:flex; align-items:center; gap:10px; font-size:1.4rem; font-weight:700; color:#246BCE; text-decoration:none; }
         .navbar-logo img { width:36px; height:36px; object-fit:contain; }
-
+        .navbar-links { display:flex; gap:24px; }
+        .navbar-links a { color:#1E3A5F; text-decoration:none; font-size:14px; font-weight:600; transition:color 0.2s; padding:6px 14px; border-radius:8px; }
+        .navbar-links a:hover { color:#246BCE; background:rgba(0,0,0,0.05); }
+        .navbar-links a.active { background:rgba(0,0,0,0.07); color:#1E3A5F; }
+        .navbar-actions { display:flex; gap:12px; }
+        .btn-nav { padding:9px 22px; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+        .btn-nav-outline { border:2px solid #246BCE; color:#246BCE; background:transparent; }
+        .btn-nav-outline:hover { background:#246BCE; color:#fff; }
+        .btn-nav-solid { background:#246BCE; color:#fff; border:2px solid #246BCE; }
+        .btn-nav-solid:hover { background:#1D58A8; }
+        @media(max-width:768px){ .navbar-links{ display:none; } }
         /* Hero */
         .hero { max-width:1200px; margin:0 auto; padding:80px 2rem 60px; text-align:center; }
         .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(36,107,206,0.1); color:#246BCE; padding:6px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-bottom:24px; border:1px solid rgba(36,107,206,0.2); }
@@ -58,6 +74,16 @@
         .feature-text h4 { font-size:15px; font-weight:700; color:#1E3A5F; margin-bottom:4px; }
         .feature-text p  { font-size:13px; color:#64748B; line-height:1.5; }
 
+        /* Dokumentasi foto */
+        .dok-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; margin:0 auto; }
+        @media(max-width:640px){ .dok-grid{ grid-template-columns:1fr; } }
+        .dok-card { background:rgba(255,255,255,0.85); border-radius:20px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.08); transition:transform 0.3s ease, box-shadow 0.3s ease; }
+        .dok-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.13); }
+        .dok-card img { width:100%; height:220px; object-fit:cover; display:block; }
+        .dok-card-body { padding:18px 20px; }
+        .dok-card-body h4 { font-size:15px; font-weight:700; color:#1E3A5F; margin-bottom:4px; }
+        .dok-card-body p { font-size:13px; color:#64748B; line-height:1.5; }
+
         /* Footer */
         footer { text-align:center; padding:24px; color:#94A3B8; font-size:13px; border-top:1px solid rgba(255,255,255,0.4); }
     </style>
@@ -70,10 +96,16 @@
             <img src="{{ asset('images/poscare-logo.png') }}" alt="PosCare">
             PosCare
         </a>
+        <div class="navbar-links">
+            <a href="#beranda" class="active">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#fitur">Fitur Unggulan</a>
+            <a href="#dokumentasi">Dokumentasi</a>
+        </div>
     </div>
 </nav>
 
-<section class="hero">
+<section class="hero" id="beranda">
     <div class="hero-badge">
         <i class="fas fa-hospital"></i> Sistem Informasi Digital Posyandu
     </div>
@@ -85,7 +117,7 @@
     </p>
 </section>
 
-<section class="layanan-section">
+<section class="layanan-section" id="layanan">
     <h2 class="layanan-title">Pilih Layanan</h2>
     <p class="layanan-sub">Tersedia dua layanan posyandu yang dapat diakses sesuai kebutuhan</p>
 
@@ -116,7 +148,7 @@
     </div>
 </section>
 
-<section class="features">
+<section class="features" id="fitur">
     <h2 class="features-title">Fitur Unggulan</h2>
     <div class="features-grid">
         <div class="feature-item">
@@ -164,9 +196,45 @@
     </div>
 </section>
 
+<section class="features" id="dokumentasi" style="padding-top:0;">
+    <h2 class="features-title">� Dokumentasi Kegiatan</h2>
+    <div class="dok-grid">
+        <div class="dok-card">
+            <img src="{{ asset('images/foto-dokumentasi-balita.jpeg') }}" alt="Dokumentasi Posyandu Balita">
+            <div class="dok-card-body">
+                <h4>Posyandu Balita</h4>
+                <p>Kegiatan pemantauan tumbuh kembang dan imunisasi balita di posyandu</p>
+            </div>
+        </div>
+        <div class="dok-card">
+            <img src="{{ asset('images/foto-dokumentasi-lansia.jpeg') }}" alt="Dokumentasi Posyandu Lansia">
+            <div class="dok-card-body">
+                <h4>Posyandu Lansia</h4>
+                <p>Kegiatan pemeriksaan kesehatan dan pengobatan rutin untuk lansia</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <footer>
     <p>&copy; {{ date('Y') }} PosCare — Sistem Informasi Digital Posyandu. Dibuat untuk Posyandu Nganjuk.</p>
 </footer>
+
+<script>
+(function() {
+    // Hapus flag login — ini dijalankan saat landing dimuat
+    // Setelah ini, jika user back ke halaman app, flag tidak ada → redirect ke sini
+    sessionStorage.removeItem('poscare_logged_in');
+
+    // Ganti history entry saat ini agar back dari landing tidak bisa ke app
+    history.replaceState(null, '', window.location.href);
+
+    // Tangkap tombol back dari landing — tetap di landing
+    window.addEventListener('popstate', function() {
+        history.pushState(null, '', window.location.href);
+    });
+})();
+</script>
 
 </body>
 </html>

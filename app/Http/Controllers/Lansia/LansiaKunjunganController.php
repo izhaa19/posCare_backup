@@ -22,12 +22,13 @@ class LansiaKunjunganController extends Controller
         'Asam Folat', 'Zinc', 'Vitamin E', 'Omega-3', 'Multivitamin',
     ];
 
+    // Menampilkan halaman kunjungan lansia
     public function index()
     {
         return view('lansia.kunjungan.index');
     }
 
-    // ── API: List lansia (for kunjungan page) ──────────────────
+    // Mengambil daftar lansia untuk ditampilkan di tabel kunjungan, filter berdasarkan role user
     public function list(Request $request)
     {
         $search = trim($request->get('q', ''));
@@ -79,7 +80,7 @@ class LansiaKunjunganController extends Controller
         return response()->json(['success' => true, 'data' => $data]);
     }
 
-    // ── API: Show single lansia ────────────────────────────────
+    // Lihat detail data satu lansia untuk modal detail di frontend
     public function show($id)
     {
         $lansia = Lansia::aktif()->findOrFail($id);
@@ -113,7 +114,7 @@ class LansiaKunjunganController extends Controller
         ]);
     }
 
-    // ── API: Store kunjungan baru ──────────────────────────────
+    // Simpan data kunjungan baru, hitung status tensi/gula/kolesterol/asam urat otomatis, update data lansia terbaru
     public function store(Request $request)
     {
         // Validasi input
@@ -123,7 +124,7 @@ class LansiaKunjunganController extends Controller
             // Pengukuran fisik
             'berat_badan'       => 'nullable|numeric|min:30|max:150',
             'tinggi_badan'      => 'nullable|numeric|min:100|max:200',
-            'tekanan_darah'     => 'nullable|string|max:20',
+            'tekanan_darah'     => 'nullable|string|max:20|regex:/^\d{2,3}\/\d{2,3}$/',
             // Cek darah
             'gula_darah'        => 'nullable|numeric|min:50|max:500',
             'kolesterol'        => 'nullable|numeric|min:100|max:400',
@@ -136,6 +137,21 @@ class LansiaKunjunganController extends Controller
             'vitamin_diberikan' => 'nullable|array',
             'catatan_bidan'     => 'nullable|string',
         ]);
+
+        // Validasi tinggi badan tidak boleh lebih rendah dari kunjungan sebelumnya
+        if (!empty($data['tinggi_badan'])) {
+            $kunjunganSebelumnya = KunjunganLansia::where('lansia_id', $data['lansia_id'])
+                ->whereNotNull('tinggi_badan')
+                ->orderBy('tanggal_kunjungan', 'desc')
+                ->first();
+
+            if ($kunjunganSebelumnya && $data['tinggi_badan'] < $kunjunganSebelumnya->tinggi_badan) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Tinggi badan tidak boleh lebih rendah dari pengukuran sebelumnya ({$kunjunganSebelumnya->tinggi_badan} cm).",
+                ], 422);
+            }
+        }
 
         // Ambil data lansia untuk jenis kelamin (untuk hitung status asam urat)
         $lansia = Lansia::findOrFail($data['lansia_id']);
@@ -184,7 +200,7 @@ class LansiaKunjunganController extends Controller
         ], 201);
     }
 
-    // ── API: Update kunjungan ──────────────────────────────────
+    // Edit data kunjungan yang sudah ada, hitung ulang status kesehatan
     public function update(Request $request, $id)
     {
         $kunjungan = KunjunganLansia::findOrFail($id);
@@ -195,7 +211,7 @@ class LansiaKunjunganController extends Controller
             // Pengukuran fisik
             'berat_badan'       => 'nullable|numeric|min:30|max:150',
             'tinggi_badan'      => 'nullable|numeric|min:100|max:200',
-            'tekanan_darah'     => 'nullable|string|max:20',
+            'tekanan_darah'     => 'nullable|string|max:20|regex:/^\d{2,3}\/\d{2,3}$/',
             // Cek darah
             'gula_darah'        => 'nullable|numeric|min:50|max:500',
             'kolesterol'        => 'nullable|numeric|min:100|max:400',
@@ -235,7 +251,7 @@ class LansiaKunjunganController extends Controller
         ]);
     }
 
-    // ── API: Delete kunjungan ──────────────────────────────────
+    // Hapus data kunjungan dari database
     public function destroy($id)
     {
         $kunjungan = KunjunganLansia::findOrFail($id);
@@ -247,8 +263,7 @@ class LansiaKunjunganController extends Controller
         ]);
     }
 
-    // ── API: Riwayat kunjungan per lansia (untuk mobile) ──────
-    // GET /api/lansia/{lansiaId}/kunjungan
+    // Ambil semua riwayat kunjungan per lansia, dipakai di mobile Flutter untuk tampilkan history pemeriksaan
     public function riwayat($lansiaId)
     {
         $data = KunjunganLansia::where('lansia_id', $lansiaId)
@@ -260,6 +275,7 @@ class LansiaKunjunganController extends Controller
                     'lansia_id'          => $k->lansia_id,
                     'tanggal_kunjungan'  => $k->tanggal_kunjungan ? \Carbon\Carbon::parse($k->tanggal_kunjungan)->format('Y-m-d') : null,
                     'berat_badan'        => $k->berat_badan,
+                    'tinggi_badan'       => $k->tinggi_badan,
                     'tekanan_darah'      => $k->tekanan_darah,
                     'status_tensi'       => $k->status_tensi,
                     'gula_darah'         => $k->gula_darah,
@@ -279,7 +295,7 @@ class LansiaKunjunganController extends Controller
         return response()->json(['success' => true, 'data' => $data]);
     }
 
-    // ── API: Kunjungan Selanjutnya (Update Data Lansia + Catat Kunjungan) ──
+    // Catat kunjungan berikutnya sekaligus update data lansia, dipakai dari modal kunjungan selanjutnya di web
     public function kunjunganSelanjutnya(Request $request, $lansiaId)
     {
         $lansia = Lansia::aktif()->findOrFail($lansiaId);
@@ -299,7 +315,7 @@ class LansiaKunjunganController extends Controller
             'tanggal_kunjungan' => 'required|date',
             'berat_badan'       => 'nullable|numeric|min:30|max:150',
             'tinggi_badan'      => 'nullable|numeric|min:100|max:200',
-            'tekanan_darah'     => 'nullable|string|max:20',
+            'tekanan_darah'     => 'nullable|string|max:20|regex:/^\d{2,3}\/\d{2,3}$/',
             'gula_darah'        => 'nullable|numeric|min:50|max:500',
             'kolesterol'        => 'nullable|numeric|min:100|max:400',
             'asam_urat'         => 'nullable|numeric|min:1|max:15',
@@ -309,6 +325,21 @@ class LansiaKunjunganController extends Controller
             'vitamin_diberikan' => 'nullable|array',
             'catatan_bidan'     => 'nullable|string',
         ]);
+
+        // Validasi tinggi badan tidak boleh lebih rendah dari kunjungan sebelumnya
+        if (!empty($data['tinggi_badan'])) {
+            $kunjunganSebelumnya = KunjunganLansia::where('lansia_id', $lansiaId)
+                ->whereNotNull('tinggi_badan')
+                ->orderBy('tanggal_kunjungan', 'desc')
+                ->first();
+
+            if ($kunjunganSebelumnya && $data['tinggi_badan'] < $kunjunganSebelumnya->tinggi_badan) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Tinggi badan tidak boleh lebih rendah dari pengukuran sebelumnya ({$kunjunganSebelumnya->tinggi_badan} cm).",
+                ], 422);
+            }
+        }
 
         // Update data lansia jika ada perubahan
         $updateLansia = [];

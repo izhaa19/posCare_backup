@@ -9,14 +9,13 @@ use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
 {
+    // Menampilkan halaman laporan
     public function index()
     {
         return view('laporan.index');
     }
 
-    // =============================================
-    // API: List data laporan (JSON untuk preview)
-    // =============================================
+    // Mengambil data laporan berdasarkan kategori dan rentang tanggal, dikirim sebagai JSON untuk preview
     public function list(Request $request)
     {
         $startDate = $request->get('start_date');
@@ -43,9 +42,7 @@ class LaporanController extends Controller
         }
     }
 
-    // =============================================
-    // EXPORT EXCEL (.xlsx menggunakan PhpSpreadsheet)
-    // =============================================
+    // Export data laporan ke file Excel (.xlsx) dengan format dan styling
     public function exportExcel(Request $request)
     {
         $request->validate([
@@ -91,6 +88,14 @@ class LaporanController extends Controller
         $lastCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(count($headers));
         $sheet->getStyle("A1:{$lastCol}1")->applyFromArray($headerStyle);
 
+        // Kolom NIK per kategori (0-indexed) — akan diset sebagai string
+        $nikColumns = match ($category) {
+            'imunisasi'   => [2],               // NIK Anak
+            'pertumbuhan' => [2],               // NIK Anak
+            'stunting'    => [2, 11],           // NIK Anak, NIK Ibu
+            default       => [2, 14, 16],       // NIK Anak, NIK Ibu, NIK Ayah
+        };
+
         // Tulis data
         $rowNum = 2;
         $num    = 1;
@@ -98,14 +103,26 @@ class LaporanController extends Controller
             $cells = $this->buildRow($category, $row, $num++);
             foreach ($cells as $colIdx => $value) {
                 $col = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($colIdx + 1);
-                $sheet->setCellValue("{$col}{$rowNum}", $value);
+                // NIK → paksa string agar tidak jadi scientific notation
+                if (in_array($colIdx, $nikColumns)) {
+                    $sheet->setCellValueExplicit(
+                        "{$col}{$rowNum}",
+                        (string) $value,
+                        \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING
+                    );
+                } else {
+                    $sheet->setCellValue("{$col}{$rowNum}", $value);
+                }
             }
-            // Zebra striping
+            // Zebra striping + center alignment
             if ($rowNum % 2 === 0) {
                 $sheet->getStyle("A{$rowNum}:{$lastCol}{$rowNum}")
                     ->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
                     ->getStartColor()->setRGB('F8FAFC');
             }
+            $sheet->getStyle("A{$rowNum}:{$lastCol}{$rowNum}")->getAlignment()
+                ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER)
+                ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $rowNum++;
         }
 
@@ -129,10 +146,7 @@ class LaporanController extends Controller
         ]);
     }
 
-    // =============================================
-    // PRIVATE HELPERS
-    // =============================================
-
+    // Ambil data sesuai kategori yang dipilih (anak, imunisasi, pertumbuhan, stunting)
     private function fetchData(string $category, ?string $startDate, ?string $endDate): array
     {
         switch ($category) {
@@ -190,6 +204,7 @@ class LaporanController extends Controller
                 'mv.nama_vaksin',
                 'i.tanggal as tanggal_imunisasi',
                 DB::raw('TIMESTAMPDIFF(MONTH, a.tanggal_lahir, i.tanggal) as umur_saat_imunisasi'),
+                'a.nama_ibu', 'a.hp_kontak_ortu',
             ])
             ->where('a.is_deleted', 0)
             ->whereNotNull('i.tanggal');
@@ -253,11 +268,40 @@ class LaporanController extends Controller
     private function getHeaders(string $category): array
     {
         return match ($category) {
-            'imunisasi'   => ['No', 'Nama Anak', 'NIK', 'JK', 'Tanggal Lahir', 'Nama Vaksin', 'Tanggal Imunisasi', 'Umur Saat Imunisasi (bln)'],
-            'pertumbuhan' => ['No', 'Nama Anak', 'NIK', 'JK', 'Tanggal Lahir', 'Tanggal Ukur', 'Umur (bln)', 'BB (kg)', 'TB (cm)', 'LK (cm)', 'Z BB/U', 'Z TB/U', 'Z BB/TB', 'Z IMT/U', 'Status Gizi'],
-            'stunting'    => ['No', 'Nama Anak', 'NIK', 'Umur (bln)', 'TB (cm)', 'BB (kg)', 'Status Gizi', 'Nama Ibu', 'No HP', 'Alamat'],
-            default       => ['No', 'Nama Anak', 'NIK', 'JK', 'Tanggal Lahir', 'Umur (bln)', 'BB (kg)', 'TB (cm)', 'LK (cm)', 'Status Gizi', 'Nama Ibu', 'Nama Ayah', 'Alamat'],
+            'imunisasi'   => [
+                'No', 'Nama Anak', 'NIK Anak', 'Jenis Kelamin', 'Tanggal Lahir',
+                'Nama Vaksin', 'Tanggal Imunisasi', 'Umur Saat Imunisasi (bln)',
+                'Nama Ibu', 'No HP Ortu',
+            ],
+            'pertumbuhan' => [
+                'No', 'Nama Anak', 'NIK Anak', 'Jenis Kelamin', 'Tanggal Lahir',
+                'Tanggal Ukur', 'Umur (bln)', 'BB (kg)', 'TB/PB (cm)', 'LK (cm)',
+                'Cara Ukur', 'Z BB/U', 'Z TB/U', 'Z BB/TB', 'Z IMT/U', 'Status Gizi',
+                'Nama Ibu', 'Alamat',
+            ],
+            'stunting'    => [
+                'No', 'Nama Anak', 'NIK Anak', 'Jenis Kelamin', 'Tanggal Lahir',
+                'Umur (bln)', 'TB/PB (cm)', 'BB (kg)', 'Status Gizi',
+                'Tgl Penimbangan Terakhir', 'Nama Ibu', 'NIK Ibu', 'No HP', 'Alamat', 'RT/RW',
+            ],
+            default       => [
+                'No', 'Nama Anak', 'NIK Anak', 'Jenis Kelamin', 'Tanggal Lahir',
+                'Tempat Lahir', 'Anak Ke', 'Umur (bln)', 'BB (kg)', 'TB/PB (cm)', 'LK (cm)',
+                'Status Gizi', 'Tgl Penimbangan Terakhir',
+                'Nama Ibu', 'NIK Ibu', 'Nama Ayah', 'NIK Ayah',
+                'No HP Ortu', 'Nama KK', 'Alamat', 'RT/RW',
+            ],
         };
+    }
+
+    private function formatTanggal(?string $tanggal): string
+    {
+        if (!$tanggal) return '-';
+        try {
+            return \Carbon\Carbon::parse($tanggal)->translatedFormat('d/m/Y');
+        } catch (\Exception $e) {
+            return $tanggal;
+        }
     }
 
     private function buildRow(string $category, object $row, int $num): array
@@ -267,57 +311,75 @@ class LaporanController extends Controller
         return match ($category) {
             'imunisasi' => [
                 $num,
-                $r['nama_anak'] ?? '-',
-                $r['nik_anak'] ?? '-',
-                $r['jenis_kelamin'] ?? '-',
-                $r['tanggal_lahir'] ?? '-',
-                $r['nama_vaksin'] ?? '-',
-                $r['tanggal_imunisasi'] ?? '-',
-                $r['umur_saat_imunisasi'] ?? '-',
+                $r['nama_anak']            ?? '-',
+                $r['nik_anak']             ?? '-',
+                $r['jenis_kelamin'] === 'L' ? 'Laki-laki' : ($r['jenis_kelamin'] === 'P' ? 'Perempuan' : '-'),
+                $this->formatTanggal($r['tanggal_lahir'] ?? null),
+                $r['nama_vaksin']          ?? '-',
+                $this->formatTanggal($r['tanggal_imunisasi'] ?? null),
+                $r['umur_saat_imunisasi']  ?? '-',
+                $r['nama_ibu']             ?? '-',
+                $r['hp_kontak_ortu']       ?? '-',
             ],
             'pertumbuhan' => [
                 $num,
-                $r['nama_anak'] ?? '-',
-                $r['nik_anak'] ?? '-',
-                $r['jenis_kelamin'] ?? '-',
-                $r['tanggal_lahir'] ?? '-',
-                $r['tanggal_ukur'] ?? '-',
-                $r['umur_bulan'] ?? '-',
-                $r['bb_kg'] ?? '-',
-                $r['tb_pb_cm'] ?? '-',
-                $r['lk_cm'] ?? '-',
-                $r['z_bbu'] ?? '-',
-                $r['z_tbu'] ?? '-',
-                $r['z_bbtb'] ?? '-',
-                $r['z_imtu'] ?? '-',
-                $r['status_gizi'] ?? '-',
+                $r['nama_anak']    ?? '-',
+                $r['nik_anak']     ?? '-',
+                $r['jenis_kelamin'] === 'L' ? 'Laki-laki' : ($r['jenis_kelamin'] === 'P' ? 'Perempuan' : '-'),
+                $this->formatTanggal($r['tanggal_lahir'] ?? null),
+                $this->formatTanggal($r['tanggal_ukur']  ?? null),
+                $r['umur_bulan']   ?? '-',
+                $r['bb_kg']        ?? '-',
+                $r['tb_pb_cm']     ?? '-',
+                $r['lk_cm']        ?? '-',
+                $r['cara_ukur']    ?? '-',
+                $r['z_bbu']        ?? '-',
+                $r['z_tbu']        ?? '-',
+                $r['z_bbtb']       ?? '-',
+                $r['z_imtu']       ?? '-',
+                $r['status_gizi']  ?? '-',
+                $r['nama_ibu']     ?? '-',
+                $r['alamat_domisili'] ?? '-',
             ],
             'stunting' => [
                 $num,
-                $r['nama_anak'] ?? '-',
-                $r['nik_anak'] ?? '-',
-                $r['umur_bulan'] ?? '-',
+                $r['nama_anak']    ?? '-',
+                $r['nik_anak']     ?? '-',
+                $r['jenis_kelamin'] === 'L' ? 'Laki-laki' : ($r['jenis_kelamin'] === 'P' ? 'Perempuan' : '-'),
+                $this->formatTanggal($r['tanggal_lahir'] ?? null),
+                $r['umur_bulan']   ?? '-',
                 $r['tinggi_badan'] ?? '-',
-                $r['berat_badan'] ?? '-',
-                $r['status_gizi'] ?? '-',
-                $r['nama_ibu'] ?? '-',
-                $r['hp_kontak_ortu'] ?? '-',
+                $r['berat_badan']  ?? '-',
+                $r['status_gizi']  ?? '-',
+                $this->formatTanggal($r['tanggal_penimbangan_terakhir'] ?? null),
+                $r['nama_ibu']     ?? '-',
+                $r['nik_ibu']      ?? '-',
+                $r['hp_kontak_ortu']  ?? '-',
                 $r['alamat_domisili'] ?? '-',
+                $r['rt_rw']        ?? '-',
             ],
             default => [
                 $num,
-                $r['nama_anak'] ?? '-',
-                $r['nik_anak'] ?? '-',
-                $r['jenis_kelamin'] ?? '-',
-                $r['tanggal_lahir'] ?? '-',
-                $r['umur_bulan'] ?? '-',
-                $r['berat_badan'] ?? '-',
+                $r['nama_anak']    ?? '-',
+                $r['nik_anak']     ?? '-',
+                $r['jenis_kelamin'] === 'L' ? 'Laki-laki' : ($r['jenis_kelamin'] === 'P' ? 'Perempuan' : '-'),
+                $this->formatTanggal($r['tanggal_lahir'] ?? null),
+                $r['tempat_lahir'] ?? '-',
+                $r['anak_ke']      ?? '-',
+                $r['umur_bulan']   ?? '-',
+                $r['berat_badan']  ?? '-',
                 $r['tinggi_badan'] ?? '-',
                 $r['lingkar_kepala'] ?? '-',
-                $r['status_gizi'] ?? 'Belum diukur',
-                $r['nama_ibu'] ?? '-',
-                $r['nama_ayah'] ?? '-',
+                $r['status_gizi']  ?? 'Belum diukur',
+                $this->formatTanggal($r['tanggal_penimbangan_terakhir'] ?? null),
+                $r['nama_ibu']     ?? '-',
+                $r['nik_ibu']      ?? '-',
+                $r['nama_ayah']    ?? '-',
+                $r['nik_ayah']     ?? '-',
+                $r['hp_kontak_ortu']  ?? '-',
+                $r['nama_kk']      ?? '-',
                 $r['alamat_domisili'] ?? '-',
+                $r['rt_rw']        ?? '-',
             ],
         };
     }

@@ -104,11 +104,12 @@
             <input type="hidden" id="jadwalId">
             <div class="form-group">
                 <label for="judulKegiatan">Judul Kegiatan <span style="color:red">*</span></label>
-                <input type="text" id="judulKegiatan" name="judul_kegiatan" placeholder="Contoh: Pemeriksaan Kesehatan Rutin" required>
+                <input type="text" id="judulKegiatan" name="judul_kegiatan" placeholder="Contoh: Pemeriksaan Kesehatan Rutin" required oninvalid="this.setCustomValidity('Judul kegiatan wajib diisi')" oninput="this.setCustomValidity('')">
             </div>
             <div class="form-group">
                 <label for="tanggalKegiatan">Tanggal <span style="color:red">*</span></label>
-                <input type="date" id="tanggalKegiatan" name="tanggal_kegiatan" required>
+                <input type="date" id="tanggalKegiatan" name="tanggal_kegiatan" required oninvalid="this.setCustomValidity('Tanggal wajib diisi')" oninput="this.setCustomValidity('')">
+                <small class="error-hint" id="errorTanggal" style="display:none;color:#EF4444;font-size:12px;">❌ Tanggal tidak boleh di masa lalu!</small>
             </div>
             <div class="form-group">
                 <label for="waktuMulai">Waktu Mulai <span style="color:red">*</span></label>
@@ -116,14 +117,16 @@
                     placeholder="Contoh: 08:00 atau 14:30"
                     maxlength="5"
                     pattern="^([01]\d|2[0-3]):[0-5]\d$"
-                    oninput="formatWaktuInput(this)"
+                    oninvalid="this.setCustomValidity('Waktu mulai wajib diisi (format: HH:MM)')"
+                    oninput="this.setCustomValidity(''); formatWaktuInput(this)"
                     autocomplete="off"
                     style="letter-spacing:2px;font-size:16px;font-family:monospace;">
-                <small style="color:#64748B;font-size:12px;">Format 24 jam: 00:00 – 23:59 WIB</small>
+                <small style="color:#64748B;font-size:12px;">Jam operasional: 07:00 – 17:00 WIB</small>
+                <small class="error-hint" id="errorWaktu" style="display:none;color:#EF4444;font-size:12px;">❌ Waktu jadwal harus di masa depan!</small>
             </div>
             <div class="form-group">
-                <label for="lokasi">Lokasi</label>
-                <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: Posyandu Melati">
+                <label for="lokasi">Lokasi <span style="color:red">*</span></label>
+                <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: Posyandu Melati" required oninvalid="this.setCustomValidity('Lokasi wajib diisi')" oninput="this.setCustomValidity('')">
             </div>
             <div class="form-group">
                 <label for="keterangan">Keterangan</label>
@@ -147,8 +150,25 @@
         <div id="detailContent"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">
             <button class="btn btn-warning" onclick="editFromDetail()"><i class="fas fa-edit"></i> Edit</button>
-            <button class="btn btn-danger" onclick="hapusFromDetail()"><i class="fas fa-trash"></i> Hapus</button>
+            <button class="btn btn-danger" onclick="konfirmasiHapus()"><i class="fas fa-trash"></i> Hapus</button>
             <button class="btn btn-outline" onclick="closeModalDetail()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+{{-- MODAL KONFIRMASI HAPUS --}}
+<div class="modal-overlay" id="modalHapus">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+        <div style="margin-bottom:20px;">
+            <div style="width:60px;height:60px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <i class="fas fa-trash-alt" style="font-size:24px;color:#EF4444;"></i>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;color:#1E293B;margin-bottom:8px;">Hapus Jadwal?</h3>
+            <p style="font-size:14px;color:#64748B;">Data jadwal akan dihapus secara permanen. Lanjutkan?</p>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <button class="btn btn-danger" id="btnKonfirmasiHapus" onclick="doHapusJadwal()"><i class="fas fa-trash"></i> Ya, Hapus</button>
+            <button class="btn btn-outline" onclick="document.getElementById('modalHapus').classList.remove('active')">Batal</button>
         </div>
     </div>
 </div>
@@ -312,6 +332,9 @@ function openModalTambah(date = null) {
     document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus"></i> Tambah Jadwal';
     document.getElementById('formJadwal').reset();
     document.getElementById('jadwalId').value = '';
+    // Reset error hints
+    document.getElementById('errorTanggal').style.display  = 'none';
+    document.getElementById('errorWaktu').style.display    = 'none';
     // Set minimum tanggal = hari ini
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('tanggalKegiatan').min = today;
@@ -321,27 +344,53 @@ function openModalTambah(date = null) {
 
 function closeModal() {
     document.getElementById('modalJadwal').classList.remove('active');
+    document.getElementById('errorTanggal').style.display = 'none';
+    document.getElementById('errorWaktu').style.display   = 'none';
 }
 
 async function submitJadwal(e) {
     e.preventDefault();
-    const id = document.getElementById('jadwalId').value;
+    const id  = document.getElementById('jadwalId').value;
     const btn = document.getElementById('btnSubmit');
     const form = document.getElementById('formJadwal');
 
-    // Validasi format waktu manual
+    const errTgl   = document.getElementById('errorTanggal');
+    const errWaktu = document.getElementById('errorWaktu');
+    errTgl.style.display   = 'none';
+    errWaktu.style.display = 'none';
+
+    // Validasi format waktu
     const waktu = document.getElementById('waktuMulai').value;
     const waktuRegex = /^([01]\d|2[0-3]):[0-5]\d$/;
     if (!waktuRegex.test(waktu)) {
-        toast('Format waktu tidak valid. Gunakan format 24 jam, contoh: 08:00 atau 14:30', 'error');
+        toast('Format waktu tidak valid. Gunakan format HH:MM (contoh: 08:30)', 'warning');
         document.getElementById('waktuMulai').focus();
         return;
     }
 
+    // Validasi tanggal tidak boleh masa lalu
+    const tanggal = document.getElementById('tanggalKegiatan').value;
+    if (!id && tanggal && new Date(tanggal) < new Date(new Date().toDateString())) {
+        errTgl.style.display = 'block';
+        return;
+    }
+    errTgl.style.display = 'none';
+
+    // Validasi tanggal + jam harus di masa depan
+    if (tanggal) {
+        const jadwalDateTime = new Date(`${tanggal}T${waktu}:00`);
+        if (jadwalDateTime <= new Date()) {
+            errWaktu.style.display = 'block';
+            document.getElementById('waktuMulai').focus();
+            return;
+        }
+    }
+    errWaktu.style.display = 'none';
+
     const fd = new FormData(form);
     const payload = {};
     fd.forEach((v, k) => { if (v !== '') payload[k] = v; });
-    
+
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
     
@@ -431,7 +480,19 @@ async function editFromDetail() {
 
 async function hapusFromDetail() {
     if (!currentJadwalId) return;
-    if (!confirm('Yakin ingin menghapus jadwal ini?')) return;
+    konfirmasiHapus();
+}
+
+function konfirmasiHapus() {
+    if (!currentJadwalId) return;
+    document.getElementById('modalHapus').classList.add('active');
+}
+
+async function doHapusJadwal() {
+    if (!currentJadwalId) return;
+    const btn = document.getElementById('btnKonfirmasiHapus');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
     
     try {
         const res = await fetch(`/lansia/web/jadwal/${currentJadwalId}`, {
@@ -443,6 +504,7 @@ async function hapusFromDetail() {
         
         if (data.success) {
             toast(data.message, 'success');
+            document.getElementById('modalHapus').classList.remove('active');
             closeModalDetail();
             loadJadwal();
         } else {
@@ -450,6 +512,9 @@ async function hapusFromDetail() {
         }
     } catch (err) {
         toast('Koneksi gagal', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-trash"></i> Ya, Hapus';
     }
 }
 

@@ -12,10 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    /**
-     * Tampilkan halaman dashboard
-     * Menggantikan: pages/dashboard.php
-     */
+    // Menampilkan halaman dashboard dengan statistik ringkas
     public function index()
     {
         $user = Auth::user();
@@ -24,10 +21,7 @@ class DashboardController extends Controller
         return view('dashboard.index', compact('user', 'stats'));
     }
 
-    /**
-     * API endpoint untuk statistik dashboard
-     * Menggantikan: api_web/dashboard_stats.php
-     */
+    // API endpoint untuk mengambil data statistik, chart, dan notifikasi dashboard
     public function stats()
     {
         try {
@@ -53,10 +47,7 @@ class DashboardController extends Controller
         }
     }
 
-    // =============================================
-    // PRIVATE HELPERS
-    // =============================================
-
+    // Hitung ringkasan statistik anak (total, status gizi, jadwal)
     private function getStats(): array
     {
         $totalAnak = Anak::aktif()->count();

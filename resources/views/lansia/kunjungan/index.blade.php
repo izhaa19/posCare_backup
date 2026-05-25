@@ -283,23 +283,25 @@
                 <div class="form-section-title"><i class="fas fa-id-card"></i> Data Pribadi</div>
                 <div class="form-group">
                     <label>Nama Lengkap <span style="color:red">*</span></label>
-                    <input type="text" name="nama_lengkap" placeholder="Nama lengkap lansia" required maxlength="255">
+                    <input type="text" name="nama_lengkap" placeholder="Nama lengkap lansia" required maxlength="255" oninvalid="this.setCustomValidity('Nama lengkap wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
-                    <label>NIK Lansia</label>
-                    <input type="text" name="nik_lansia" placeholder="16 digit NIK" maxlength="16">
+                    <label>NIK Lansia <span style="color:red">*</span></label>
+                    <input type="text" name="nik_lansia" placeholder="16 digit NIK" maxlength="16" required oninvalid="this.setCustomValidity('NIK lansia wajib diisi')" oninput="this.setCustomValidity('')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
                     <label>Tanggal Lahir <span style="color:red">*</span></label>
-                    <input type="date" name="tgl_lahir" max="{{ date('Y-m-d', strtotime('-1 day')) }}" required>
+                    <input type="date" name="tgl_lahir" max="{{ date('Y-m-d', strtotime('-45 years')) }}" required oninvalid="this.setCustomValidity('Tanggal lahir wajib diisi')" oninput="this.setCustomValidity('')">
+                    <small style="color:#64748B;font-size:12px;">Usia lansia minimal 45 tahun</small>
                 </div>
                 <div class="form-group">
-                    <label>Tempat Lahir</label>
-                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten tempat lahir" maxlength="100">
+                    <label>Tempat Lahir <span style="color:red">*</span></label>
+                    <input type="text" name="tempat_lahir" placeholder="Kota/kabupaten tempat lahir" maxlength="100" required oninvalid="this.setCustomValidity('Tempat lahir wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Jenis Kelamin <span style="color:red">*</span></label>
-                    <select name="jenis_kelamin" required>
+                    <select name="jenis_kelamin" required oninvalid="this.setCustomValidity('Jenis kelamin wajib dipilih')" oninput="this.setCustomValidity('')">
                         <option value="">-- Pilih --</option>
                         <option value="L">Laki-laki</option>
                         <option value="P">Perempuan</option>
@@ -308,40 +310,42 @@
 
                 <div class="form-section-title"><i class="fas fa-map-marker-alt"></i> Alamat</div>
                 <div class="form-group" style="grid-column:1/-1">
-                    <label>Alamat Domisili</label>
-                    <textarea name="alamat_domisili" placeholder="Alamat lengkap tempat tinggal" rows="2" style="padding:10px 14px;border:2px solid #E5E7EB;border-radius:8px;font-size:14px;resize:vertical;"></textarea>
+                    <label>Alamat Domisili <span style="color:red">*</span></label>
+                    <textarea name="alamat_domisili" placeholder="Alamat lengkap tempat tinggal" rows="2" style="padding:10px 14px;border:2px solid #E5E7EB;border-radius:8px;font-size:14px;resize:vertical;" required oninvalid="this.setCustomValidity('Alamat domisili wajib diisi')" oninput="this.setCustomValidity('')"></textarea>
                 </div>
                 <div class="form-group">
-                    <label>RT/RW</label>
-                    <input type="text" name="rt_rw" placeholder="Contoh: 001/005" maxlength="10">
+                    <label>RT/RW <span style="color:red">*</span></label>
+                    <input type="text" name="rt_rw" placeholder="Contoh: 001/005" maxlength="10" required oninvalid="this.setCustomValidity('RT/RW wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-users"></i> Data Keluarga</div>
                 <div class="form-group">
-                    <label>Nama Kepala Keluarga</label>
-                    <input type="text" name="nama_kk" placeholder="Nama KK" maxlength="255">
+                    <label>Nama Kepala Keluarga <span style="color:red">*</span></label>
+                    <input type="text" name="nama_kk" placeholder="Nama KK" maxlength="255" required oninvalid="this.setCustomValidity('Nama kepala keluarga wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
-                    <label>Nama Wali / Kontak Darurat</label>
-                    <input type="text" name="nama_wali" placeholder="Nama wali atau keluarga" maxlength="255">
+                    <label>Nama Wali <span style="color:red">*</span></label>
+                    <input type="text" name="nama_wali" placeholder="Nama wali atau keluarga" maxlength="255" required oninvalid="this.setCustomValidity('Nama wali wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
-                    <label>NIK Wali</label>
-                    <input type="text" name="nik_wali" placeholder="16 digit NIK wali" maxlength="16">
+                    <label>NIK Wali <span style="color:red">*</span></label>
+                    <input type="text" name="nik_wali" placeholder="16 digit NIK wali" maxlength="16" required oninvalid="this.setCustomValidity('NIK wali wajib diisi')" oninput="this.setCustomValidity('')">
+                    <small style="color:#64748B;font-size:12px;">16 digit angka sesuai KTP</small>
                 </div>
                 <div class="form-group">
-                    <label>No HP Kontak Wali</label>
-                    <input type="text" name="hp_kontak_wali" placeholder="+62 atau 08..." maxlength="20">
+                    <label>No HP Kontak Wali <span style="color:red">*</span></label>
+                    <input type="text" name="hp_kontak_wali" placeholder="+62 atau 08..." maxlength="14" onfocus="if(!this.value) this.value='+62'" required oninvalid="this.setCustomValidity('No HP kontak wali wajib diisi')" oninput="this.setCustomValidity('')">
+                    <small style="color:#64748B;font-size:12px;">Format: +62XXXXXXXXXX atau 08XXXXXXXXX</small>
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-heartbeat"></i> Data Kesehatan Awal (Opsional)</div>
                 <div class="form-group">
                     <label>Berat Badan (kg)</label>
-                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150">
+                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150" oninvalid="this.setCustomValidity('Berat badan harus antara 30 - 150 kg')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tinggi Badan (cm)</label>
-                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="0.1" min="100" max="200">
+                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="any" min="100" max="200" oninvalid="this.setCustomValidity('Tinggi badan harus antara 100 - 200 cm')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tekanan Darah (mmHg)</label>
@@ -350,15 +354,15 @@
                 </div>
                 <div class="form-group">
                     <label>Gula Darah (mg/dL)</label>
-                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500">
+                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500" oninvalid="this.setCustomValidity('Gula darah harus antara 50 - 500 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Kolesterol (mg/dL)</label>
-                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400">
+                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400" oninvalid="this.setCustomValidity('Kolesterol harus antara 100 - 400 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Asam Urat (mg/dL)</label>
-                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15">
+                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15" oninvalid="this.setCustomValidity('Asam urat harus antara 1 - 15 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
             </div>
             <div style="margin-top:24px;display:flex;gap:12px;justify-content:flex-end;">
@@ -377,7 +381,7 @@
                 <div class="form-section-title"><i class="fas fa-user-check"></i> Pilih Lansia</div>
                 <div class="form-group" style="grid-column:1/-1">
                     <label>Pilih Lansia <span style="color:red">*</span></label>
-                    <select name="lansia_id" id="selectLansia" required onchange="loadLansiaInfo(this.value)">
+                    <select name="lansia_id" id="selectLansia" required onchange="loadLansiaInfo(this.value)" oninvalid="this.setCustomValidity('Pilih lansia terlebih dahulu')" oninput="this.setCustomValidity('')">
                         <option value="">-- Pilih Lansia --</option>
                     </select>
                     <small style="color:#64748B;font-size:12px;">Pilih lansia yang akan diperiksa</small>
@@ -396,17 +400,17 @@
                 <div class="form-section-title"><i class="fas fa-calendar-alt"></i> Tanggal Kunjungan</div>
                 <div class="form-group">
                     <label>Tanggal Kunjungan <span style="color:red">*</span></label>
-                    <input type="date" name="tanggal_kunjungan" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required>
+                    <input type="date" name="tanggal_kunjungan" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required oninvalid="this.setCustomValidity('Tanggal kunjungan wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-heartbeat"></i> Pengukuran Fisik</div>
                 <div class="form-group">
                     <label>Berat Badan (kg)</label>
-                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150">
+                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150" oninvalid="this.setCustomValidity('Berat badan harus antara 30 - 150 kg')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tinggi Badan (cm)</label>
-                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="0.1" min="100" max="200">
+                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="any" min="100" max="200" oninvalid="this.setCustomValidity('Tinggi badan harus antara 100 - 200 cm')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tekanan Darah (mmHg)</label>
@@ -417,15 +421,15 @@
                 <div class="form-section-title"><i class="fas fa-vial"></i> Pemeriksaan Darah</div>
                 <div class="form-group">
                     <label>Gula Darah (mg/dL)</label>
-                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500">
+                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500" oninvalid="this.setCustomValidity('Gula darah harus antara 50 - 500 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Kolesterol (mg/dL)</label>
-                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400">
+                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400" oninvalid="this.setCustomValidity('Kolesterol harus antara 100 - 400 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Asam Urat (mg/dL)</label>
-                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15">
+                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15" oninvalid="this.setCustomValidity('Asam urat harus antara 1 - 15 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-notes-medical"></i> Keluhan & Pengobatan</div>
@@ -558,7 +562,7 @@
                 </div>
                 <div class="form-group">
                     <label>Tinggi Badan (cm)</label>
-                    <input type="number" id="editTinggiBadan" name="tinggi_badan" step="0.1">
+                    <input type="number" id="editTinggiBadan" name="tinggi_badan" step="any">
                 </div>
                 <div class="form-group">
                     <label>Tekanan Darah</label>
@@ -592,10 +596,27 @@
             <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-trash"></i> Hapus Data Lansia</h3>
             <button class="modal-close" onclick="closeModal('modalHapus')">&times;</button>
         </div>
-        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data lansia <strong id="hapusNama"></strong>? Data tidak akan hilang permanen (soft delete).</p>
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data lansia <strong id="hapusNama"></strong>? Data akan dihapus permanen beserta riwayat kunjungannya.</p>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
             <button class="btn btn-danger" id="btnKonfirmasiHapus"><i class="fas fa-trash"></i> Ya, Hapus</button>
             <button class="btn btn-outline" onclick="closeModal('modalHapus')">Batal</button>
+        </div>
+    </div>
+</div>
+
+{{-- MODAL HAPUS KUNJUNGAN --}}
+<div class="modal-overlay" id="modalHapusKunjungan" style="z-index:1100;">
+    <div class="modal-box" style="max-width:420px;">
+        <div class="modal-header">
+            <h3 class="modal-title" style="color:#EF4444;"><i class="fas fa-trash"></i> Hapus Kunjungan</h3>
+            <button class="modal-close" onclick="closeModal('modalHapusKunjungan')">&times;</button>
+        </div>
+        <input type="hidden" id="hapusKunjunganId">
+        <input type="hidden" id="hapusKunjunganLansiaId">
+        <p style="color:#374151;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data kunjungan ini? Data akan dihapus permanen.</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button class="btn btn-danger" id="btnKonfirmasiHapusKunjungan" onclick="doHapusKunjungan()"><i class="fas fa-trash"></i> Ya, Hapus</button>
+            <button class="btn btn-outline" onclick="closeModal('modalHapusKunjungan')">Batal</button>
         </div>
     </div>
 </div>
@@ -626,17 +647,17 @@
                 <div class="form-section-title"><i class="fas fa-calendar-alt"></i> Data Kunjungan</div>
                 <div class="form-group">
                     <label>Tanggal Kunjungan <span style="color:red">*</span></label>
-                    <input type="date" name="tanggal_kunjungan" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required>
+                    <input type="date" name="tanggal_kunjungan" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required oninvalid="this.setCustomValidity('Tanggal kunjungan wajib diisi')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-heartbeat"></i> Pengukuran Fisik</div>
                 <div class="form-group">
                     <label>Berat Badan (kg)</label>
-                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150">
+                    <input type="number" name="berat_badan" placeholder="Contoh: 65.5" step="0.1" min="30" max="150" oninvalid="this.setCustomValidity('Berat badan harus antara 30 - 150 kg')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tinggi Badan (cm)</label>
-                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="0.1" min="100" max="200">
+                    <input type="number" name="tinggi_badan" placeholder="Contoh: 160" step="any" min="100" max="200" oninvalid="this.setCustomValidity('Tinggi badan harus antara 100 - 200 cm')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Tekanan Darah (mmHg)</label>
@@ -646,15 +667,15 @@
                 <div class="form-section-title"><i class="fas fa-vial"></i> Pemeriksaan Darah</div>
                 <div class="form-group">
                     <label>Gula Darah (mg/dL)</label>
-                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500">
+                    <input type="number" name="gula_darah" placeholder="Contoh: 95" step="0.1" min="50" max="500" oninvalid="this.setCustomValidity('Gula darah harus antara 50 - 500 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Kolesterol (mg/dL)</label>
-                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400">
+                    <input type="number" name="kolesterol" placeholder="Contoh: 180" step="0.1" min="100" max="400" oninvalid="this.setCustomValidity('Kolesterol harus antara 100 - 400 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
                 <div class="form-group">
                     <label>Asam Urat (mg/dL)</label>
-                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15">
+                    <input type="number" name="asam_urat" placeholder="Contoh: 5.5" step="0.1" min="1" max="15" oninvalid="this.setCustomValidity('Asam urat harus antara 1 - 15 mg/dL')" oninput="this.setCustomValidity('')">
                 </div>
 
                 <div class="form-section-title"><i class="fas fa-notes-medical"></i> Keluhan & Pengobatan</div>
@@ -1136,8 +1157,12 @@ function clearAllErrors(form) {
     form.querySelectorAll('input, select, textarea').forEach(el => el.style.borderColor = '');
 }
 function validateNIK(val) { return !val || /^\d{16}$/.test(val); }
-function validateHP(val)  { return !val || /^(\+62|08)\d{7,13}$/.test(val.replace(/\s/g,'')); }
+function validateHP(val)  { return !val || /^(\+62|08)\d{8,11}$/.test(val.replace(/\s/g,'')); }
 function validateTekananDarah(val) { return !val || /^\d{2,3}\/\d{2,3}$/.test(val); }
+function validateNamaLansia(val) {
+    if (!val || val.trim().length < 3) return false;
+    return /^[a-zA-Z\s'.]+$/.test(val);
+}
 
 function validateFormLansiaBaru(form) {
     clearAllErrors(form);
@@ -1146,6 +1171,7 @@ function validateFormLansiaBaru(form) {
     const nama = form.querySelector('[name="nama_lengkap"]');
     if (!nama.value.trim()) { showFieldError(nama, 'Nama lengkap wajib diisi'); valid = false; }
     else if (nama.value.trim().length < 3) { showFieldError(nama, 'Nama minimal 3 karakter'); valid = false; }
+    else if (!validateNamaLansia(nama.value.trim())) { showFieldError(nama, 'Nama hanya boleh berisi huruf, spasi, atau tanda baca nama'); valid = false; }
 
     const tgl = form.querySelector('[name="tgl_lahir"]');
     if (!tgl.value) { showFieldError(tgl, 'Tanggal lahir wajib diisi'); valid = false; }
@@ -1313,9 +1339,26 @@ async function submitTambah(e) {
 
     if (!validateFormKunjungan(form)) return;
 
-    const fd   = new FormData(form);
+    const fd      = new FormData(form);
     const payload = {};
-    fd.forEach((v, k) => { if (v) payload[k] = v; });
+
+    fd.forEach((v, k) => {
+        if (k.endsWith('[]')) {
+            // Field array (obat_diberikan[], vitamin_diberikan[])
+            const cleanKey = k.slice(0, -2);
+            if (!payload[cleanKey]) payload[cleanKey] = [];
+            if (v) payload[cleanKey].push(v);
+        } else {
+            if (v !== '') payload[k] = v;
+        }
+    });
+
+    // Pastikan obat & vitamin selalu array (meski kosong)
+    if (!payload['obat_diberikan'])    payload['obat_diberikan']    = [];
+    if (!payload['vitamin_diberikan']) payload['vitamin_diberikan'] = [];
+
+    // Convert ada_keluhan ke boolean
+    payload['ada_keluhan'] = payload['ada_keluhan'] === '1';
 
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
 
@@ -1521,19 +1564,57 @@ async function loadRiwayatKunjungan(lansiaId) {
                     <strong style="font-size:13px;color:#1E3A5F;"><i class="fas fa-calendar-check" style="color:#10B981;margin-right:6px;"></i>${tgl}</strong>
                     ${isLatest ? '<span style="font-size:11px;background:#10B981;color:#fff;padding:2px 8px;border-radius:10px;">Terbaru</span>' : `<span style="font-size:11px;color:#9CA3AF;">Kunjungan ke-${data.data.length - i}</span>`}
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:12px;">
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
                     ${k.tekanan_darah ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Tekanan Darah</div><strong style="color:${statusColor(k.status_tensi)};">${k.tekanan_darah} mmHg</strong>${k.status_tensi ? `<div style="color:${statusColor(k.status_tensi)};font-size:11px;">${statusLabel[k.status_tensi]||k.status_tensi}</div>` : ''}</div>` : ''}
                     ${k.gula_darah ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Gula Darah</div><strong style="color:${statusColor(k.status_gula)};">${k.gula_darah} mg/dL</strong>${k.status_gula ? `<div style="color:${statusColor(k.status_gula)};font-size:11px;">${statusLabel[k.status_gula]||k.status_gula}</div>` : ''}</div>` : ''}
                     ${k.kolesterol ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Kolesterol</div><strong style="color:${statusColor(k.status_kolesterol)};">${k.kolesterol} mg/dL</strong>${k.status_kolesterol ? `<div style="color:${statusColor(k.status_kolesterol)};font-size:11px;">${statusLabel[k.status_kolesterol]||k.status_kolesterol}</div>` : ''}</div>` : ''}
                     ${k.asam_urat ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Asam Urat</div><strong style="color:${statusColor(k.status_asam_urat)};">${k.asam_urat} mg/dL</strong>${k.status_asam_urat ? `<div style="color:${statusColor(k.status_asam_urat)};font-size:11px;">${statusLabel[k.status_asam_urat]||k.status_asam_urat}</div>` : ''}</div>` : ''}
                     ${k.berat_badan ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Berat Badan</div><strong style="color:#0369A1;">${k.berat_badan} kg</strong></div>` : ''}
+                    ${k.tinggi_badan ? `<div style="background:#fff;padding:8px;border-radius:6px;border:1px solid #E5E7EB;"><div style="color:#9CA3AF;margin-bottom:2px;">Tinggi Badan</div><strong style="color:#0EA5E9;">${k.tinggi_badan} cm</strong></div>` : ''}
                 </div>
                 ${k.ada_keluhan && k.keluhan ? `<div style="margin-top:8px;padding:8px;background:#FEF3C7;border-radius:6px;font-size:12px;color:#92400E;"><i class="fas fa-exclamation-circle"></i> <strong>Keluhan:</strong> ${k.keluhan}</div>` : ''}
                 ${k.catatan_bidan ? `<div style="margin-top:6px;font-size:12px;color:#6B7280;"><i class="fas fa-sticky-note"></i> ${k.catatan_bidan}</div>` : ''}
+                <div style="margin-top:8px;text-align:right;"><span onclick="hapusKunjungan(${k.id}, ${lansiaId})" style="cursor:pointer;font-size:11px;color:#DC2626;"><i class="fas fa-trash"></i> Hapus kunjungan ini</span></div>
             </div>`;
         }).join('');
     } catch (err) {
         container.innerHTML = '<p style="color:#EF4444;font-size:13px;text-align:center;padding:20px;">Gagal memuat riwayat.</p>';
+    }
+}
+
+// ============================================================
+// HAPUS KUNJUNGAN
+// ============================================================
+async function hapusKunjungan(kunjunganId, lansiaId) {
+    document.getElementById('hapusKunjunganId').value = kunjunganId;
+    document.getElementById('hapusKunjunganLansiaId').value = lansiaId;
+    openModal('modalHapusKunjungan');
+}
+
+async function doHapusKunjungan() {
+    const kunjunganId = document.getElementById('hapusKunjunganId').value;
+    const lansiaId = document.getElementById('hapusKunjunganLansiaId').value;
+    const btn = document.getElementById('btnKonfirmasiHapusKunjungan');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+    try {
+        const res = await fetch(`/lansia/web/kunjungan/${kunjunganId}`, {
+            method: 'DELETE',
+            headers: { 'X-CSRF-TOKEN': CSRF_TOKEN, 'Accept': 'application/json' },
+            credentials: 'same-origin'
+        });
+        const data = await res.json();
+        if (data.success) {
+            toast(data.message, 'success');
+            closeModal('modalHapusKunjungan');
+            loadRiwayatKunjungan(lansiaId);
+            loadLansia();
+        } else {
+            toast(data.message || 'Gagal menghapus', 'error');
+        }
+    } catch (err) {
+        toast('Koneksi gagal', 'error');
+    } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash"></i> Ya, Hapus';
     }
 }
 
@@ -1661,3 +1742,4 @@ async function submitKunjunganSelanjutnya(e) {
 }
 </script>
 @endsection
+

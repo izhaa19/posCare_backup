@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Cegah browser cache halaman login --}}
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    {{-- Tandai bahwa ini halaman login (dipakai JS guard di halaman lain) --}}
+    <meta name="page-type" content="login">
 
     <link rel="icon" type="image/png" sizes="160x160" href="{{ asset('images/poscare-logo.png') }}">
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/poscare-logo.png') }}">
@@ -77,14 +83,39 @@
     @endif
 
     <script>
-        // Bersihkan session markers saat halaman login dimuat
-        (function() {
-            sessionStorage.clear();
-            localStorage.removeItem('loggedIn');
-            if (window.location.search.includes('logout=success')) {
-                window.history.replaceState(null, '', window.location.pathname);
+(function() {
+    @if(session('just_logged_out'))
+    // Set flag logout SEBELUM clear agar tidak hilang
+    sessionStorage.setItem('poscare_just_logged_out', '1');
+    @endif
+
+    // Simpan flag logout dulu sebelum clear
+    var justLoggedOut = sessionStorage.getItem('poscare_just_logged_out');
+    sessionStorage.clear();
+    localStorage.removeItem('loggedIn');
+    // Restore flag logout setelah clear
+    if (justLoggedOut) {
+        sessionStorage.setItem('poscare_just_logged_out', '1');
+    }
+
+    // Cek apakah dimuat via back/forward — jika user masih login, redirect ke dashboard
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBackForward = navEntry && navEntry.type === 'back_forward';
+
+    if (isBackForward) {
+        fetch('{{ route("auth.login") }}', {
+            method: 'GET',
+            headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
+        }).then(res => res.json()).then(data => {
+            if (data.authenticated) {
+                window.location.replace(data.redirect);
             }
-        })();
+        }).catch(() => {});
+    }
+
+    history.replaceState({ page: 'login' }, '', window.location.href);
+})();
     </script>
 </head>
 <body>
@@ -372,9 +403,11 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         const data = await response.json();
 
         if (data.success) {
-            showNotification('success', 'Login Berhasil!', 'Selamat datang di PosCare.', () => {
-                window.location.href = data.redirect;
-            });
+            // Tampilkan popup login berhasil, lalu auto-redirect setelah 1.5 detik
+            showNotification('success', 'Login Berhasil!', `Selamat datang, ${data.data?.full_name || 'Pengguna'}!`);
+            setTimeout(() => {
+                window.location.replace(data.redirect);
+            }, 1500);
         } else {
             showNotification('error', 'Login Gagal', data.message || 'Email atau kata sandi salah.');
         }

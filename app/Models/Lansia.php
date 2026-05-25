@@ -7,12 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
 
-/**
- * Model Lansia - Data Master Lansia
- * 
- * Menyimpan data pribadi lansia dan status kesehatan terkini.
- * Data kesehatan selalu diupdate dari kunjungan terakhir.
- */
+// Model Lansia - menyimpan data pribadi lansia dan status kesehatan terkini
 class Lansia extends Model
 {
     protected $table = 'lansia';
@@ -62,58 +57,38 @@ class Lansia extends Model
         'is_deleted' => 'boolean',
     ];
 
-    // ============================================================
-    // RELASI
-    // ============================================================
-
-    /**
-     * Relasi ke User (kader yang menginput)
-     */
+    // Relasi ke user (kader yang menginput data lansia)
     public function pencatat(): BelongsTo
     {
         return $this->belongsTo(User::class, 'dicatat_oleh');
     }
 
-    /**
-     * Relasi ke Kunjungan Lansia (history)
-     */
+    // Relasi ke tabel kunjungan_lansia, satu lansia punya banyak kunjungan
     public function kunjungan(): HasMany
     {
         return $this->hasMany(KunjunganLansia::class, 'lansia_id');
     }
 
-    /**
-     * Kunjungan terakhir
-     */
+    // Ambil kunjungan terakhir berdasarkan tanggal kunjungan
     public function kunjunganTerakhir()
     {
         return $this->hasOne(KunjunganLansia::class, 'lansia_id')
             ->latestOfMany('tanggal_kunjungan');
     }
 
-    // ============================================================
-    // SCOPES
-    // ============================================================
-
-    /**
-     * Scope untuk data aktif (tidak dihapus)
-     */
+    // Scope untuk filter data yang belum dihapus
     public function scopeAktif($query)
     {
         return $query->where('is_deleted', false);
     }
 
-    /**
-     * Scope untuk filter berdasarkan status kesehatan
-     */
+    // Scope untuk filter berdasarkan status kesehatan tertentu
     public function scopeByStatusKesehatan($query, string $status)
     {
         return $query->where('status_kesehatan', $status);
     }
 
-    /**
-     * Scope untuk filter berdasarkan rentang usia
-     */
+    // Scope untuk filter berdasarkan rentang usia (min-max tahun)
     public function scopeByRentangUsia($query, int $min, int $max)
     {
         $tahunMin = now()->year - $max;
@@ -123,30 +98,20 @@ class Lansia extends Model
             ->whereYear('tgl_lahir', '<=', $tahunMax);
     }
 
-    // ============================================================
-    // ACCESSORS
-    // ============================================================
-
-    /**
-     * Accessor untuk umur (dalam tahun)
-     */
+    // Hitung umur lansia dari tanggal lahir, hasilnya dalam tahun
     public function getUmurAttribute(): int
     {
         if (!$this->tgl_lahir) return 0;
         return Carbon::parse($this->tgl_lahir)->age;
     }
 
-    /**
-     * Accessor untuk umur display (format: "65 tahun")
-     */
+    // Format tampilan umur, contoh: "65 tahun"
     public function getUmurDisplayAttribute(): string
     {
         return $this->umur . ' tahun';
     }
 
-    /**
-     * Accessor untuk rentang usia (untuk grafik)
-     */
+    // Tentukan rentang usia untuk keperluan grafik distribusi
     public function getRentangUsiaAttribute(): string
     {
         $umur = $this->umur;
@@ -161,9 +126,7 @@ class Lansia extends Model
         };
     }
 
-    /**
-     * Accessor untuk BMI (Body Mass Index)
-     */
+    // Hitung BMI (Body Mass Index) dari berat dan tinggi badan
     public function getBmiAttribute(): ?float
     {
         if (!$this->berat_badan || !$this->tinggi_badan) {
@@ -174,9 +137,7 @@ class Lansia extends Model
         return round($this->berat_badan / ($tinggiMeter ** 2), 2);
     }
 
-    /**
-     * Accessor untuk kategori BMI
-     */
+    // Tentukan kategori BMI: Kurus, Normal, Gemuk, atau Obesitas
     public function getKategoriBmiAttribute(): ?string
     {
         $bmi = $this->bmi;
@@ -191,21 +152,13 @@ class Lansia extends Model
         };
     }
 
-    /**
-     * Accessor untuk jenis kelamin display
-     */
+    // Format tampilan jenis kelamin: Laki-laki atau Perempuan
     public function getJenisKelaminDisplayAttribute(): string
     {
         return $this->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan';
     }
 
-    // ============================================================
-    // METHODS
-    // ============================================================
-
-    /**
-     * Update data kesehatan dari kunjungan terakhir
-     */
+    // Update data kesehatan lansia dari hasil kunjungan terakhir
     public function updateDataKesehatan(KunjunganLansia $kunjungan): void
     {
         $this->update([
@@ -220,9 +173,7 @@ class Lansia extends Model
         ]);
     }
 
-    /**
-     * Tentukan status kesehatan berdasarkan hasil pemeriksaan
-     */
+    // Tentukan status kesehatan berdasarkan hasil pemeriksaan kunjungan
     private function tentukanStatusKesehatan(KunjunganLansia $kunjungan): string
     {
         // Prioritas: Stroke > Penyakit Jantung > Hipertensi > Diabetes > Kolesterol > Asam Urat > Sehat
@@ -254,25 +205,19 @@ class Lansia extends Model
         return 'Sehat';
     }
 
-    /**
-     * Cek apakah lansia memiliki kondisi berisiko
-     */
+    // Cek apakah lansia memiliki kondisi kesehatan berisiko
     public function isBerisiko(): bool
     {
         return !in_array($this->status_kesehatan, ['Sehat']);
     }
 
-    /**
-     * Get jumlah kunjungan
-     */
+    // Hitung total jumlah kunjungan lansia ini
     public function getJumlahKunjunganAttribute(): int
     {
         return $this->kunjungan()->count();
     }
 
-    /**
-     * Get kunjungan dalam 3 bulan terakhir
-     */
+    // Ambil daftar kunjungan dalam 3 bulan terakhir
     public function kunjunganTerakhir3Bulan()
     {
         return $this->kunjungan()
